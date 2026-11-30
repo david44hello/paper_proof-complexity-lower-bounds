@@ -1,0 +1,35 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  cell/.style={draw=black!75, line width=0.5pt, align=center, execute at begin node=\centering, minimum height=1.06cm, inner sep=2.5pt, anchor=west},
+  lbl/.style={font=\scriptsize\bfseries, anchor=east, align=right}
+]
+\node[font=\footnotesize\bfseries, align=center] at (8.00, 3.65) {Polar Graphs $VO^+(2m,2)$ and $NO^\pm(2m,2)$: Classical $\alpha$ vs.\ Quantum $\vartheta$ (Theorem~\ref{thm:polar-contextuality})};
+
+\node[font=\scriptsize\bfseries, align=center] at (3.78, 3.02) {$m = 2$};
+\node[font=\scriptsize\bfseries, align=center] at (6.13, 3.02) {$m = 3$};
+\node[font=\scriptsize\bfseries, align=center] at (8.48, 3.02) {$m = 4$};
+\node[font=\scriptsize\bfseries, align=center] at (12.52, 3.02) {$m \ge 5\ (\vartheta/\alpha = \Omega(2^m/m))$};
+
+\node[lbl] at (2.55, 2.22) {$VO^+(2m,2)$\\$\vartheta = 2^m$};
+\node[cell, fill=priorK, text width=2.15cm] at (2.70, 2.22) {$\alpha = \vartheta = 4$\\No gap (deg~$2$)};
+\node[cell, fill=priorK, text width=2.15cm] at (5.05, 2.22) {$\alpha = \vartheta = 8$\\No gap (deg~$2$)};
+\node[cell, fill=holdsK!65, text width=2.15cm] at (7.40, 2.22) {\textbf{Transition}\\$\alpha=9 < 16=\vartheta$};
+\node[cell, fill=holdsK!80, text width=5.35cm] at (9.75, 2.22) {$\alpha \in \{2m, 2m+1, 2m+2\} < 2^m$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, 2^m)$};
+
+\node[lbl] at (2.55, 0.96) {$NO^+(2m,2)$\\$\vartheta = 2^m - 1$};
+\node[cell, fill=unknownK, text width=2.15cm] at (2.70, 0.96) {Outside the\\family ($m \ge 3$)};
+\node[cell, fill=priorK, text width=2.15cm] at (5.05, 0.96) {$\alpha = \vartheta = 7$\\No gap (deg~$2$)};
+\node[cell, fill=holdsK!65, text width=2.15cm] at (7.40, 0.96) {\textbf{Transition}\\$\alpha=8 < 15=\vartheta$};
+\node[cell, fill=holdsK!80, text width=5.35cm] at (9.75, 0.96) {$\alpha \in \{2m-1, 2m, 2m+1\} < 2^m - 1$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, 2^m-1)$};
+
+\node[lbl] at (2.55, -0.30) {$NO^-(2m,2)$\\$\vartheta = 2^{m-1}+2$};
+\node[cell, fill=unknownK, text width=2.15cm] at (2.70, -0.30) {Outside the\\family ($m \ge 3$)};
+\node[cell, fill=holdsK!65, text width=2.15cm] at (5.05, -0.30) {\textbf{Separated}\\$\alpha=5 < 6=\vartheta$};
+\node[cell, fill=holdsK!75, text width=2.15cm] at (7.40, -0.30) {\textbf{Separated}\\$\alpha=7 < 10=\vartheta$};
+\node[cell, fill=holdsK!80, text width=5.35cm] at (9.75, -0.30) {$\alpha \in \{2m-1, 2m, 2m+1\} < 2^{m-1}+2$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, \vartheta)$};
+\end{tikzpicture}
+\caption{\textbf{Classical-versus-quantum contextuality transitions on the polar-graph families $VO^+(2m,2)$ and $NO^\pm(2m,2)$ (Theorem~\ref{thm:polar-contextuality}).} Here $\alpha$ is the classical maximum (independence number) and $\vartheta$ is the quantum maximum (Lov\'asz number). \emph{Blue} cells: $\alpha = \vartheta$ (no gap; both classical $\SoS$ and quantum $\NCSoS$ certificates have degree~$2$ for $\gamma \ge \alpha$). \emph{Green} cells: $\alpha < \vartheta$ (separated; for $\alpha \le \gamma < \vartheta$ no quantum $\NCSoS$ certificate exists, while a classical $\SoS$ certificate of degree between $4$ and $2\alpha$ exists, with ratio $\vartheta/\alpha$ growing like $2^m/m$). \emph{Gray} cells: the $NO^\pm$ families start at $m = 3$. Both $VO^+(2m,2)$ and $NO^+(2m,2)$ transition at $m = 4$, whereas $NO^-(2m,2)$ is strictly separated for every $m \ge 3$.}
+\label{fig:polar-contextuality}
+\end{figure}

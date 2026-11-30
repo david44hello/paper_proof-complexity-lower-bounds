@@ -1,0 +1,47 @@
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=black!75, rounded corners=2pt, line width=0.55pt, align=left, inner sep=2.7pt, anchor=north west},
+  hdr/.style={font=\footnotesize\bfseries, anchor=west},
+  lbl/.style={font=\scriptsize\bfseries, anchor=east, align=right}
+]
+
+\node[hdr] at (0, 0.00) {(a) Proofs with non-commuting variables (Theorem~\ref{thm:nc-pc-ns})};
+\node[box, fill=priorK, text width=12.90cm] (a1) at (2.75, -0.26) {Lower bounds for non-commutative computation~\cite{Nis91}; a characterization of Frege proofs by non-commutative formulas~\cite{LTW18}; for commuting variables, degree gaps between one-shot (Nullstellensatz) and step-by-step (polynomial calculus) proofs~\cite{Kra19}.};
+\node[lbl] at (2.55,0 |- a1.center) {Known\\before};
+\node[box, fill=unknownK, text width=12.90cm] (a2) at ([yshift=-2.8pt]a1.south west) {An exponential monomial-size gap between one-shot two-sided and step-by-step proofs over every nonzero ring; a commutative-versus-non-commutative soundness gap in characteristic~$2$.};
+\node[lbl] at (2.55,0 |- a2.center) {Not known\\before};
+\node[box, fill=holdsK!75, text width=12.90cm] (a3) at ([yshift=-2.8pt]a2.south west) {\textbf{Step by step:} degree~$2$ and $O(k^2 n)$ monomials.\; \textbf{One shot (two-sided):} at least $k^n$ written-out monomials over every nonzero unital ring.\; \textbf{Also:} over every field (including characteristic~$2$), refuting the commutative equations need not refute the non-commutative ones; left, right, and two-sided proofs separate cleanly.};
+\node[lbl] at (2.55,0 |- a3.center) {Proved\\here};
+
+\node[hdr] (hb) at ([xshift=-2.75cm, yshift=-9pt]a3.south west) {(b) Memory for strong-line proofs on lifted expander Tseitin with long blocks (Theorem~\ref{thm:frege-space})};
+\node[box, fill=priorK, text width=12.90cm] (b1) at ([xshift=2.75cm, yshift=-3.5pt]hb.south west) {Cutting planes: space bounds with bounded weights; with unbounded weights, $5$ lines suffice~\cite{GPT15}. General length--memory lower bounds for low-communication proofs~\cite{HN12,GooP18}.};
+\node[lbl] at (2.55,0 |- b1.center) {Known\\before};
+\node[box, fill=unknownK, text width=12.90cm] (b2) at ([yshift=-2.8pt]b1.south west) {Group-product proof lines (fixed $r_0, D, \tau$, groups in $\mathcal{G}_D$): memory and decision-diagram depth bounds independent of group size. Mixed real-halfspace and congruence lines: explicit load-count trade-offs.};
+\node[lbl] at (2.55,0 |- b2.center) {Not known\\before};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.50cm] (b3l) at ([yshift=-2.8pt]b2.south west) {\textbf{Result 1 (groups in $\mathcal{G}_D$, fixed $r_0, D, \tau$):}\\With at most $2^N$ axiom loads, memory needs $\Omega(N)$ axioms or $\Omega(N)$ gates; any decision diagram needs depth $\Omega(K)$ (no dependence on group size).};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.50cm] (b3r) at ([xshift=6.62cm]b3l.north west) {\textbf{Result 2 (halfspaces + congruences):}\\With polynomially many axiom loads, $o(N)$ axioms, and $o(N\log N)$ polynomial-modulus congruences in memory, a proof must hold $\Omega(N)$ halfspaces.};
+\node[lbl] at (2.55,0 |- b3l.center) {Proved\\here};
+
+\node[hdr] (hc) at ([xshift=-2.75cm, yshift=-9pt]b3l.south west) {(c) Degree of polynomial and matrix positivity certificates (Theorem~\ref{thm:matrix-putinar})};
+\node[box, fill=priorK, text width=12.90cm] (c1) at ([xshift=2.75cm, yshift=-3.5pt]hc.south west) {Matrix Putinar existence theorem~\cite{SH06}; on the cube, a polynomial of Schm\"udgen degree~$4$ needs Putinar degree $\Omega(\varepsilon^{-1/8})$~\cite{BS24}, improved to $\Omega(\varepsilon^{-1/4})$~\cite[Thm.~2.12]{TB26}; worst-case degree rate $\Theta(\varepsilon^{-1/4})$ under LICQ~\cite{TB26}.};
+\node[lbl] at (2.55,0 |- c1.center) {Known\\before};
+\node[box, fill=unknownK, text width=12.90cm] (c2) at ([yshift=-2.8pt]c1.south west) {The same $\Omega(\varepsilon^{-1/4})$ Putinar-vs.-Schm\"udgen gap on the simplex (known on the cube~\cite{TB26}, conjectured for any two transversal Archimedean constraints~\cite[Rem.~2.13]{TB26}), with an explicit constant and short elementary proof; linear-degree matrix certificate bounds on product sets.};
+\node[lbl] at (2.55,0 |- c2.center) {Not known\\before};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.35cm] (c3l) at ([yshift=-2.8pt]c2.south west) {\textbf{Result 1 (simplex, $x_1 x_2 + \varepsilon$):}\\Krivine, Schm\"udgen, and Stengle have degree~$2$; Putinar needs degree $> \tfrac{1}{8}\varepsilon^{-1/4}$ (for $0 < \varepsilon \le 1$) and no certificate exists at $\varepsilon = 0$.};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.35cm] (c3r) at ([xshift=6.62cm]c3l.north west) {\textbf{Result 2 ($m\times m$ matrix certificates):}\\Degree $\Omega(M)$ for Matrix-Putinar and Full Schm\"udgen on $M$ copies of any compact $\ge 2$-point spectrahedron (control, graph theory).};
+\node[lbl] at (2.55,0 |- c3l.center) {Proved\\here};
+
+\node[hdr] (hd) at ([xshift=-2.75cm, yshift=-9pt]c3l.south west) {(d) Classical versus quantum sum-of-squares certificates for Bell inequalities (Theorem~\ref{thm:ncsos-phases})};
+\node[box, fill=priorK, text width=12.90cm] (d1) at ([xshift=2.75cm, yshift=-3.5pt]hd.south west) {For XOR games, degree-$2$ quantum sum-of-squares certificates are exact at the quantum maximum $\beta_Q$~\cite{Tsi87,Weh06,PNA10}; exact classical degrees for knapsack and odd-clique constraints~\cite{Gri01b,Lau03,FSP16}.};
+\node[lbl] at (2.55,0 |- d1.center) {Known\\before};
+\node[box, fill=unknownK, text width=12.90cm] (d2) at ([yshift=-2.8pt]d1.south west) {A connected infinite Bell family classifying every bound $\gamma$ with a growing additive quantum--classical gap (the relative gap tends to~$0$), or a single family stepping through four exact degree regimes.};
+\node[lbl] at (2.55,0 |- d2.center) {Not known\\before};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.35cm] (d3l) at ([yshift=-2.8pt]d2.south west) {\textbf{Result 1 (odd cycle $\times$ hypercube):}\\Gap $\beta_Q - \beta_C \ge 2^d$. Below $\beta_C$: no certificate. For $\beta_C \le \gamma < \beta_Q$: no quantum proof, classical degree~$4$. For $\gamma \ge \beta_Q$: both degree~$2$.};
+\node[box, fill=holdsK!75, text width=6.28cm, minimum height=1.35cm] (d3r) at ([xshift=6.62cm]d3l.north west) {\textbf{Result 2 (odd cycle $\times$ odd clique, $2s+1$):}\\Four exact regimes as $\gamma$ grows: none, then classical degree $2s+2$, then $4$, then $2$ (no quantum proof below $\beta_Q$; both deg~$2$ above).};
+\node[lbl] at (2.55,0 |- d3l.center) {Proved\\here};
+\end{tikzpicture}
+\caption{\textbf{Before and after this paper in four active proof-complexity areas.} Each panel reads top to bottom: \emph{Known before} (light blue), \emph{Not known before, to our knowledge} (gray), and \emph{Proved here} (green, Theorems~\ref{thm:nc-pc-ns}--\ref{thm:ncsos-phases}). In Panel~(a), $k \ge 2$ is the number of letters and $n \ge 1$ is the number of steps of the equation family. In Panel~(b), $N$ is the number of base variables before lifting (the lifted formula has $\Theta(N^2)$ variables or more), $K$ is the block length, $r_0$ is the number of factors in a gate, $\tau$ is the number of accepted values, and $\mathcal{G}_D$ is the class of groups of Theorem~\ref{thm:frege-space} (irreducible representations of dimension at most $D$, or a normal abelian subgroup of index at most $D$). In Panel~(d), $d$ is the dimension of the hypercube, $\gamma$ is the proposed upper bound on the game score, and $\beta_C, \beta_Q$ are the classical and quantum maxima.}
+\label{fig:before-after}
+\end{figure}

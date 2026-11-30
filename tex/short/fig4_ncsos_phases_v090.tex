@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  seg/.style={draw=black!80, line width=0.55pt, align=center, execute at begin node=\centering, minimum height=1.14cm, inner sep=3pt, anchor=west}
+]
+\node[font=\footnotesize\bfseries, anchor=west] at (0, 2.38) {(a) Connected family $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ ($n = 2^d(2m+1)$ vertices): additive gap $\beta_Q - \beta_C \ge 2^d$};
+\node[seg, fill=ruledBefore, text width=2.70cm] at (0.00, 1.35) {\textbf{Regime 1}\\$\gamma < \beta_C$\\No certificate};
+\node[seg, fill=holdsK!65, text width=7.25cm] at (2.95, 1.35) {\textbf{Regime 2 (width $\ge 2^d = \Theta(n/m)$):}\; $\gamma \in [\beta_C,\, \beta_Q)$\\$\NCSoS = \infty$ (no quantum proof)\; vs.\; \textbf{exact $d_{\SoS} = 4$}\\(alternating-chord odd-cycle $\SoS_4$)};
+\node[seg, fill=priorK, text width=4.05cm] at (10.45, 1.35) {\textbf{Regime 3:}\; $\gamma \ge \beta_Q$\\$\NCSoS = \SoS = 2$\\(zero-commutator $\NCSoS_2$)};
+\draw[thick] (2.93, 0.77) -- (2.93, 0.63);
+\draw[thick] (10.43, 0.77) -- (10.43, 0.63);
+\node[font=\scriptsize, anchor=north] at (2.93, 0.62) {$\beta_C = 2^d(2d(2m+1)+8m)$};
+\node[font=\scriptsize, anchor=north] at (10.10, 0.62) {$\beta_Q = 2^d(2m+1)(2d+2+2\cos\tfrac{\pi}{2m+1})$};
+\draw[->, >=stealth, thick] (13.35, 0.42) -- (14.70, 0.42) node[midway, below, font=\scriptsize] {$\gamma$ grows};
+
+\node[font=\footnotesize\bfseries, anchor=west] at (0, -0.50) {(b) Four-regime family $\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$ ($m \ge 1, s \ge 2$): classical degree $2s+2 \to 4 \to 2$};
+\node[seg, fill=ruledBefore, text width=2.20cm] at (0.00, -1.52) {\textbf{Regime 1}\\$\gamma < \beta_C$\\No certificate};
+\node[seg, fill=holdsK!85, text width=4.20cm] at (2.45, -1.52) {\textbf{Regime 2} (width $2m+1$)\\$\NCSoS = \infty$ vs.\ \textbf{$d_{\SoS} = 2s+2$}\\(knapsack $\SoS_{2s+2}$)};
+\node[seg, fill=holdsK!45, text width=4.15cm] at (6.90, -1.52) {\textbf{Regime 3} (width $\ge 2s+1$)\\$\NCSoS = \infty$ vs.\ \textbf{$d_{\SoS} = 4$}\\(odd-cycle $\SoS_4$)};
+\node[seg, fill=priorK, text width=3.20cm] at (11.30, -1.52) {\textbf{Regime 4:}\; $\gamma \ge \beta_Q$\\$\NCSoS = \SoS = 2$\\(zero-commutator)};
+\draw[thick] (2.43, -2.10) -- (2.43, -2.24);
+\draw[thick] (6.88, -2.10) -- (6.88, -2.24);
+\draw[thick] (11.28, -2.10) -- (11.28, -2.24);
+\node[font=\scriptsize, anchor=north] at (2.43, -2.25) {$\beta_C$};
+\node[font=\scriptsize, anchor=north] at (6.88, -2.25) {$\beta_* = \beta_C + 2m + 1$};
+\node[font=\scriptsize, anchor=north] at (11.28, -2.25) {$\beta_Q$};
+\draw[->, >=stealth, thick] (12.85, -2.42) -- (14.70, -2.42) node[midway, below, font=\scriptsize] {$\gamma$ grows};
+\end{tikzpicture}
+\caption{\textbf{Complete non-commutative ($\NCSoS$) versus commutative ($\SoS$) sum-of-squares phase diagrams (Theorem~\ref{thm:ncsos-phases}).} Here $\gamma$ is the proposed upper bound being certified on the Bell operator $\mathcal{B}_L$, $\beta_C$ is the classical maximum score, and $\beta_Q$ is the quantum maximum score. Each box gives the smallest degree of a sum-of-squares proof of $\gamma I - \mathcal{B}_L \ge 0$: $d_{\SoS}$ for classical (commuting) variables and $\NCSoS$ for quantum (non-commuting) variables; $\infty$ means that no proof of any degree exists, and \emph{No certificate} means $\gamma < \beta_C$ is below even the classical maximum. Every $\gamma \in \R$ is classified: (a)~on $n = 2^d(2m+1)$ vertices, $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ has additive separation $\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ with $\NCSoS = \infty$ versus exact $d_{\SoS} = 4$; (b)~$\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$ steps through four exact regimes ($d_{\SoS} = 2s+2 \to 4 \to 2$).}
+\label{fig:ncsos-phases}
+\end{figure}

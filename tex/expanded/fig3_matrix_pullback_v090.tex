@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!75, rounded corners=2pt, line width=0.55pt, align=center, execute at begin node=\centering, inner sep=4pt},
+  arr/.style={->, >=stealth, thick, draw=black!75}
+]
+\node[box, fill=priorK, text width=4.35cm, minimum height=2.95cm] (dom) at (2.30, 0) {\textbf{$M$-Fold Product $\mathcal{X}^M$}\\[3pt]
+$\mathcal{K}_{\mathrm{KYP}}(A,B)$ (Passive Control)\\
+$\mathcal{R}_{\mathrm{Ric}}(A,B,Q,R_0)$ (LQR Riccati)\\
+$\mathcal{F}_{\mathrm{Fied},d}(\mu)$ (Fiedler Graph)\\[2pt]
+\scriptsize Two points $X^\pm \in \mathcal{X}$, $t_{\mathcal{X}}(X^\pm)=\pm 1$};
+
+\node[box, fill=holdsK!45, text width=4.35cm, minimum height=2.95cm] (pull) at (7.55, 0) {\textbf{Degree-$1$ Change of Variables $\Phi$}\\[3pt]
+$\Phi(X_e) := \frac{1+z_e}{2}X^+ + \frac{1-z_e}{2}X^-$\\[3pt]
+$G(\Phi(X_e)) \equiv \bigl(\frac{1+z_e}{2}S_+ + \frac{1-z_e}{2}S_-\bigr)^2$\\[2pt]
+\scriptsize mod $z_e^2-1$ (endpoint roots $S_\pm \implies$ deg-$1$ factor)};
+
+\node[box, fill=ruledNow!20, text width=4.45cm, minimum height=2.95cm] (sos) at (12.85, 0) {\textbf{No Low-Degree Certificate}\\[3pt]
+Trace collapses $m\times m$ proof to scalar\\
+$\SoS$ on Grigoriev's hard parity system\\[3pt]
+\scriptsize \textbf{Result: $F_A \succeq \varepsilon I_m$ has NO deg-$2R$ proof}\\
+\scriptsize Putinar: $R < \tfrac{\eta}{9}M$\\
+\scriptsize Full Schm\"udgen: $R < \tfrac{\eta}{18}M$};
+
+\draw[arr] (dom) -- (pull);
+\draw[arr] (pull) -- (sos);
+\end{tikzpicture}
+\caption{\textbf{Degree-$1$ positive-semidefinite (PSD) square-root pullback for $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen lower bounds on $M$-fold products $\mathcal{X}^M$.} Idea: let each matrix variable $X_e$ switch between two feasible points $X^\pm \in \mathcal{X}$ separated by an affine readout $t_{\mathcal{X}}(X^\pm) = \pm 1$. Modulo $z_e^2 - 1$, this degree-$1$ change of variables $\Phi$ turns every defining linear matrix inequality $G(X_e) \succeq 0$ into a square of a degree-$1$ matrix polynomial (using endpoint square roots $S_\pm := G(X^\pm)^{1/2}$). Taking the trace then converts any low-degree matrix certificate of $F_A \succeq \varepsilon I_m$ into a scalar sum-of-squares refutation of the Tseitin parity system on an $n$-vertex $3$-regular $\eta$-edge-expander ($M = \frac{3}{2}n$ edges, where $\eta$ is the graph's edge-expansion constant), which Grigoriev~\cite{Gri01a} proved cannot exist at low degree: this rules out degree-$2R$ certificates for $R < \frac{\eta}{9}M$ (Matrix-Putinar, zero degree inflation) and $R < \frac{\eta}{18}M$ (Full Matrix-Schm\"udgen, at most factor-$2$ inflation).}
+\label{fig:matrix-pullback}
+\end{figure}
