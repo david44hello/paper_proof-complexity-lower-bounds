@@ -1,0 +1,621 @@
+{
+  "version": "1.00",
+  "project": "ProofComplexity",
+  "namespace": "ProofComplexity.Paper",
+  "counts": {
+    "PROVED": 38
+  },
+  "claims": [
+    {
+      "name": "thm_1_1_1_proj_soundness",
+      "doc": "**Theorem 1.1(1), part 1 (All-field matrix-projector soundness):** Over every field `F` (including `char F = 2`), the system `F_proj := {x^2 - x, y^2 - y, (xy - yx)z - 1} \u2282 F\u27e8x, y, z\u27e9` obeys `deg_{PC/F}((F_proj)_comm) = 0` and `deg_{NCPC^{2-sided}/F}(F_proj) = \u221e`.",
+      "line": 56,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_1_proj_soundness",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "sec_2_proj_2x2_solution",
+      "doc": "**Section 2 in-text (`2 \u00d7 2` matrix solution of `F_proj` over the algebraic closure):** Over every field `F` (including `char F = 2`), the projector system `F_proj = {x^2 - x, y^2 - y, (xy - yx)z - 1}` admits a solution in `2 \u00d7 2` matrices over the algebraic closure `AlgebraicClosure F`.",
+      "line": 65,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.sec_2_proj_2x2_solution",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_1_commutator_sim_deg",
+      "doc": "**Theorem 1.1(1), part 2a (Exact commutator simulation degree):** For any field `F`, `n : \u2115`, finite input polynomial set `\u2131 \u2282 F\u27e8x_1, ..., x_n\u27e9`, and `D \u2265 2` with `max_{A \u2208 \u2131} deg(A) \u2264 D` and `deg_{PC/F}(\u2131_comm) = D`, we have `deg_{NCPC^{2-sided}/F}(\u2131 \u222a \ud835\udc9e_n) = D`.",
+      "line": 74,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_1_commutator_sim_deg",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_1_commutator_sim_size",
+      "doc": "**Theorem 1.1(1), part 2b (Exact commutator simulation monomial-sum size):** There exists an absolute constant `C` such that for any field `F`, `n : \u2115`, finite input polynomial set `\u2131 \u2282 F\u27e8x_1, ..., x_n\u27e9`, `D \u2265 2` with `max_{A \u2208 \u2131} deg(A) \u2264 D`, any degree-`\u2264 D` `PC/F` refutation `pf` of `\u2131_comm` (with `L_pc` lines and `S_occ` total monomial occurrences), and any subset `\u2131_used \u2286 \u2131` whose abelianization covers the axioms used by `pf` (with `S_ax := \u2211_{A \u2208 \u2131_used} |A|_mon`), there is an `NCPC^{2-sided}/F` refutation `pf'` of `\u2131 \u222a \ud835\udc9e_n` of exact degree `D` and total monomial-sum size `\u2264 C * (D^3 (S_occ + S_ax) + (S_occ + S_ax) log(S_occ + S_ax + 2) + L_pc)`.",
+      "line": 90,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_1_commutator_sim_size",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_2_xy_dichotomy",
+      "doc": "**Theorem 1.1(2), part 1 (Left vs. right dichotomy on `{xy - 1, y}`):** Over every field `F`, on `{xy - 1, y}`, `deg_{NCNS^left} = deg_{NCPC^left} = 2` and `deg_{NCPC^right} = \u221e`.",
+      "line": 116,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_2_xy_dichotomy",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_2_xyz_dichotomy",
+      "doc": "**Theorem 1.1(2), part 2 (Two-sided vs. one-sided dichotomy on `{xyz - 1, y}`):** Over every field `F`, on `{xyz - 1, y}`, `deg_{NCNS^{2-sided}} = deg_{NCPC^{2-sided}} = 3` and `deg_{NCPC^left} = deg_{NCPC^right} = \u221e`.",
+      "line": 126,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_2_xyz_dichotomy",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_2_chain_dichotomy",
+      "doc": "**Theorem 1.1(2), part 3 (Dynamic vs. static degree dichotomy on `\u2131_d^(n)`):** Over every field `F`, for all `d \u2265 2` and `n \u2265 1`, on `\u2131_d^(n)`, `deg_{NCPC^left} = deg_{NCPC^{2-sided}} = d` and `deg_{NCNS^left} = deg_{NCNS^{2-sided}} = (d - 1) * n + 1`.",
+      "line": 137,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_2_chain_dichotomy",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_3_dynamic_upper",
+      "doc": "**Theorem 1.1(3), upper bound (Dynamic `NCPC^left/R` on `\u2131_{exp,k}^(n)`):** There is an absolute constant `C` such that for every nonzero unital associative ring `R`, every `k \u2265 2`, and every `n \u2265 1`, dynamic `NCPC^left/R` refutes `\u2131_{exp,k}^(n)` in exact degree `2` (matching `ncpcDeg .left = 2`), `(2k + 1)n + 3` lines, and `\u2264 C * k^2 * n` total monomials.",
+      "line": 150,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_3_dynamic_upper",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_1_3_static_lower",
+      "doc": "**Theorem 1.1(3), lower bound and tightness (Static `NCNS^{2-sided}/R` on `\u2131_{exp,k}^(n)`):** For every nonzero unital associative ring `R`, every `k \u2265 2`, and every `n \u2265 1`: (i) every full two-sided `NCNS^{2-sided}/R` refutation `pf` of `\u2131_{exp,k}^(n)` has collected degree `\u2265 n + 1` and satisfies `\u2211_{r=1}^{M_0} |L_{0,r}|_mon \u2265 |\u22c3_{r=1}^{M_0} supp(L_{0,r})| \u2265 k^n`; (ii) both bounds are simultaneously attained by a refutation `pf\u2080` with `pf\u2080.deg = n + 1` and `\u2211 |L_{0,r}|_mon = k^n` (so `ncnsTwoSidedDeg = n + 1`).",
+      "line": 167,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_1_3_static_lower",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "rem_2_1_commutative_monomial_bound",
+      "doc": "**Remark 2.1 (Commutative monomial count of `(a_1 + ... + a_k)^n`):** Over any commutative semiring `R`, in commuting variables `a_1, ..., a_k`, the expanded polynomial `(\u2211_{j=1}^k a_j)^n \u2208 R[a_1, ..., a_k]` has at most `Nat.choose (n + k - 1) (k - 1)` monomials.",
+      "line": 182,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.rem_2_1_commutative_monomial_bound",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "rem_2_1_input_and_formula_size",
+      "doc": "**Remark 2.1, part 1 (Input monomial count of `\u2131_{exp,k}^(n)` and algebraic formula size `O(kn)`):** For every nonzero unital associative ring `R`, `k \u2265 2`, and `n \u2265 1`: (1) the `n + 2` input polynomials of `\u2131_{exp,k}^(n)` have exact total monomial count `(k + 1) n + 3` (`O(kn)`); (2) the static multiplier `(a_1 + ... + a_k)^n \u2208 R\u27e8X\u27e9` is computed by an algebraic formula of size at most `2 k n` (`O(kn)`).",
+      "line": 193,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.rem_2_1_input_and_formula_size",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "sec_5_beta_c_eq_4_maxcut",
+      "doc": "**Section 5 in-text identity (`\u03b2_C = 4 MaxCut(H)`):** For every finite simple graph `H`, the classical bipartite XOR Bell maximum equals `4 * MaxCut(H)`.",
+      "line": 211,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.sec_5_beta_c_eq_4_maxcut",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_5_1_1_sos2_to_ncsos2",
+      "doc": "**Lemma 5.1(1) (`SoS_2 \u2192 NCSoS_2` lift):** For any finite simple graph `H` and any `\u03b3 : \u211d`, a commutative degree-`2` SoS certificate for `\u03b3 - \u212c_{L(H)}` modulo `\u2110_{Bell}^{comm}` lifts to a non-commutative degree-`2` `NCSoS_2` certificate modulo `\u2110_{Bell}`; hence `\u03b3 < \u03b2_Q(H) \u2192 d_SoS(\u03b3) \u2265 4`.",
+      "line": 219,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_5_1_1_sos2_to_ncsos2",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_5_1_2_odd_cycle_sos4",
+      "doc": "**Lemma 5.1(2) (Odd-cycle `SoS_4` triangulation):** For every `m \u2265 1` and commuting variables `x_0, ..., x_{2m}` modulo `\u27e8x_k^2 - 1\u27e9` (indices mod `2m + 1`), `\u2211_{k=0}^{2m} (1 + x_k x_{k+1}) - 2 \u2261 (1/4) \u2211_{k=1}^{2m-1} ((x_0 + (-1)^{k-1} x_k)(x_k + x_{k+1}))^2`.",
+      "line": 228,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_5_1_2_odd_cycle_sos4",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "sec_5_explicit_s2_sos6",
+      "doc": "**Section 5 explicit `s = 2` degree-6 SoS identity:** On 5 binary variables modulo `\u27e8x_i^2 - 1\u27e9`, `(\u2211 x_i)^2 - 1 \u2261 (11/320) \u2211 (2 x_i + x_i e_2^{(-i)} - e_3^{(-i)})^2 + (17/320)(e_3 + 2 e_1)^2`.",
+      "line": 241,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.sec_5_explicit_s2_sos6",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_4_a_cycle_hypercube",
+      "doc": "**Theorem 1.4(a) (Connected three-regime classification on `C_{2m+1} \u25a1 Q_d`):** For all `m \u2265 1` and `d \u2265 2`, on `H = C_{2m+1} \u25a1 Q_d`: - `H` is connected, - `\u03b2_C = 2^d (2d(2m + 1) + 8m)`, - `\u03b2_Q = 2^d (2m + 1) (2d + 2 + 2 cos(\u03c0 / (2m + 1)))` (attained by 1-qubit-per-party observables on `|\u03a6^+\u27e9`), - additive gap `\u03b2_Q - \u03b2_C \u2265 2^d` (and `> 2 \u00b7 2^d` for `m \u2265 2`), - complete three-regime phase diagram: `\u03b3 < \u03b2_C \u2192 d_NCSoS = \u221e \u2227 d_SoS = \u221e`; `\u03b2_C \u2264 \u03b3 < \u03b2_Q \u2192 d_NCSoS = \u221e \u2227 d_SoS = 4`; `\u03b3 \u2265 \u03b2_Q \u2192 d_NCSoS = 2 \u2227 d_SoS = 2`.",
+      "line": 268,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_4_a_cycle_hypercube",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "sec_5_relative_gap_tendsto_zero",
+      "doc": "**Section 5 in-text (Relative gap `\u0398(1 / (d m))` and limit `0` on `C_{2m+1} \u25a1 Q_d`):** For every `m \u2265 1`: (1) for all `d \u2265 2`, `1 / (10 d m) \u2264 (\u03b2_Q - \u03b2_C) / \u03b2_C \u2264 1 / (d m)`; (2) as `d \u2192 \u221e`, the relative gap `(\u03b2_Q - \u03b2_C) / \u03b2_C` tends to `0`.",
+      "line": 288,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.sec_5_relative_gap_tendsto_zero",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_4_b_cycle_clique",
+      "doc": "**Theorem 1.4(b) (Four-regime growing-degree classification on `C_{2m+1} \u25a1 K_{2s+1}`):** For all `m \u2265 1` and `s \u2265 2`, unconditionally from Lean's standard axioms, on `H = C_{2m+1} \u25a1 K_{2s+1}`: - `H` is connected, - `\u03b2_C = 4s(s+1)(2m+1) + 8(2s+1)m`, `\u03b2_* = \u03b2_C + 2m + 1`, `\u03b2_Q = (2s+1)(2m+1)(2s + 3 + 2 cos(\u03c0/(2m+1)))` (attained by 1-qubit-per-party observables on `|\u03a6^+\u27e9`), - `\u03b2_Q - \u03b2_C \u2265 2m + 2s + 2` (so Regime 3 width `\u03b2_Q - \u03b2_* \u2265 2s + 1`), - complete four-regime phase diagram: `\u03b3 < \u03b2_C \u2192 d_NCSoS = \u221e \u2227 d_SoS = \u221e`; `\u03b2_C \u2264 \u03b3 < \u03b2_* \u2192 d_NCSoS = \u221e \u2227 d_SoS = 2s + 2`; `\u03b2_* \u2264 \u03b3 < \u03b2_Q \u2192 d_NCSoS = \u221e \u2227 d_SoS = 4`; `\u03b3 \u2265 \u03b2_Q \u2192 d_NCSoS = 2 \u2227 d_SoS = 2`.",
+      "line": 313,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_4_b_cycle_clique",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_a_archimedean",
+      "doc": "**Theorem 1.3(a), part 1 (Simplex LICQ and explicit degree-3 Archimedean witness):** For every `n \u2265 2`, the standard simplex `\u0394_n` satisfies LICQ at every point and its Putinar quadratic module `M(\u0394_n)` is explicitly Archimedean at degree `3`: `n - \u2016x\u2016_2^2 \u2208 M_3(\u0394_n)`.",
+      "line": 338,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_a_archimedean",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_a_upper_deg2",
+      "doc": "**Theorem 1.3(a), part 2 (`D_Kriv = D_Schm = D_Sten = 2`):** For every `n \u2265 2` and every `\u03b5 \u2265 0`, the polynomial `f_\u03b5(x) = x_1 x_2 + \u03b5` on `\u0394_n` satisfies `D_Kriv(f_\u03b5; \u0394_n) = D_Schm(f_\u03b5; \u0394_n) = D_Sten(f_\u03b5; \u0394_n) = 2`.",
+      "line": 346,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_a_upper_deg2",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_a_putinar_eps0",
+      "doc": "**Theorem 1.3(a), part 3 (`D_Put(x_1 x_2; \u0394_n) = \u221e`):** For every `n \u2265 2`, `x_1 x_2` admits no Putinar certificate of any finite degree on `\u0394_n`.",
+      "line": 354,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_a_putinar_eps0",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_a_putinar_lower",
+      "doc": "**Theorem 1.3(a), part 4 (`D_Put(x_1 x_2 + \u03b5; \u0394_n) > 1 / (8 \u03b5^{1/4})`):** For every `n \u2265 2` and every `\u03b5 \u2208 (0, 1]`, unconditionally from Lean's standard axioms, every degree-`D` Putinar certificate for `x_1 x_2 + \u03b5` on `\u0394_n` satisfies `D > 1 / (8 \u03b5^{1/4})`.",
+      "line": 362,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_a_putinar_lower",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_4_1_spectrahedral_pullback",
+      "doc": "**Lemma 4.1 (General Spectrahedral Degree-1 PSD Pullback):** Let `S` be a compact spectrahedron admitting an affine-linear readout `t : \ud835\udcb3 \u2192 [-1, 1]` with feasible endpoints `X^+, X^- \u2208 \ud835\udcb3` attaining `t(X^\u00b1) = \u00b11`. Let `G` be a connected simple 3-regular `\u03b7`-edge-expander on even `n = |V| \u2265 4` vertices with `(\u03b7/3) n > 4`, `\u03c3` an odd charge on `V`, `m \u2265 1`, `A_v \u227b 0` with `A_v \u2ab0 \u03bb_0 I_m` (`\u03bb_0 > 0`), and `\u03b5 > 0`. Then `F_A(X) := \u2211_{v \u2208 V} (1 - (-1)^{\u03c3(v)} \u220f_{e \u220b v} t(X_e)) A_v` satisfies: (1) `F_A(X) \u2ab0 2 \u03bb_0 I_m` for all `X \u2208 \ud835\udcb3^E`; (2) no degree-`2R` `m \u00d7 m` Matrix-Putinar certificate of `F_A \u2ab0 \u03b5 I_m` exists for `1 \u2264 R < (\u03b7/6) n`; (3) no degree-`2R` `m \u00d7 m` Full Matrix-Schm\u00fcdgen certificate of `F_A \u2ab0 \u03b5 I_m` exists for `1 \u2264 R < (\u03b7/12) n`.",
+      "line": 383,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_4_1_spectrahedral_pullback",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_4_1_compact_two_points_readout",
+      "doc": "**Lemma 4.1 (Any compact spectrahedron with two distinct points admits a readout and linear bounds):** Every compact spectrahedron `S` containing two distinct feasible points `X\u2081 \u2260 X\u2082 \u2208 S.feasible` admits an affine-linear readout `t : \ud835\udcb3 \u2192 [-1, 1]` attaining `\u00b11` at feasible endpoints `X\u207a, X\u207b \u2208 S.feasible`, and therefore inherits the full linear-degree Matrix-Putinar and Full Matrix-Schm\u00fcdgen lower bounds of Lemma 4.1 on `S^M`.",
+      "line": 416,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_4_1_compact_two_points_readout",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_b_kyp",
+      "doc": "**Theorem 1.3(b) \u2014 KYP passive-control spectrahedron instantiation:** For `d \u2265 2`, `r \u2265 1`, `\u03b1 > 0`, and `A + A^\u22a4 \u2aaf -2\u03b1 I_d`, the KYP spectrahedron `\ud835\udca6_KYP(A, B)` is compact, its readout `t_KYP(P, C, D) = 2 D_{1,1} - 1` maps into `[-1, 1]` and attains `\u00b11` at feasible endpoints, and the linear-degree Matrix-Putinar and Full Matrix-Schm\u00fcdgen lower bounds of Lemma 4.1 hold on `(\ud835\udca6_KYP(A, B))^M`.",
+      "line": 448,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_b_kyp",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_b_riccati",
+      "doc": "**Theorem 1.3(b) \u2014 Discrete-time LQR algebraic Riccati spectrahedron instantiation:** For `d \u2265 2`, `r \u2265 1`, `\u2016A\u2016_2 < 1`, and `Q, R_0 \u227b 0`, the naturally compact Riccati spectrahedron `\u211b_Ric(A, B, Q, R_0)` admits an SPD Riccati fixed point `P_* \u227b 0` such that `t_Ric(P) = (2 / Tr(P_*)) Tr(P) - 1` maps into `[-1, 1]` and attains `\u00b11` at feasible endpoints, and the linear-degree Matrix-Putinar and Full Matrix-Schm\u00fcdgen lower bounds of Lemma 4.1 hold on `(\u211b_Ric(A, B, Q, R_0))^M`.",
+      "line": 483,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_b_riccati",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_3_b_fiedler",
+      "doc": "**Theorem 1.3(b) \u2014 Fiedler algebraic-connectivity spectrahedron instantiation:** For `d \u2265 3` and `\u03bc \u2208 (0, d - 2]`, the Fiedler spectrahedron `\u2131_Fied,d(\u03bc)` is compact, its readout `t_Fied(w) = 2 w_{1,2} - 1` maps into `[-1, 1]` and attains `\u00b11` at feasible endpoints, and the linear-degree Matrix-Putinar and Full Matrix-Schm\u00fcdgen lower bounds of Lemma 4.1 hold on `(\u2131_Fied,d(\u03bc))^M`.",
+      "line": 520,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_3_b_fiedler",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1_1_cylinder_gip",
+      "doc": "**Lemma 3.1(1) (Cylinder-norm properties and BNS `GIP_{r_0, K}` discrepancy bound):** For `r_0 = d + 1 \u2265 2` (`d \u2265 1`) and `K \u2265 1`, `\u03bd_{r_0}^\u2102` is subadditive and submultiplicative, `E[(-1)^{GIP_{r_0, K}}] = (1 - 2^{-d})^K`, and for every `f : ({0, 1}^K)^{r_0} \u2192 \u2102`, `|E[f(y)(-1)^{GIP_{r_0, K}(y)}]| \u2264 \u03bd_{r_0}^\u2102(f) (1 - 2^{-d})^{K / 2^d} \u2264 \u03bd_{r_0}^\u2102(f) exp(-K / 4^d)`.",
+      "line": 553,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_1_1_cylinder_gip",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1_2_finite_group_svd",
+      "doc": "**Lemma 3.1(2) (Finite-group Peter\u2013Weyl SVD cylinder-norm bound):** For `r_0 \u2265 2`, `K \u2265 1`, every finite group `G` with `d_max(G) \u2264 D`, every tuple of functions `g_a : ({0, 1}^K)^{r_0 - 1} \u2192 G`, and every `S \u2286 G`, `\u03bd_{r_0}^\u2102(1[g_1(y^{(-1)}) \u22ef g_{r_0}(y^{(-r_0)}) \u2208 S]) \u2264 \u221a|S| \u00b7 D^{r_0 - 1}`.",
+      "line": 569,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_1_2_finite_group_svd",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1_3_virtually_abelian",
+      "doc": "**Lemma 3.1(3) (Virtually-abelian cylinder-norm bound):** For `r_0 \u2265 2`, `K \u2265 1`, `D \u2265 1`, `\u03c4 \u2265 1`, every (finite or infinite) group `G` with a normal abelian subgroup `A \u25c1 G` of finite index `\u2264 D`, every `g_a`, and every finite `S \u2286 G` with `|S| \u2264 \u03c4`, `\u03bd_{r_0}^\u2102(1[g_1 \u22ef g_{r_0} \u2208 S]) \u2264 min(\u03c4, \u221a(D \u03c4)) D^{r_0 - 1} = \u039b(D, \u03c4, r_0)`.",
+      "line": 584,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_1_3_virtually_abelian",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_1_4_boolean_comb",
+      "doc": "**Lemma 3.1(4) (Boolean combinations and sign-cells of `\ud835\udca2_D` gates):** With `\u039b := \u039b(D, \u03c4, r_0)`, every Boolean combination `E` of `S_grp` single-block gates from `\ud835\udca2_D` obeys `\u03bd_{r_0}^\u2102(E) \u2264 (2\u039b + 1)^{S_grp}`, and every sign-cell of `d_grp` such gates obeys `\u03bd_{r_0}^\u2102(1_\u211b) \u2264 (\u039b + 1)^{d_grp}`.",
+      "line": 598,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_1_4_boolean_comb",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_a_group_frege",
+      "doc": "**Theorem 1.2(a) (Non-abelian finite & infinite virtually-abelian group-product Frege):** For `r_0 = d + 1 \u2265 2`, `D \u2265 1`, `\u03c4 \u2265 1`, `\u039b = min(\u03c4, \u221a(D\u03c4)) D^d`, and `K \u2265 2^d`: (1) Every full-erasure non-monotone semantic Frege refutation of `F \u2218 GIP_{d+1, K}` over `\u22c3_{G \u2208 \ud835\udca2_D} GrpProd_{d+1}^{(\u03c4)} / G` satisfies either `s_ax w_0 > D_AD` or `12 w_0 T_dl (2\u039b + 1)^{S_grp} (1 - 2^{-d})^{K / 2^d} \u2265 1`. (2) Every arbitrary-size mixed-group decision-DAG refutation of `F \u2218 GIP_{d+1, K}` has depth `d_grp \u2265 K / (4^d ln(2(\u039b + 1)))`. (3) On any connected `3`-regular `\u03b7`-edge-expander `Tseitin_2 \u2218 GIP_{d+1, K}` with `N = |E| \u2265 6` and `K = 4^{d+1} N`, setting `D_AD = \u23082 \u03b7 N / 9\u2309 - 1`: (i) every `T_dl \u2264 2^N` refutation obeys `s_ax \u00b7 3 > D_AD` or `S_grp > 3N / log_2(2\u039b + 1)`; (ii) every decision-DAG refutation has depth `\u2265 K / (4^d ln(2(\u039b + 1)))`; (iii) syntactic `PC / \ud835\udd3d_2` refutes the lifted vertex-parity polynomials in degree `\u2264 d + 1`, line space `\u2264 3`, and `\u2264 4 K N^2 + 2 N` (`O_d(N^3)`) monomial occurrences.",
+      "line": 624,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_2_a_group_frege",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_a_abelian_poly_gate",
+      "doc": "**Theorem 1.2(a) (`D = 1` covers all degree-`\u2264 d` abelian polynomial-equality gates):** For `r_0 = d + 1 \u2265 2`, `N`, `K`, every finite or infinite abelian group `(A, +)`, every degree-`\u2264 d` multilinear polynomial `P` over `A`, and every target `c : A`, the equality gate `1[P(y) = c]` belongs to `GlobalGrpClassD N (d + 1) K 1 1`.",
+      "line": 665,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_2_a_abelian_poly_gate",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "sec_3_tseitin_vertex_parity_size",
+      "doc": "**Section 3 in-text (Vertex-parity lifted encoding total size):** On any 3-regular graph `G` with `N = |E|` edges, `3 |V| = 2 N` and the `|V|` algebraic lifted vertex-parity polynomials `tseitinGIPPoly G \u03c3 r0 K` have total monomial count at most `(3 K + 1) |V| \u2264 3 K N` (`O_d(N^2)` for `K = 4^{d+1} N`, and `O(N^2 (log N)^2)` for `K = \u2308C N (log_2 N)^2\u2309`).",
+      "line": 680,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.sec_3_tseitin_vertex_parity_size",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_2_1_ltf_gt_protocol",
+      "doc": "**Lemma 3.2(1) (Real halfspace reduction to Greater-Than and public-coin protocol):** For every `K \u2265 1`, every unbounded-real-weight halfspace `G(u, v) = 1[a^\u22a4 u + b^\u22a4 v \u2265 \u03b8]`, and every `\u03b4' \u2208 (0, 1)`, there is a public-coin two-party protocol exchanging at most `B_GT(K + 1, \u03b4')` bits with error `\u2264 \u03b4'` on every input `(u, v) \u2208 {0, 1}^K \u00d7 {0, 1}^K`.",
+      "line": 693,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_2_1_ltf_gt_protocol",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "lem_3_2_2_ltf_lin_discrepancy",
+      "doc": "**Lemma 3.2(2) (Single-block discrepancy of `S_LTF` halfspaces and `S_lin` mod-`q` congruences):** For any `K \u2265 1`, `Q \u2265 2`, `\u03b5_0 \u2208 (0, 1)`, and any Boolean function `E` of `S_LTF` real halfspaces and `S_lin` linear congruences mod `q \u2264 Q`, putting `B := B'_LTF + S_lin \u2308log_2 Q\u2309`, we have `|E_{u,v}[E(u, v)(-1)^{IP_K(u, v)}]| \u2264 (\u03b5_0 / 2) 1[S_LTF \u2265 1] + 2^{B - K/2}`.",
+      "line": 704,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.lem_3_2_2_ltf_lin_discrepancy",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_b_ltf_frege",
+      "doc": "**Theorem 1.2(b) (Unbounded-real-weight halfspaces plus mixed-modulus congruences):** For every `K \u2265 1` and `Q \u2265 2`: (1) Every full-erasure non-monotone semantic Frege refutation of `F \u2218 IP_K` over `LTF_{W=\u221e} \u222a \u22c3_{q \u2264 Q} lin_{\u2124_q}` satisfies either `s_ax w_0 > D_AD` or `2 B_LTF + 2 S_lin \u2308log_2 Q\u2309 + 2 log_2(8 w_0 T_dl) > K`. (2) On any connected `3`-regular `\u03b7`-edge-expander `Tseitin_2 \u2218 IP_K` (`N = |E| \u2265 6`), the exact same closed-form trade-off holds with `w_0 = 3` and `D_AD = \u23082 \u03b7 N / 9\u2309 - 1`, whereas syntactic `PC / \ud835\udd3d_2` refutes the lifted vertex-parity polynomials in degree `\u2264 2` and line space `\u2264 3`.",
+      "line": 732,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_2_b_ltf_frege",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    },
+    {
+      "name": "thm_1_2_b_ltf_asymptotic",
+      "doc": "**Theorem 1.2(b), asymptotic specialization (`Q = N^b`, `K = \u2308C N (log_2 N)^2\u2309`, `T_dl \u2264 N^a`):** For all `a : \u2115`, `b \u2265 1`, `\u03b7 > 0`, and `C > 0`, there exist `c > 0` and `N\u2080 \u2265 6` such that for every connected `3`-regular `\u03b7`-edge-expander `G` with `N \u2265 N\u2080` edges, odd charge `\u03c3`, `Q = N^b`, and `K = \u2308C N (log_2 N)^2\u2309`, every polynomial-download (`T_dl \u2264 N^a`) refutation of `Tseitin_2 \u2218 IP_K` satisfies either `s_ax \u2265 c N` or `S_LTF (log_2 N)^2 + S_lin log_2 N \u2265 c N (log_2 N)^2` (in particular, `S_LTF \u2265 (c/2) N` whenever `S_lin \u2264 (c/2) N log_2 N`).",
+      "line": 775,
+      "direct_cited_input": null,
+      "qualified_name": "ProofComplexity.Paper.thm_1_2_b_ltf_asymptotic",
+      "file": "ProofComplexity/Paper/Statements.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checks": [],
+      "background_facts": [],
+      "status": "PROVED"
+    }
+  ],
+  "computer_checks": [],
+  "background_facts": [],
+  "not_formalized": []
+}
