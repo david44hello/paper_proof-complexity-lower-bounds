@@ -15,7 +15,7 @@
 
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \usepackage[all]{hypcap}
-\hypersetup{pdftitle={Expanded Version of "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"},pdfauthor={Dave Goel}}
+\hypersetup{pdftitle={Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems},pdfauthor={Dave Goel}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
@@ -31,7 +31,6 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
-\newcommand{\T}{\mathbb{T}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\one}{\mathbf{1}}
@@ -43,33 +42,25 @@
 \newcommand{\dom}{\operatorname{dom}}
 \newcommand{\blk}{\operatorname{blk}}
 \newcommand{\Sat}{\operatorname{Sat}}
-\newcommand{\Res}{\mathrm{Res}}
 \newcommand{\PC}{\mathrm{PC}}
+\newcommand{\NCPC}{\mathrm{NC\text{-}PC}}
+\newcommand{\NCNS}{\mathrm{NC\text{-}NS}}
 \newcommand{\SoS}{\mathrm{SoS}}
 \newcommand{\NCSoS}{\mathrm{NC\text{-}SoS}}
 \newcommand{\GIP}{\mathrm{GIP}}
 \newcommand{\IP}{\mathrm{IP}}
 \newcommand{\LTF}{\mathrm{LTF}}
-\newcommand{\Iter}{\mathrm{Iter}}
 \newcommand{\Tseitin}{\mathrm{Tseitin}}
 \newcommand{\MaxCut}{\mathrm{MaxCut}}
-\newcommand{\Tower}{\mathrm{Tower}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\Pf}{\operatorname{Pf}}
-\newcommand{\HHaf}{\mathrm{HHaf}}
-\newcommand{\Arf}{\operatorname{Arf}}
-\newcommand{\Sub}{\mathrm{Sub}}
-\newcommand{\Part}{\mathrm{Part}}
-\newcommand{\IPS}{\mathrm{IPS}}
-\newcommand{\NCPC}{\mathrm{NC\text{-}PC}}
-\newcommand{\NCNS}{\mathrm{NC\text{-}NS}}
 
-\newcommand{\paperversion}{1.30}
-\newcommand{\paperdate}{November 30, 2026}
+\newcommand{\paperversion}{2.00}
+\newcommand{\paperdate}{December 1, 2026}
 \newcommand{\paperfirstdate}{November 30, 2026}
 
-\title[Expanded: Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proofs]{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}
+\title[Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proofs]{Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems}
 \author{Dave Goel}
+
+\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2611.01491}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
@@ -79,52 +70,37 @@
 
 \begin{document}
 
-\maketitle
+\maketitle\footnotetext[1]{\fnone}
 \vspace{-12pt}
 
 \begin{center}
 \footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
 \end{center}
 
-\medskip
-\begin{center}
-\small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelFocused}: \url{https://doi.org/10.5281/zenodo.24685419}
-\end{center}
-\medskip
-
 \begin{abstract}
-This longer edition reproduces verbatim the full proofs of all four core lower-bound theorems from the companion focused paper (Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}) and adds four further groups of results (Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality}). Section~\ref{sec:ext-positivstellensatz} gives further degree lower bounds and exact degrees for polynomial and matrix positivity certificates, including a compact set on which some positive polynomials have no Putinar certificate. Section~\ref{sec:ext-frege} proves memory and decision-diagram depth lower bounds when proof lines test properties of graphs. Section~\ref{sec:ext-ips-nc} proves size lower bounds in the Ideal Proof System, where a refutation is one algebraic expression (for most random instances in Sections~\ref{subsec:ml-formula-ips}--\ref{subsec:kpass-oabp-ips}, and an explicit instance in Section~\ref{subsec:comb-ips}). Section~\ref{sec:polar-contextuality} determines the classical and quantum maxima for three families of binary orthogonal polar graphs and identifies exactly when the quantum maximum exceeds the classical one.
+We prove four lower-bound theorems on the limits of algebraic, space-bounded, and semidefinite proof systems. A proof system is a fixed set of rules for proving that equations have no solution or that an inequality holds; a lower bound shows that, under those rules, some proofs must use many terms, large working memory, or high polynomial degree. First, for all integers $k \ge 2$ and $n \ge 1$ and every nonzero associative ring with~$1$, a system of $n + 2$ equations in non-commuting variables has a step-by-step refutation (dynamic left polynomial calculus) of degree~$2$ with $O(k^2 n)$ monomials, while every one-shot refutation (static two-sided Nullstellensatz) needs at least $k^n$ written-out monomials; over every field we also compare these systems with their commutative and one-sided versions. Second, we study semantic proofs whose lines combine group-product gates (testing whether a product of group elements read from the input lands in a small accepted set, with a fixed number of factors, over finite groups of bounded irreducible representation dimension or groups with a normal abelian subgroup of bounded index), or real halfspaces and modular congruences. On lifted formulas (each variable replaced by a block of new variables), we prove trade-offs between proof memory and the number of times input clauses are loaded; in the group cases, decision diagrams (querying one gate per node) of any size need depth proportional to the block length.
 
-More specifically, Section~\ref{sec:ext-positivstellensatz} confirms a case of the Baldi--Ko\v{c}vara $\Omega(\varepsilon^{-1/4})$ Archimedean LICQ Putinar lower-bound conjecture on curved non-polyhedral Euclidean lenses, records explicit degree separations on product powers of the classical Jacobi--Prestel compact non-Archimedean domain, proves exact weighted-variance simplex P\'olya and dual-polytope cross-polytope Krivine degree laws, and establishes linear-degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen lower bounds on $M$-fold products of Stein--Lyapunov, Quantum-Gaussian Heisenberg covariance, and Schur--Carath\'eodory--Fej\'er spectrahedra. Section~\ref{sec:ext-frege} proves space--download and arbitrary-size DAG depth barriers across six classes of graph gates with any number of edges on a fixed number of vertices (over finite semirings and finite groups, with each edge switched by a function of boundedly many variables). Section~\ref{sec:ext-ips-nc} proves, for most random instances, $N^{\Omega(\log N)}$ unbounded-depth syntactic multilinear formula $\IPS_{\mathrm{LIN}}$ lower bounds over integers modulo an even number and, away from characteristic~$2$, exponential sum-of-$k$-pass $\mathrm{oABP}$ $\IPS_{\mathrm{LIN}'}$ lower bounds for small $k$, together with linear and near-linear bounds on the family size parameter~$d$ for seven combinatorial matrix and hypergraph families via an explicit matching axiom. Section~\ref{sec:polar-contextuality} derives the exact independence numbers $\alpha$ (by an $\F_2$-Gram-rank and Arf-invariant argument) and Lov\'asz numbers $\vartheta$ (from the graph spectra) of the families $VO^+(2m,2)$ and $NO^\pm(2m,2)$, establishing an exact $m=4$ contextuality phase transition on $VO^+/NO^+$ versus strict separation on $NO^-$ for every $m \ge 3$ (with $\vartheta/\alpha$ growing exponentially in~$m$).
+Third, on the standard $n$-simplex $\Delta_n$ ($n \ge 2$), a short elementary proof shows that certifying $x_1 x_2 + \varepsilon$ positive needs Putinar degree above $\frac{1}{8}\varepsilon^{-1/4}$ for $0 < \varepsilon \le 1$ (no certificate exists at $\varepsilon = 0$), although Schm\"udgen, Krivine, and Stengle certificates have degree~$2$; moreover, on a product of $M$ copies of any compact spectrahedron with at least two points, we construct matrix inequalities whose Putinar and Schm\"udgen certificates need degree linear in~$M$. Fourth, for two infinite families of XOR Bell inequalities we determine, for every proposed upper bound $\gamma$ on the two-party game score, whether a commutative (classical) and a non-commutative (quantum) sum-of-squares certificate exist, and their exact smallest degrees.\footnotemark[1]
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A proof system is a fixed set of rules for writing mathematical proofs. A lower bound shows that, under those rules, some proofs must be long, need much working memory, or have high polynomial degree. Since Cook and Reckhow~\cite{CR79} formulated propositional proof complexity as the structural program for separating $\mathsf{NP}$ from $\mathsf{coNP}$, the field has charted a rich hierarchy of algebraic, space-bounded, and semialgebraic proof systems---surveyed in the monographs and overviews of Kraj\'{i}\v{c}ek~\cite{Kra19}, Razborov~\cite{Raz16}, Nordstr\"om~\cite{Nor13}, and Fleming, Kothari, and Pitassi~\cite{FKP19}. While superpolynomial lower bounds for unrestricted Frege systems, and $\mathsf{P}$ versus $\mathsf{NP}$ itself, remain open, this expanded edition presents both the four modular core lower-bound theorems of the companion focused article~\cite{GoelFocused} (Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}, reproduced verbatim) and four further groups of results (Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality}).
+A proof system is a fixed set of rules for writing mathematical proofs. A lower bound shows that, under those rules, some proofs must be long, need much working memory, or have high polynomial degree. Since Cook and Reckhow~\cite{CR79} formulated propositional proof complexity as the structural program for separating $\mathsf{NP}$ from $\mathsf{coNP}$, the field has charted a rich hierarchy of algebraic, space-bounded, and semialgebraic proof systems---surveyed in the monographs and overviews of Kraj\'{i}\v{c}ek~\cite{Kra19}, Razborov~\cite{Raz16}, Nordstr\"om~\cite{Nor13}, and Fleming, Kothari, and Pitassi~\cite{FKP19}. These systems model reasoning in automated satisfiability (SAT) solving, polynomial-ideal refutations, robust semidefinite optimization, and quantum nonlocality. While superpolynomial lower bounds for unrestricted Frege systems (propositional proof systems manipulating general formulas), and $\mathsf{P}$ versus $\mathsf{NP}$ itself, remain open, this paper establishes four modular, unconditional lower-bound theorems (self-contained modulo the cited classical tools below) in four active areas:
 
-\input{fig1_before_after_v130.tex}
+\input{fig1_before_after_v200.tex}
 
-The four core arenas addressed in Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos} are:
 \begin{enumerate}
-  \item \emph{Free-variable non-commutative algebraic proof systems} (Theorem~\ref{thm:nc-pc-ns}, Section~\ref{sec:nc-pc-ns}), extending non-commutative formula and algebraic proof analyses~\cite{Nis91,LTW18} with an exact full two-sided $\ge k^n$ written-out monomial-size lower bound over every nonzero unital associative ring $R$ (versus degree-$2$, $O(k^2 n)$ dynamic $\NCPC^{\mathrm{left}}/R$; as an algebraic formula, the static multiplier has size $O(kn)$, Remark~\ref{rem:nc-formula-size}), an all-field (including $\operatorname{char}\F = 2$) matrix-projector soundness gap, exact degree-preserving commutator simulation, and one-sided versus two-sided degree dichotomies.
-  \item \emph{Proof space for rich-gate semantic Frege systems} (Theorem~\ref{thm:frege-space}, Section~\ref{sec:frege-space}), complementing space complexity and low-communication length--space trade-offs~\cite{ET01,AD08,BN08,BN11,HN12,Nor13,GPT15,GooP18} with Peter--Weyl SVD bounds that, for a fixed number $\tau$ of accepted values, do not depend on the group order for group-product gates over finite groups of bounded irreducible representation dimension and over groups with a normal abelian subgroup of bounded index, together with an explicit download-count trade-off for unbounded-real-weight halfspaces plus polynomial-modulus congruences on lifted expander Tseitin axioms ($N$ counts base variables before lifting; lifted formulas have $\Theta(N^2)$ variables or more).
-  \item \emph{Quantitative Archimedean Putinar rates and matrix Positivstellensatz lower bounds} (Theorem~\ref{thm:matrix-putinar}, Section~\ref{sec:matrix-putinar}), building on the cube Putinar-versus-Schm\"udgen separations of Baldi--Slot~\cite{BS24} and Taveira Blomenhofer et al.~\cite[Theorem~2.12 and Remark~2.13]{TB26} (and convergence-rate analyses~\cite{Sch91,Put93,BEFB94,SH06,TT26}) with an explicit-constant elementary $\Omega(\varepsilon^{-1/4})$ LICQ simplex separation ($D_{\mathrm{Put}} > \frac{1}{8}\varepsilon^{-1/4}$ versus degree~$2$) and a degree-$1$ matrix square-root pullback (zero degree inflation for Matrix-Putinar, at most factor-$2$ for Full Matrix-Schm\"udgen) on $M$-fold products of any non-singleton compact spectrahedron (illustrated on KYP, LQR Riccati, and Fiedler spectrahedra).
-  \item \emph{Complete non-commutative versus commutative $\SoS$ phase diagrams} (Theorem~\ref{thm:ncsos-phases}, Section~\ref{sec:ncsos}), building on Tsirelson's XOR-game exactness~\cite{Tsi87,Weh06}, Navascu\'es--Pironio--Ac\'in (NPA)~\cite{PNA10}, and exact commutative $\SoS$ degrees~\cite{Gri01b,Lau03,FSP16,KY26} to construct both a connected family with additive quantum--classical gap $\ge 2^d = \Theta(n/m)$ at exact degree~$4$ (relative gap tending to~$0$) and a four-regime growing-degree ($2s+2 \to 4 \to 2$) complete classification.
+  \item \emph{Free-variable non-commutative algebraic proof systems.} We compare two ways to certify that polynomial equations in non-commuting variables have no solution: building the contradiction step by step, or writing it down all at once. Non-commutative algebraic computation has been studied since Nisan~\cite{Nis91}, and Li, Tzameret, and Wang~\cite{LTW18} characterized propositional proofs via non-commutative formulas over fields. To our knowledge, no prior result established an exact exponential separation ($\ge k^n$ versus $O(k^2 n)$ written-out monomials) between static two-sided non-commutative Nullstellensatz ($\NCNS^{\text{2-sided}}$) and dynamic left polynomial calculus ($\NCPC^{\mathrm{left}}$) uniformly across every nonzero unital associative ring~$R$. Over every field $\F$ (including $\operatorname{char}\F = 2$), we also exhibit a system that the commutative rules refute although it has a solution in $2 \times 2$ matrices over the algebraic closure $\overline{\F}$ (so no non-commutative refutation exists), prove exact degree-preserving commutator simulation with explicit monomial-sum overhead, and establish exact one-sided versus two-sided degree dichotomies. (The exponential bound counts written-out monomials; as an algebraic formula, the static multiplier has size $O(kn)$, Remark~\ref{rem:nc-formula-size}.)
+  \item \emph{Proof space for rich-gate semantic Frege systems.} Here a proof holds formulas in a working memory; at each step it may load (download) an input axiom, draw a sound logical conclusion, or erase, and we ask how much memory it needs. Proof space was introduced and developed in~\cite{ET01,AD08,BN08,BN11,Nor13}. Galesi, Pudl\'ak, and Thapen~\cite{GPT15} proved super-constant space lower bounds for bounded-weight cutting planes alongside a constant space-$5$ upper bound for unbounded-weight cutting planes (ruling out pure space lower bounds without a length or load bound). Huynh and Nordstr\"om~\cite{HN12} and G\"o\"os and Pitassi~\cite{GooP18} proved length--space lower bounds for semantic cutting planes with unbounded weights and for other proof systems whose lines have low randomized communication cost. To our knowledge, no prior bound established, for gates with a fixed number $\tau$ of accepted values, group-order-independent space--download trade-offs and arbitrary-size decision-DAG depth bounds for semantic Frege systems over finite non-abelian groups of bounded irreducible representation dimension or infinite virtually-abelian groups of bounded index. We also prove an explicit closed-form download-count trade-off (allowing unlimited zero-download internal inferences) for lines mixing unbounded-real-weight halfspaces with polynomial-modulus congruences on lifted expander Tseitin axioms, which polynomial calculus over $\F_2$ ($\PC/\F_2$) refutes in constant line space. Here $N$ counts the variables of the base formula before lifting; the lifted formula has $\Theta(N^2)$ variables in the group case (and $\Theta(N^2(\log N)^2)$ with halfspaces).
+  \item \emph{Quantitative Archimedean Putinar rates and matrix Positivstellensatz lower bounds.} A Positivstellensatz certificate proves that a polynomial is positive on a set by writing it through sums of squares and the defining constraints, and we ask how large its degree must be. Schm\"udgen~\cite{Sch91} proved that positivity certificates exist on every compact semialgebraic set, Putinar~\cite{Put93} strengthened the representation under the Archimedean quadratic-module condition, and Scherer and Hol~\cite{SH06} extended Putinar's theorem to $m \times m$ matrix-valued polynomials governing robust semidefinite programs (SDPs) in control theory~\cite{BEFB94} (with polynomial degree upper bounds for fixed Archimedean polynomial matrix constraints proved by Huang~\cite{Hua25}). Baldi and Slot~\cite{BS24} proved that $(1-x_1^2)(1-x_2^2) + \varepsilon$, which has a Schm\"udgen certificate of degree~$4$, needs Putinar degree $\Omega(\varepsilon^{-1/8})$ on the hypercube. Taveira Blomenhofer et al.~\cite{TB26} raised this hypercube separation to the optimal $\Omega(\varepsilon^{-1/4})$~\cite[Theorem~2.12]{TB26} and proved the $\Theta(1/k^4)$ worst-case error rate at certificate degree~$k$ under the linear independence constraint qualification (LICQ: active constraint gradients are linearly independent at every boundary point; see also Tran and Toh~\cite{TT26}); they record a conjecture of Baldi and Ko\v{c}vara that $g_1 g_2 + \varepsilon$ behaves the same way for any two constraints meeting transversally whose quadratic module is Archimedean~\cite[Remark~2.13]{TB26}. We prove the same $\Omega(\varepsilon^{-1/4})$ gap on the simplex $\Delta_n$, for $x_1 x_2 + \varepsilon$, with the explicit bound: Putinar degree above $\frac{1}{8}\varepsilon^{-1/4}$ for all $0 < \varepsilon \le 1$ (no certificate at $\varepsilon = 0$) and a short elementary proof; there Schm\"udgen, Krivine, and Stengle certificates all have degree~$2$. We also give a unified degree-$1$ matrix square-root change of variables (pullback) that transfers Grigoriev's expander Tseitin bound~\cite{Gri01a} to linear $\Omega(M)$ degree lower bounds for $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen certificates on $M$-fold products $\mathcal{X}^M$ of compact spectrahedra (illustrated on Kalman--Yakubovich--Popov, discrete-time linear-quadratic regulator Riccati, and Fiedler spectrahedra).
+  \item \emph{Complete non-commutative versus commutative sum-of-squares ($\SoS$) phase diagrams.} A Bell inequality bounds the score of a two-party game: classical players reach at most $\beta_C$ and quantum players reach at most $\beta_Q$, and we ask which proposed bounds $\gamma$ admit a sum-of-squares proof with commuting variables and with non-commuting variables. By Tsirelson's theorem for bipartite XOR games~\cite{Tsi87,Weh06} and the non-commutative sum-of-squares ($\NCSoS$ / Navascu\'es--Pironio--Ac\'in, NPA) hierarchy of Pironio, Navascu\'es, and Ac\'in~\cite{PNA10}, degree-$2$ $\NCSoS_2$ is exact at the quantum maximum $\beta_Q$ of any bipartite XOR Bell operator, while Grigoriev~\cite{Gri01b}, Laurent~\cite{Lau03}, and Fawzi, Saunderson, and Parrilo~\cite{FSP16} pinned down exact commutative $\SoS$ degrees for knapsack and odd-clique constraints (see also Kunisky and Yu~\cite{KY26} for linear-algebraic $\SoS$ degrees). To our knowledge, no prior construction gave connected infinite XOR Bell families on $n = 2^d(2m+1)$ vertices (a cycle of length $2m+1$ times a $d$-dimensional hypercube) classifying every threshold $\gamma$ with additive gap $\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ at exact commutative degree~$4$ (the relative gap tends to~$0$), or a family (odd cycle times odd clique on $2s+1$ vertices) stepping through four exact regimes with commutative $\SoS$ degree $2s+2 \to 4 \to 2$.
 \end{enumerate}
 
-Beyond the focused edition, Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality} prove four further groups of results:
-\begin{itemize}
-  \item \textbf{Section~\ref{sec:ext-positivstellensatz} (Extended Scalar \& Matrix Positivstellensatz):} Curved non-polyhedral Euclidean-lens $\Omega(\varepsilon^{-1/4})$ separation (confirming the Baldi--Ko\v{c}vara transversal-constraint conjecture~\cite[Remark~2.13]{TB26} on an explicit two-constraint curved domain); explicit degree separations on product powers $K_{\mathrm{PD}}^{(2m)}$ of the classical Jacobi--Prestel compact non-Archimedean domain; exact weighted-variance simplex P\'olya degree law across all interior probability vectors; exact $\ell_\infty$-vs.-$\ell_1$ dual-polytope cross-polytope Krivine law; and linear $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen bounds on $M$-fold products of Stein--Lyapunov, Quantum-Gaussian Heisenberg, and Schur contraction spectrahedra.
-  \item \textbf{Section~\ref{sec:ext-frege} (Graph-Structure \& Semiring Frege Space):} Six exact gluing identities yielding space--download and arbitrary-size DAG depth barriers independent of edge count (on a fixed number of vertices, over finite semirings and finite groups, with bounded-variable edge switches) for absorptive-semiring Kleene closure, finite-group gain-graph holonomy, $2$-edge-connectivity, $2$-vertex-connectivity block-cut forests, $c$-capped Betti profiles, and loopless Eulerian mod-$q$ degree profiles.
-  \item \textbf{Section~\ref{sec:ext-ips-nc} (Exponential and Combinatorial $\IPS_{\mathrm{LIN}}$ / $\IPS_{\mathrm{LIN}'}$ Lower Bounds):} For most random instances, $N^{\Omega(\log N)}$ unbounded-depth syntactic multilinear formula $\IPS_{\mathrm{LIN}}$ lower bounds (over integers modulo an even number) and exponential sum-of-arbitrary-order $k$-pass $\mathrm{oABP}$ $\IPS_{\mathrm{LIN}'}$ lower bounds (away from characteristic~$2$, small~$k$), plus linear and near-linear bounds on the size parameter~$d$ for seven combinatorial matrix and hypergraph families via an explicit deterministic matching instance.
-  \item \textbf{Section~\ref{sec:polar-contextuality} (Classical--Quantum Gaps on Orthogonal Polar Graphs):} Exact determination of where $\NCSoS$ and commutative $\SoS$ certificates exist on the polar-graph families $VO^+(2m,2)$ and $NO^\pm(2m,2)$ via $\F_2$-Gram-rank and Arf-invariant formulas (in the separation window $[\alpha,\vartheta)$, $\NCSoS = \infty$ while the commutative degree lies in $[4, 2\alpha]$, with its exact value open; Figure~\ref{fig:polar-contextuality}).
-\end{itemize}
+Figure~\ref{fig:before-after} summarizes the before-and-after advances in all four areas. Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos} are modular and independently readable; all proofs are self-contained modulo classical approximation inequalities~\cite{Mar89,Ber12,Riv90}, standard representation theory, discrepancy, and expander-Tseitin width bounds~\cite{Ser77,CG88,BNS92,Nis93,BW01,AD08}, and the sum-of-squares degree bounds of Grigoriev~\cite{Gri01b}, Laurent~\cite{Lau03}, and Fawzi, Saunderson, and Parrilo~\cite{FSP16}. Natural open boundaries at each theorem are discussed in Section~\ref{sec:discussion}.
 
-Figure~\ref{fig:before-after} summarizes the core before-and-after advances in all four areas. All proofs are self-contained modulo standard classical theorems~\cite{Cay1889,Mar89,Ber12,Men27,Hoe63,Riv90,Ste90,BW01,AD08} and the sum-of-squares degree bounds of Grigoriev~\cite{Gri01b}, Laurent~\cite{Lau03}, and Fawzi, Saunderson, and Parrilo~\cite{FSP16}.
+\subsection{Notation Overview and Statements of the Main Results}\label{subsec:main-theorems}
 
-\subsection{Notation Overview and Statements of the Four Core Theorems}\label{subsec:main-theorems}
-
-These symbols are needed only for the formal statements below (each is defined in full in Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}; companion theorems are stated and proved in Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality}):
+These symbols are needed only for the formal statements below (each is defined in full at the start of Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}):
 \begin{itemize}
   \item \emph{Section~\ref{sec:nc-pc-ns}:} $R\langle X\rangle$ is the free associative algebra over a nonzero unital associative ring $R$; $\NCPC^{\mathrm{left/right/2\text{-}sided}}$ denotes dynamic polynomial calculus with left, right, or two-sided variable multiplication; $\NCNS^{\mathrm{left/2\text{-}sided}}$ denotes static Nullstellensatz certificates; $\mathcal{F}_{\mathrm{comm}}$ is the image of $\mathcal{F}$ under abelianization; and $|p|_{\mathrm{mon}}$ counts nonzero monomials in $p$.
   \item \emph{Section~\ref{sec:frege-space}:} $F$ is an unsatisfiable $w_0$-CNF (conjunctive normal form with at most $w_0$ literals per clause) on $N$ base variables admitting an Atserias--Dalmau $D_{\mathrm{AD}}$-extendable partial-assignment family~\cite{AD08}. In a lifted formula $F \circ g$, each base variable of $F$ is replaced by a gadget $g$ on a fresh block of bits, and each base clause $C \in F$ is downloadable as \emph{one semantic block-axiom} $C \circ g$; specifically, $\GIP_{r_0,K}(\mathbf{y}) := \bigoplus_{j=1}^K \prod_{a=1}^{r_0} y_j^{(a)}$ is the $r_0$-party generalized inner product on $r_0 K$ bits, $\IP_K := \GIP_{2,K}$ is the $2$-party inner product, $\Tseitin_2$ is the unsatisfiable mod-$2$ vertex-parity formula of a $3$-regular expander graph with odd total charge, and $\PC/\F_2$ is ordinary polynomial calculus over the two-element field $\F_2$. A full-erasure non-monotone semantic Frege refutation tracks total axiom downloads $T_{\mathrm{dl}}$, peak live input axioms $s_{\mathrm{ax}}$, and peak distinct live gates $S_{\mathrm{grp}}$ (or $S_{\LTF}, S_{\mathrm{lin}}$) over $\mathrm{GrpProd}_{r_0}^{(\tau)}/G$ ($r_0$-party $\tau$-target group-product gates), $\LTF_{W=\infty}$ (unbounded-real-weight halfspaces), and $\mathrm{lin}_{\Z_q}$ (mod-$q$ linear congruences).
@@ -236,7 +212,7 @@ Here we show that even proofs with rich group-product, halfspace, or congruence 
 
 For a gadget $g : \{0,1\}^B \to \{0,1\}$, in the lifted formula $\Phi := F \circ g$ on $N_{\mathrm{tot}} := N B$ Boolean variables (grouped into $N$ disjoint blocks $\mathbf{y}_1,\dots,\mathbf{y}_N \in \{0,1\}^B$), \emph{each base clause $C \in F$ is downloadable as one semantic block-axiom $C \circ g$} (equivalently, the Boolean predicate $C(g(\mathbf{y}_1),\dots,g(\mathbf{y}_N)) \in \{0,1\}$). In the \emph{full-erasure non-monotone semantic Frege space model} over a gate class $\mathcal{C}$, a refutation $\Pi = (\mathcal{M}_0,\dots,\mathcal{M}_T)$ ($\mathcal{M}_t = \mathcal{A}_t \sqcup \mathcal{D}_t$, $\mathcal{M}_0 = \emptyset$, $\bot \in \mathcal{D}_T$) advances by axiom downloads (adding one block-axiom $C \circ g \in \Phi$ to $\mathcal{A}_t$; total download count $T_{\mathrm{dl}}$), arbitrary erasures, and arbitrary-fan-in sound semantic inferences $\mathcal{M}_t \models C_{\mathrm{new}}$, where each derived line is an arbitrary Boolean function of gates from $\mathcal{C}$. Write $s_{\mathrm{ax}} := \max_t |\mathcal{A}_t|$, let $S_{\mathrm{grp}}$ (resp.\ $S_{\LTF}, S_{\mathrm{lin}}$) denote the peak number of distinct live gates of each type appearing across $\mathcal{D}_t$, let $\Sat(\mathcal{D}_t)$ denote the set of assignments satisfying every line of $\mathcal{D}_t$, and let $\blk(\mathcal{A}_t) \subseteq [N]$ denote the set of base variables whose blocks are mentioned by $\mathcal{A}_t$ (so $|\blk(\mathcal{A}_t)| \le s_{\mathrm{ax}} w_0$).
 
-For $r_0 := d + 1 \ge 2$ and block length $K \ge 1$, partition the $N_{\mathrm{tot}} := N r_0 K$ Boolean variables into $r_0$ global player blocks $\mathbf{y} = (\mathbf{y}^{(1)},\dots,\mathbf{y}^{(r_0)})$ where $\mathbf{y}^{(a)} = (\mathbf{y}_1^{(a)},\dots,\mathbf{y}_N^{(a)}) \in (\{0,1\}^K)^N$, put $\mathbf{y}_i := (\mathbf{y}_i^{(1)},\dots,\mathbf{y}_i^{(r_0)}) \in (\{0,1\}^K)^{r_0}$ for each $i \in [N]$, set $\GIP_{r_0,K}(\mathbf{y}_i) := \bigoplus_{j=1}^K \prod_{a=1}^{r_0} y_{i,j}^{(a)}$, and let $\Phi := F \circ \GIP_{r_0,K}$. In the lifted $3$-regular expander Tseitin formula $\Tseitin_2 \circ \GIP_{r_0,K}$ (and $\Tseitin_2 \circ \IP_K$ below), each vertex $v \in V$ carries the single degree-$(d+1)$ (resp.\ degree-$2$) algebraic vertex-parity axiom $\sum_{e \ni v} \GIP_{r_0,K}(\mathbf{y}_e) - \sigma(v) = 0$ over $\F_2$ (total formula size $O_d(N^2)$ for $K = \Theta_d(N)$, resp.\ $O(N^2(\log N)^2)$ for $K = \Theta(N(\log N)^2)$); semantically this has the identical satisfying set as the $4$ lifted Boolean block-clauses for vertex $v$, so all semantic lower bounds hold identically for both encodings while syntactic $\PC/\F_2$ operates directly on these $|V|$ algebraic axioms. For the $T = \infty$ depth bound, a \emph{mixed-group decision-DAG refutation} $\Pi$ of $\Phi$ is a rooted directed acyclic graph of arbitrary size whose internal nodes each query one global gate from $\bigcup_{G \in \mathcal{G}_D}\mathrm{GrpProd}_{r_0}^{(\tau)}/G$ (branching on its $\{0,1\}$ outcome) and whose leaves are each labeled by a block-axiom $C_\ell \circ \GIP_{r_0,K}$ ($C_\ell \in F$) falsified by every assignment reaching leaf $\ell$; its depth $d_{\mathrm{grp}}$ is the maximum root-to-leaf path length.
+For $r_0 := d + 1 \ge 2$ and block length $K \ge 1$, partition the $N_{\mathrm{tot}} := N r_0 K$ Boolean variables into $r_0$ global player blocks $\mathbf{y} = (\mathbf{y}^{(1)},\dots,\mathbf{y}^{(r_0)})$ where $\mathbf{y}^{(a)} = (\mathbf{y}_1^{(a)},\dots,\mathbf{y}_N^{(a)}) \in (\{0,1\}^K)^N$, put $\mathbf{y}_i := (\mathbf{y}_i^{(1)},\dots,\mathbf{y}_i^{(r_0)}) \in (\{0,1\}^K)^{r_0}$ for each $i \in [N]$, set $\GIP_{r_0,K}(\mathbf{y}_i) := \bigoplus_{j=1}^K \prod_{a=1}^{r_0} y_{i,j}^{(a)}$, and let $\Phi := F \circ \GIP_{r_0,K}$. In the lifted $3$-regular expander Tseitin formula $\Tseitin_2 \circ \GIP_{r_0,K}$ (and $\Tseitin_2 \circ \IP_K$ below), each vertex $v \in V$ can be encoded either as the $4$ lifted Boolean block-clauses for $v$ or as the single degree-$(d+1)$ (resp.\ degree-$2$) algebraic vertex-parity axiom $P_v : \sum_{e \ni v} \GIP_{r_0,K}(\mathbf{y}_e) - \sigma(v) = 0$ over $\F_2$ (total formula size $O_d(N^2)$ for $K = \Theta_d(N)$, resp.\ $O(N^2(\log N)^2)$ for $K = \Theta(N(\log N)^2)$), on which syntactic $\PC/\F_2$ operates directly. Because each bundled parity axiom $P_v$ mentions the same $w_0 = 3$ base blocks $\{e \in E : e \ni v\}$ and every partial assignment $\alpha \in \mathcal{H}$ whose domain covers those $3$ blocks satisfies all $4$ clauses for $v$ and hence satisfies $P_v$, the space--download density proofs below apply with identical constants whether downloads are block-clauses or bundled parity axioms; for decision-DAG refutations with bundled parity-axiom leaves, the same depth bound follows by the signed correlation estimate noted at the end of the proof of Theorem~\ref{thm:frege-space}(a). For the $T = \infty$ depth bound, a \emph{mixed-group decision-DAG refutation} $\Pi$ of $\Phi$ is a rooted directed acyclic graph of arbitrary size whose internal nodes each query one global gate from $\bigcup_{G \in \mathcal{G}_D}\mathrm{GrpProd}_{r_0}^{(\tau)}/G$ (branching on its $\{0,1\}$ outcome) and whose leaves are each labeled by a block-axiom $C_\ell \circ \GIP_{r_0,K}$ ($C_\ell \in F$; or a bundled vertex-parity axiom $P_v$) falsified by every assignment reaching leaf $\ell$; its depth $d_{\mathrm{grp}}$ is the maximum root-to-leaf path length.
 
 \subsection{Peter--Weyl SVD Cylinder-Norm Lemma and Proof of Theorem~\ref{thm:frege-space}(a)}\label{subsec:peter-weyl}
 
@@ -290,7 +266,7 @@ For each $\mathbf{t}$ with $S_t \neq \emptyset$, the finitely generated abelian 
 \begin{proof}[Proof of Theorem~\ref{thm:frege-space}(a)]
 Assume $s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$. For $\alpha \in \mathcal{H}$, let $\mu_\alpha$ be uniform on $(\{0,1\}^{r_0 K})^N$ conditioned on $\GIP_{r_0,K}(\mathbf{y}_i) = \alpha(i)$ for $i \in \dom(\alpha)$. For any step $t$ and free block $i^* \notin \dom(\alpha)$, fixing all blocks $i \neq i^*$ restricts every global gate over $G_u \in \mathcal{G}_D$ to a single-block gate on block $i^*$ over the same $G_u$. By Lemma~\ref{lem:peter-weyl}(1)--(4), $|\E_{\mu_\alpha}[\one_{\Sat(\mathcal{D}_t)}(-1)^{\GIP_{r_0,K}(\mathbf{y}_{i^*})}]| \le (2\Lambda+1)^{S_{\mathrm{grp}}}(1-2^{-d})^{K/2^d} =: \varepsilon_0$. For $K \ge 2^d$, $\eta := (1-2^{-d})^K \le e^{-1} < \frac{1}{2}$ gives $\frac{2}{1-\eta^2} < 3$ and $\eta \le \varepsilon_0$; setting $p := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t)]$, $\delta := \E_{\mu_\alpha}[\one_{\Sat(\mathcal{D}_t)}(-1)^{\GIP_{r_0,K}(\mathbf{y}_{i^*})}]$, and $q_b := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t) \mid \GIP_{r_0,K}(\mathbf{y}_{i^*}) = b]$, exact Bayes conditioning gives $|q_b - p| \le |q_0 - q_1| = \frac{2}{1-\eta^2}|\delta - \eta p| \le \frac{2(\varepsilon_0+\eta)}{1-\eta^2} < 6\varepsilon_0$ ($b \in \{0,1\}$). Maintaining $\alpha_t \in \mathcal{H}$ with $\dom(\alpha_t) = \blk(\mathcal{A}_t)$ ($|\dom(\alpha_t)| \le s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$, un-fixing dropped blocks before extending new ones on downloads, zero loss on sound inference and derived-line erasure, total fix+unfix count $\le 2w_0 T_{\mathrm{dl}}$) yields $0 = p_T \ge 1 - 12 w_0 T_{\mathrm{dl}}\varepsilon_0$.
 
-For a connected $3$-regular $\eta$-edge-expander $\Tseitin_2$ ($w_0 = 3, N = \frac{3}{2}|V| \ge 6$; edge expansion $\eta$ as defined in Section~\ref{sec:matrix-putinar}), resolution width is at least $\frac{\eta |V|}{3} = \frac{2\eta N}{9}$ by Ben-Sasson--Wigderson~\cite{BW01}, giving an Atserias--Dalmau extendable family~\cite{AD08} with $D_{\mathrm{AD}} = \lceil\frac{2\eta N}{9}\rceil - 1 = \Omega(N)$; with $K = \lceil 4^{d+1}N\rceil$, $T_{\mathrm{dl}} \le 2^N$ gives $36\cdot 2^N e^{-4N} < 2^{-3N}$, forcing $S_{\mathrm{grp}} > \frac{3N}{\log_2(2\Lambda+1)}$, whereas summing the $|V| = \frac{2}{3}N$ lifted vertex-parity polynomials in $\F_2[\mathbf{y}]$ via one running accumulator refutes $\Phi$ in degree $d+1$, line space~$3$, and $O(K N^2) = O_d(N^3)$ total monomial occurrences. Finally, for an arbitrary-size mixed-group decision-DAG refutation $\Pi$, walking root-to-leaf under $\mu = \Unif((\{0,1\}^{r_0 K})^N)$ along the heavier branch traces a root-to-leaf path $\pi$ to a leaf $\ell$ whose path sign-cell $\mathcal{R}_\pi$ (the intersection of the $\le d_{\mathrm{grp}}$ gate outcomes along $\pi$, a subset of the inputs reaching $\ell$) obeys $\Pr_\mu[\mathcal{R}_\pi] \ge 2^{-d_{\mathrm{grp}}}$ and falsifies $C_\ell \circ \GIP_{r_0,K}$; picking $i^* \in \blk(C_\ell)$ makes $\GIP_{r_0,K}(\mathbf{y}_{i^*})$ constant on $\mathcal{R}_\pi$, so Lemma~\ref{lem:peter-weyl} gives $2^{-d_{\mathrm{grp}}} \le (\Lambda + 1)^{d_{\mathrm{grp}}} e^{-K/4^d}$, i.e., $d_{\mathrm{grp}} \ge \frac{K}{4^d\ln(2(\Lambda+1))}$.
+For a connected $3$-regular $\eta$-edge-expander $\Tseitin_2$ ($w_0 = 3, N = \frac{3}{2}|V| \ge 6$; edge expansion $\eta$ as defined in Section~\ref{sec:matrix-putinar}), resolution width is at least $\frac{\eta |V|}{3} = \frac{2\eta N}{9}$ by Ben-Sasson--Wigderson~\cite{BW01}, giving an Atserias--Dalmau extendable family~\cite{AD08} with $D_{\mathrm{AD}} = \lceil\frac{2\eta N}{9}\rceil - 1 = \Omega(N)$; with $K = \lceil 4^{d+1}N\rceil$, $T_{\mathrm{dl}} \le 2^N$ gives $36\cdot 2^N e^{-4N} < 2^{-3N}$, forcing $S_{\mathrm{grp}} > \frac{3N}{\log_2(2\Lambda+1)}$, whereas summing the $|V| = \frac{2}{3}N$ lifted vertex-parity polynomials in $\F_2[\mathbf{y}]$ via one running accumulator refutes $\Phi$ in degree $d+1$, line space~$3$, and $O(K N^2) = O_d(N^3)$ total monomial occurrences. Finally, for an arbitrary-size mixed-group decision-DAG refutation $\Pi$, walking root-to-leaf under $\mu = \Unif((\{0,1\}^{r_0 K})^N)$ along the heavier branch traces a root-to-leaf path $\pi$ to a leaf $\ell$ whose path sign-cell $\mathcal{R}_\pi$ (the intersection of the $\le d_{\mathrm{grp}}$ gate outcomes along $\pi$, a subset of the inputs reaching $\ell$) obeys $\Pr_\mu[\mathcal{R}_\pi] \ge 2^{-d_{\mathrm{grp}}}$ and falsifies the leaf axiom. If leaf $\ell$ is labeled by a block-clause $C_\ell \circ \GIP_{r_0,K}$, picking $i^* \in \blk(C_\ell)$ makes $\GIP_{r_0,K}(\mathbf{y}_{i^*})$ constant on $\mathcal{R}_\pi$, so Lemma~\ref{lem:peter-weyl} gives $2^{-d_{\mathrm{grp}}} \le (\Lambda + 1)^{d_{\mathrm{grp}}} e^{-K/4^d}$; if leaf $\ell$ is labeled by a bundled vertex-parity axiom $P_v$ on $\Tseitin_2 \circ \GIP_{r_0,K}$, then $\prod_{e \ni v}(-1)^{\GIP_{r_0,K}(\mathbf{y}_e)} = (-1)^{1+\sigma(v)}$ identically on $\mathcal{R}_\pi$, so fixing one incident edge $e^* \ni v$ and conditioning on all blocks $i \neq e^*$ yields the same bound $2^{-d_{\mathrm{grp}}} \le \Pr_\mu[\mathcal{R}_\pi] = \bigl|\E_\mu\bigl[\one_{\mathcal{R}_\pi}\prod_{e \ni v}(-1)^{\GIP_{r_0,K}(\mathbf{y}_e)}\bigr]\bigr| \le (\Lambda + 1)^{d_{\mathrm{grp}}} e^{-K/4^d}$ by Lemma~\ref{lem:peter-weyl}. In both encodings, $d_{\mathrm{grp}} \ge \frac{K}{4^d\ln(2(\Lambda+1))}$.
 \end{proof}
 
 \subsection{Unbounded-Weight Halfspaces and Proof of Theorem~\ref{thm:frege-space}(b)}\label{subsec:unbounded-ltf}
@@ -354,7 +330,7 @@ Summing all four terms yields $1 \le 182 r^2\sqrt{\varepsilon} + 9373 r^4\vareps
 
 Write $\Sym_m(\R)_{++}$ (resp.\ $\Sym_d(\R)_+$) for the cone of $m \times m$ real symmetric positive definite (resp.\ $d \times d$ positive semidefinite) matrices. A graph $G_{\mathrm{exp}} = (V,E)$ is an (unnormalized) \emph{$\eta$-edge-expander} if $|\partial(S)| \ge \eta|S|$ for every $S \subseteq V$ with $|S| \le |V|/2$ (where $\partial(S)$ is the set of edges crossing between $S$ and $V \setminus S$), and an \emph{odd charge} is a map $\sigma : V \to \{0,1\}$ with $\sum_{v \in V}\sigma(v) \equiv 1 \pmod 2$.
 
-Let $\mathcal{X} = \{X \in \R^p : G_a(X) \succeq 0\ (a \in [q])\}$ be a compact spectrahedron defined by affine-linear symmetric matrix inequalities $G_a(X) \in \Sym_{k_a}(\R)$ (including scalar linear inequalities as $k_a = 1$). On $\mathcal{X}^M$, a \emph{degree-$2R$ $m \times m$ Matrix-Putinar certificate}~\cite{Put93,SH06} of $F(\mathbf{X}) \succeq \varepsilon I_m$ is an identity
+Let $\mathcal{X} = \{X \in \R^p : G_a(X) \succeq 0\ (a \in [q])\}$ be a compact spectrahedron defined by affine-linear symmetric matrix inequalities $G_a(X) \in \Sym_{k_a}(\R)$ (including scalar linear inequalities as $k_a = 1$). On $\mathcal{X}^M$, a \emph{degree-$2R$ $m \times m$ Matrix-Putinar certificate}~\cite{Put93,SH06} (see Huang~\cite{Hua25} for complementary polynomial degree upper bounds for fixed Archimedean matrix constraints) of $F(\mathbf{X}) \succeq \varepsilon I_m$ is an identity
 \[
 F(\mathbf{X}) - \varepsilon I_m \;=\; \sum_\ell W_{0,\ell}(\mathbf{X})^\top W_{0,\ell}(\mathbf{X}) + \sum_{e=1}^M \sum_{a=1}^q \sum_\ell W_{e,a,\ell}(\mathbf{X})^\top \bigl(G_a(X_e) \otimes I_{r_{e,a,\ell}}\bigr) W_{e,a,\ell}(\mathbf{X})
 \]
@@ -458,310 +434,16 @@ For $L := L(C_{2m+1} \square K_{2s+1})$ ($n = (2s+1)(2m+1)$), the eigenvalues ar
 \end{itemize}
 \end{proof}
 
-\section{Extended Scalar and Matrix Positivstellensatz Separations}\label{sec:ext-positivstellensatz}
-
-Here we present further degree lower bounds and exact degree laws for polynomial and matrix positivity certificates, expanding Section~\ref{sec:matrix-putinar} with four companion theorems: a curved non-polyhedral Archimedean LICQ Euclidean-lens separation, Putinar impossibility on a compact domain with a non-Archimedean quadratic module, exact weighted-variance simplex P\'olya and dual-polytope cross-polytope Krivine degree laws, and linear-degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen bounds on $M$-fold products of three additional control and quantum-information spectrahedra. On any basic closed semialgebraic set $K = \{g_1 \ge 0,\dots,g_q \ge 0\}$ with possibly nonlinear generators $g_i$, Krivine--Handelman's degree-$D$ cone is graded by polynomial degree: $K_D(K) := \{\sum c_\alpha \prod_{i=1}^q g_i^{\alpha_i} : c_\alpha \ge 0,\ \deg(\prod g_i^{\alpha_i}) \le D\}$.
-
-\subsection{Curved Non-Polyhedral Archimedean LICQ Euclidean-Lens Separation}\label{subsec:euclidean-lens}
-
-Confirming a curved two-constraint case of the Baldi--Ko\v{c}vara conjecture recorded in~\cite[Remark~2.13]{TB26}, for $n \ge 2$ define the \emph{$n$-dimensional Euclidean lens} (intersection of two unit balls centered at $\pm\frac{1}{2}e_1$):
-\[
-\mathcal{L}_n \;:=\; \Bigl\{x \in \R^n \;:\; g_1(x) := 1 - \bigl(x_1 - \tfrac{1}{2}\bigr)^2 - \sum_{i=2}^n x_i^2 \ge 0,\;\; g_2(x) := 1 - \bigl(x_1 + \tfrac{1}{2}\bigr)^2 - \sum_{i=2}^n x_i^2 \ge 0\Bigr\}.
-\]
-
-\begin{theorem}[Curved Non-Polyhedral Archimedean LICQ Lens Separation]\label{thm:euclidean-lens}
-For every integer $n \ge 2$, $M(\mathcal{L}_n)$ is explicitly Archimedean at degree~$2$ ($\frac{3}{4} - \|x\|_2^2 = \frac{1}{2}(g_1 + g_2) \in M_2(\mathcal{L}_n)$) and satisfies LICQ at every boundary point. For $f_\varepsilon(x) := g_1(x)g_2(x) + \varepsilon$:
-\begin{enumerate}
-  \item[\textup{(1)}] $D_{\mathrm{Kriv}}(f_\varepsilon;\mathcal{L}_n) = D_{\mathrm{Schm}}(f_\varepsilon;\mathcal{L}_n) = D_{\mathrm{Sten}}(f_\varepsilon;\mathcal{L}_n) = 4$ for every $\varepsilon \ge 0$;
-  \item[\textup{(2)}] $D_{\mathrm{Put}}(g_1 g_2;\mathcal{L}_n) = \infty$, and $D_{\mathrm{Put}}(g_1 g_2 + \varepsilon;\mathcal{L}_n) > \frac{1}{17\varepsilon^{1/4}}$ for every $\varepsilon \in (0, 1]$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) Directly $\frac{1}{2}(g_1 + g_2) = \frac{3}{4} - \|x\|_2^2 \in M_2(\mathcal{L}_n)$. On the ridge $\{g_1 = g_2 = 0\} = \{x_1 = 0,\ \sum_{i=2}^n x_i^2 = \frac{3}{4}\}$, $\nabla g_1(x) = (1, -2x')$ and $\nabla g_2(x) = (-1, -2x')$ are linearly independent (and $\|\nabla g_j\| = 2 > 0$ where only one $g_j$ vanishes). Since $f_\varepsilon = \varepsilon + g_1 g_2 \in K_4(\mathcal{L}_n) \subseteq T_4(\mathcal{L}_n)$ and $\deg(f_\varepsilon(1 + t_1)) \ge \deg(f_\varepsilon) = 4$ (as $1 + t_1 \ge 1$ on $\mathcal{L}_n$), $D_{\mathrm{Kriv}} = D_{\mathrm{Schm}} = D_{\mathrm{Sten}} = 4$.
-
-(2) Restrict to $x_3 = \dots = x_n = 0$ ($x := x_1, y := x_2$), so $g_1 g_2 + \varepsilon = \sigma_0 + \sigma_1 g_1 + \sigma_2 g_2$ with $g_1 = \frac{3}{4} + x - x^2 - y^2$, $g_2 = \frac{3}{4} - x - x^2 - y^2$, $\sigma_0 \in \Sigma_D[x,y]$, $\sigma_1,\sigma_2 \in \Sigma_{D-2}[x,y]$. At $\varepsilon = 0$: on the arc $\Gamma_1 := \{g_1 = 0,\, x \le 0\}$ ($g_2 = -2x \ge 0$), $\sigma_0 = \sigma_2 = 0$; reducing any square $q$ in $\sigma_0, \sigma_2$ modulo $g_1$ to $a(x) + y b(x)$ gives $a(x)^2 - (1 - (x-\frac{1}{2})^2)b(x)^2 \equiv 0$, forcing $a \equiv b \equiv 0$ since $1 - (x-\frac{1}{2})^2$ is squarefree, hence $g_1^2 \mid \sigma_0, \sigma_2$. Symmetrically $g_2^2 \mid \sigma_0, \sigma_1$. At the ridge point $p_0 := (0, \frac{\sqrt{3}}{2})$, the RHS vanishes to order $\ge 3$ while $g_1 g_2$ vanishes to order~$2$, proving $D_{\mathrm{Put}}(g_1 g_2; \mathcal{L}_n) = \infty$.
-
-For $\varepsilon \in (0, 1]$, put $r := \lfloor D/2\rfloor \ge 2$ (since $D \ge \deg(g_1 g_2) = 4$). Averaging over the Klein four-group $(x,y) \mapsto (\pm x, \pm y)$ makes $\sigma_0$ even in both $x$ and $y$, $\sigma_1$ even in $y$, and $\sigma_2(x,y) = \sigma_1(-x,y)$. As in Section~\ref{subsec:simplex-putinar}, write $\sigma_0 = \sum q_\ell^2$ ($\deg q_\ell \le r$) and $\sigma_1 = \sum s_\ell^2$ ($\deg s_\ell \le r-1$) with vector polynomials $\mathbf{q} := (q_\ell)_\ell$, $\mathbf{s} := (s_\ell)_\ell$, and let $\mathbf{u}$ denote an arbitrary unit vector of matching dimension. Set tangent derivatives $D_1 := \partial_x + \frac{1}{\sqrt{3}}\partial_y$ ($D_1 g_1(p_0) = 0, D_1 g_2(p_0) = -2$) and $D_2 := -\partial_x + \frac{1}{\sqrt{3}}\partial_y$ ($D_2 g_2(p_0) = 0, D_2 g_1(p_0) = -2$), so $D_1 D_2 = \frac{1}{3}\partial_{yy} - \partial_{xx}$ and $D_1 D_2 g_1(p_0) = \frac{4}{3}$. Applying $D_1 D_2$ at $p_0$ gives
-\[
-4 \;=\; D_1 D_2\sigma_0(p_0) - 4(D_1\sigma_1)(p_0) + \frac{8}{3}\sigma_1(p_0).
-\]
-Recall $T_m(z) < \cosh(1) < 2$ for $0 \le m \le r$ and $1 \le z \le z_0 := 1 + \frac{1}{2r^2}$~\cite{Riv90}.
-\begin{itemize}
-  \item \emph{Arc $\Gamma_1$ for $\sigma_0$:} Parameterize $\Gamma_1$ by $\gamma(\theta) := (\frac{1}{2} - \cos\theta, \sin\theta)$, $\theta \in [-\frac{\pi}{3}, \frac{\pi}{3}]$ ($\gamma(\frac{\pi}{3}) = p_0$, $\gamma'(\frac{\pi}{3}) = \frac{\sqrt{3}}{2}(1, \frac{1}{\sqrt{3}})$, $\gamma''(\frac{\pi}{3}) = (\frac{1}{2}, -\frac{\sqrt{3}}{2})$). For any unit $\mathbf{u}$, split $T(\theta) := \langle\mathbf{u},\mathbf{q}(\gamma(\theta))\rangle = A(\cos\theta) + \sin\theta\,B(\cos\theta)$ ($\deg A \le r, \deg B \le r-1$). On $s = \cos\theta \in [\frac{1}{2}, \frac{3}{4}]$ ($|\sin\theta| = \sqrt{1-s^2} > \frac{1}{2}$), $|A(s)| \le \sqrt{\varepsilon}$ and $|B(s)| \le 2\sqrt{\varepsilon}$; Markov on $[\frac{1}{2}, \frac{3}{4}]$~\cite{Mar89} gives $|T'(\frac{\pi}{3})| \le 21 r^2\sqrt{\varepsilon}$ and $|T''(\frac{\pi}{3})| \le 140 r^4\sqrt{\varepsilon}$ ($r \ge 2$). Converting via $\gamma', \gamma''$ (and symmetrically on $\Gamma_2$) yields $\|D_1\mathbf{q}(p_0)\|_2, \|D_2\mathbf{q}(p_0)\|_2 \le 25 r^2\sqrt{\varepsilon}$ and $\|D_1^2\mathbf{q}(p_0)\|_2, \|D_2^2\mathbf{q}(p_0)\|_2 \le 204 r^4\sqrt{\varepsilon}$.
-  \item \emph{Vertical axis $x = 0$:} On $y = \frac{\sqrt{3}}{2} - u$ ($u \in [0, \frac{1}{2}]$), $g_1 = g_2 = u(\sqrt{3}-u) < 2u$, so $h(u) := \langle\mathbf{u}, \mathbf{q}(0, \frac{\sqrt{3}}{2}-u)\rangle$ obeys $|h(u)| \le 2u + \sqrt{\varepsilon}$. Applying Chebyshev extrapolation from $[\frac{1}{16r^2}, \frac{1}{2}]$ and Markov to $w(u) := (h(u) - h(0))/u$ gives $\|\partial_{yy}\mathbf{q}(p_0)\|_2 \le 32 r^2 + 512 r^4\sqrt{\varepsilon}$. By $D_1 D_2 = \frac{2}{3}\partial_{yy} - \frac{1}{2}(D_1^2 + D_2^2)$, $\|D_1 D_2\mathbf{q}(p_0)\|_2 \le 22 r^2 + 546 r^4\sqrt{\varepsilon}$, yielding $|D_1 D_2\sigma_0(p_0)| \le 44 r^2\sqrt{\varepsilon} + 2342 r^4\varepsilon$.
-  \item \emph{Level circles $g_2 = c$ for $\sigma_1$:} Applying $D_2$ at $p_0$ gives $0 = D_2\sigma_0(p_0) - 2\sigma_1(p_0) \implies \sigma_1(p_0) \le 25 r^2\varepsilon \implies \sqrt{\sigma_1(p_0)} \le 5r\sqrt{\varepsilon}$ and $\frac{8}{3}\sigma_1(p_0) \le 67 r^2\sqrt{\varepsilon}$ (using $\varepsilon \le \sqrt{\varepsilon}$ on $(0,1]$). For any $c \in [0, \frac{1}{2}]$, parameterize $g_2 = c$ by $(-\frac{1}{2} + R_c\cos\phi, R_c\sin\phi)$ ($R_c := \sqrt{1-c}$, $s_*(c) := \frac{R_c}{2}$), where $g_1 = 2R_c(\cos\phi - s_*(c))$ (so on $\cos\phi \ge s_*(c) + \frac{1}{32r^2}$, $g_1 \ge \frac{1}{16\sqrt{2}\,r^2}$ and hence $\sigma_1 \le c + 16\sqrt{2}\,r^2\varepsilon$). Splitting $\langle\mathbf{u},\mathbf{s}\rangle = A_c(\cos\phi) + \sin\phi\,B_c(\cos\phi)$ and extrapolating from $[s_*(c) + \frac{1}{32r^2}, \frac{3}{4}]$ to $s_*(c)$ yields $|\langle\mathbf{u},\mathbf{s}(\gamma(\pm\theta))\rangle| \le 6(\sqrt{c} + 5r\sqrt{\varepsilon})$ at $2\cos\theta - 1 = c$. Next, split $\langle\mathbf{u},\mathbf{s}(\gamma(\theta))\rangle = \widetilde{A}(s) + \sqrt{1-s^2}\,\widetilde{B}(s)$ on $s = \cos\theta \in [\frac{1}{2}, \frac{3}{4}]$; by $y$-evenness of $\sigma_1$, $\sigma_1(\gamma(-\frac{\pi}{3})) = \sigma_1(p_0)$, so $|\widetilde{A}(\frac{1}{2})| \le 5r\sqrt{\varepsilon}$ and $|\widetilde{B}(\frac{1}{2})| < 6r\sqrt{\varepsilon}$. Substituting $s = \frac{1+t^2}{2}$ ($t \in [-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}]$) and applying Bernstein's self-bootstrapping argument (as in Section~\ref{subsec:simplex-putinar})~\cite{Ber12} to the odd quotients $H_A(t) := (\widetilde{A}(\frac{1+t^2}{2}) - \widetilde{A}(\frac{1}{2}))/t$ and $H_B(t)$ (using $\widetilde{A}'(\frac{1}{2}) = 2H_A'(0)$ and $\widetilde{B}'(\frac{1}{2}) = 2H_B'(0)$) yields $|\widetilde{A}'(\frac{1}{2})| < 36r + 1680 r^3\sqrt{\varepsilon}$ and $|\widetilde{B}'(\frac{1}{2})| < 72r + 3168 r^3\sqrt{\varepsilon}$, hence $\|D_1\mathbf{s}(p_0)\|_2 \le 100r + 4428 r^3\sqrt{\varepsilon}$ and $|4(D_1\sigma_1)(p_0)| \le 4000 r^2\sqrt{\varepsilon} + 177120 r^4\varepsilon$.
-\end{itemize}
-Summing gives $4 \le 4111 r^2\sqrt{\varepsilon} + 179462 r^4\varepsilon$, i.e., $1 \le 1028 \tau + 44866 \tau^2$ for $\tau := r^2\sqrt{\varepsilon}$. At $\tau = \frac{1}{1100}$, the RHS is $< 0.9717 < 1$, forcing $r^2\sqrt{\varepsilon} > \frac{1}{1100}$ and $D \ge 2r > \frac{2}{\sqrt{1100}\,\varepsilon^{1/4}} > \frac{1}{17\varepsilon^{1/4}}$.
-\end{proof}
-
-\subsection{Compact Non-Archimedean Putinar Impossibility on $K_{\mathrm{PD}}^{(2m)}$}\label{subsec:nonarch-kpd}
-
-For $m \ge 1$, define the $m$-fold product $K_{\mathrm{PD}}^{(2m)} := \{(\mathbf{x},\mathbf{y}) \in \R^{2m} : x_r - \frac{1}{2} \ge 0,\ y_r - \frac{1}{2} \ge 0,\ 1 - x_r y_r \ge 0\ \forall r \in [m]\} \subseteq [\frac{1}{2}, 2]^{2m}$. That $M(K_{\mathrm{PD}}^{(2)})$ is not Archimedean despite compactness is the classical example of Jacobi and Prestel (see Prestel and Delzell~\cite{PD01}); we record here the exact certificate degrees of the explicit linear family $p_{m,\varepsilon}$ on the product domain $K_{\mathrm{PD}}^{(2m)}$.
-
-\begin{theorem}[Compact Non-Archimedean Separation]\label{thm:nonarch-kpd}
-For every $m \ge 1$ and $\varepsilon \ge 0$, $p_{m,\varepsilon}(\mathbf{x},\mathbf{y}) := \frac{5m}{2} + \varepsilon - \sum_{r=1}^m(x_r + y_r)$ is nonnegative on $K_{\mathrm{PD}}^{(2m)}$ with $D_{\mathrm{Kriv}}(p_{m,\varepsilon}) = D_{\mathrm{Schm}}(p_{m,\varepsilon}) = D_{\mathrm{Sten}}(p_{m,\varepsilon}) = 2$, whereas $N - \sum_{r=1}^m(x_r + y_r) \notin \bigcup_{D\ge 0} M_D(K_{\mathrm{PD}}^{(2m)})$ for every $N \in \R$ (in particular $D_{\mathrm{Put}}(p_{m,\varepsilon}) = \infty$).
-\end{theorem}
-
-\begin{proof}
-Directly $p_{m,\varepsilon} = \varepsilon + \sum_{r=1}^m [2(x_r - \frac{1}{2})(y_r - \frac{1}{2}) + 2(1 - x_r y_r)] \in K_2(K_{\mathrm{PD}}^{(2m)}) \subseteq T_2(K_{\mathrm{PD}}^{(2m)})$; degree~$1$ fails in $D_{\mathrm{Sten}}$ since $p_{m,\varepsilon}(1+t_1) = t_2 \in T_1$ forces $\deg t_1 = 0$ ($t_1 \ge 0$), while every $T_1$ element has nonnegative linear coefficients on $x_r, y_r$. Conversely, if $N - \sum(x_r + y_r) = s_0 + \sum_{r=1}^m [s_{1,r}(x_r - \frac{1}{2}) + s_{2,r}(y_r - \frac{1}{2}) + s_{3,r}(1 - x_r y_r)]$ with $s_0, s_{j,r} \in \Sigma[\mathbf{x},\mathbf{y}]$, let $D := \max(\deg s_0,\, \max_r(\deg s_{1,r}+1),\, \max_r(\deg s_{2,r}+1),\, \max_r(\deg s_{3,r}+2))$. If $D \le 1$, the $x_1$-coefficient on the RHS is $\ge 0 \neq -1$. If $D = 2k+1 \ge 3$ is odd, the degree-$D$ homogeneous part $0 = \sum_r(\tilde{s}_{1,r} x_r + \tilde{s}_{2,r} y_r)$ vanishes on the open orthant $\{x_r > 0, y_r > 0\}$, forcing $\tilde{s}_{1,r} \equiv \tilde{s}_{2,r} \equiv 0$. If $D = 2k \ge 2$ is even, the degree-$D$ homogeneous part $0 = \tilde{s}_0 + \sum_r \tilde{s}_{3,r}(-x_r y_r)$ vanishes on $\{x_r < 0, y_r > 0\}$ (where $-x_r y_r > 0$), forcing $\tilde{s}_0 \equiv \tilde{s}_{3,r} \equiv 0$, contradicting the definition of $D$.
-\end{proof}
-
-\subsection{Exact Weighted-Variance Simplex P\'olya Law and Dual-Polytope Krivine Law}\label{subsec:polya-krivine}
-
-On the homogeneous simplex $\Delta_n^{\mathrm{hom}} := \{x \in \R_{\ge 0}^n : S(x) := \sum_{i=1}^n x_i = 1\}$ ($n \ge 2$), the P\'olya degree~\cite{PR01,dKL10} of a homogeneous degree-$2$ form $Q$ is the least $D \ge 2$ such that $S^{D-2} Q$ has all nonnegative coefficients, denoted $D_{\mathrm{Pol}}(Q)$. For an interior probability vector $\mathbf{p} \in (\Delta_n^{\mathrm{hom}})^\circ$ ($p_i > 0, \sum p_i = 1$), put $W(\mathbf{p}) := \sum_{i=1}^n \frac{1}{p_i} \ge n^2$ and $Q_{\mathbf{p},\varepsilon}(x) := \sum_{i=1}^n \frac{x_i^2}{p_i} - (1-\varepsilon)S(x)^2 = \sum_{i=1}^n p_i(\frac{x_i}{p_i} - S(x))^2 + \varepsilon S(x)^2$ (so $D_{\SoS}(Q_{\mathbf{p},\varepsilon}) = D_{\mathrm{Put}}(Q_{\mathbf{p},\varepsilon}) = 2$).
-
-Separately, on the $n$-dimensional cross-polytope $C_n^\diamond := \{x \in \R^n : g_{\mathbf{s}}(x) := 1 - \sum_{i=1}^n s_i x_i \ge 0\ \forall \mathbf{s}\in\{\pm 1\}^n\}$ and its dual hypercube $[-1,1]^n := \{1 \pm x_i \ge 0\}$, set $\kappa(A,\varepsilon) := 2$ if $\varepsilon \ge A$, and $\kappa(A,\varepsilon) := 2\lceil\frac{A}{2\varepsilon} - \frac{1}{2}\rceil + 1$ if $0 < \varepsilon < A$.
-
-\begin{theorem}[Exact Weighted-Variance P\'olya Law and Dual-Polytope Krivine Law]\label{thm:polya-krivine}
-For every integer $n \ge 2$ and $\varepsilon > 0$:
-\begin{enumerate}
-  \item[\textup{(1)}] \emph{Exact weighted-variance simplex P\'olya degree:} For every $\mathbf{p} \in (\Delta_n^{\mathrm{hom}})^\circ$, putting $\alpha_i^*(D) := p_i(D - \frac{n}{2}) + \frac{1}{2}$, $D_{\mathrm{Pol}}(Q_{\mathbf{p},\varepsilon})$ is the minimum integer $D \ge 2$ obeying
-  \[
-  \varepsilon D(D-1) \;\ge\; (n-1)D + \frac{W(\mathbf{p}) - n^2}{4} - \min_{\boldsymbol{\alpha}\in\Z_{\ge 0}^n,\, |\boldsymbol{\alpha}|=D}\sum_{i=1}^n\frac{(\alpha_i - \alpha_i^*(D))^2}{p_i}.
-  \]
-  In particular, for $\varepsilon \in (0, 1)$, $D_{\mathrm{Pol}}(Q_{\mathbf{p},\varepsilon}) \ge n+1$, $\varepsilon D(D-1) \ge (n-1)D - \frac{n^2}{4}$ at $D = D_{\mathrm{Pol}}$, and $\varepsilon(D-1)(D-2) < (n-1)(D-1) + \frac{W(\mathbf{p})-n^2}{4}$.
-  \item[\textup{(2)}] \emph{Exact $\ell_\infty$-vs.-$\ell_1$ dual-polytope Krivine law:} For every $\mathbf{a} \in \R_{\ge 0}^n \setminus \{\mathbf{0}\}$ and $F_{\mathbf{a},\varepsilon}(x) := \sum_{i=1}^n a_i x_i^2 + \varepsilon$ ($D_{\SoS} = D_{\mathrm{Put}} = 2$),
-  \[
-  D_{\mathrm{Kriv}}(F_{\mathbf{a},\varepsilon};\, C_n^\diamond) \;=\; \kappa(\|\mathbf{a}\|_\infty, \varepsilon) \qquad\text{versus}\qquad D_{\mathrm{Kriv}}(F_{\mathbf{a},\varepsilon};\, [-1,1]^n) \;=\; \kappa(\|\mathbf{a}\|_1, \varepsilon).
-  \]
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) The coefficient of $x^{\boldsymbol{\alpha}}$ ($|\boldsymbol{\alpha}|=D$) in $S^{D-2}Q_{\mathbf{p},\varepsilon}$ is $\frac{1}{D(D-1)}\binom{D}{\boldsymbol{\alpha}}[\sum_i \frac{\alpha_i(\alpha_i-1)}{p_i} - (1-\varepsilon)D(D-1)]$. Completing the square via $\alpha_i(\alpha_i-1) = (\alpha_i - \frac{1}{2})^2 - \frac{1}{4}$ around $\alpha_i^*(D) = p_i(D - \frac{n}{2}) + \frac{1}{2}$ (which obeys $\sum \alpha_i^* = D$) gives $\sum_i \frac{(\alpha_i - 1/2)^2}{p_i} = \sum_i \frac{(\alpha_i - \alpha_i^*)^2}{p_i} + (D - \frac{n}{2})^2$, and $D(D-1) - (D - \frac{n}{2})^2 = (n-1)D - \frac{n^2}{4}$, proving the exact formula. For $\varepsilon \in (0,1)$ and $2 \le D \le n$, any $\boldsymbol{\alpha} \in \{0,1\}^n$ with $|\boldsymbol{\alpha}| = D$ gives $\sum \frac{\alpha_i(\alpha_i-1)}{p_i} = 0$, forcing $D_{\mathrm{Pol}} \ge n+1$. For $D \ge n+1$, $\alpha_i^*(D) > \frac{1}{2} > 0$; writing $\alpha_i^* = \lfloor \alpha_i^*\rfloor + f_i$ and applying systematic randomized rounding ($\alpha_i := \lfloor\alpha_i^*\rfloor + \lfloor F_i + U\rfloor - \lfloor F_{i-1} + U\rfloor$ for $U \sim \Unif[0,1)$, $F_k := \sum_{j=1}^k f_j$) yields $|\boldsymbol{\alpha}| = D$ deterministically with $\E[\sum \frac{(\alpha_i - \alpha_i^*)^2}{p_i}] = \sum \frac{f_i(1-f_i)}{p_i} \le \frac{W(\mathbf{p})}{4}$, proving the lower bound, while $\sum \frac{(\alpha_i - \alpha_i^*)^2}{p_i} \ge 0$ yields the upper bound at $D-1$.
-
-(2) In 1D on $[-1,1]$, writing $u := \frac{1+t}{2}, v := \frac{1-t}{2}$ ($u+v=1, t=u-v$), homogenizing via $(u+v)$ expands any $K_D([-1,1])$ certificate uniquely in the degree-$D$ Bernstein basis $\{u^k v^{D-k}\}_{k=0}^D$; the coefficient of $\binom{D}{k} u^k v^{D-k}$ in $(u+v)^{D-2}(At^2 + \varepsilon)$ is $\frac{1}{D(D-1)}[A((D-2k)^2 - D) + \varepsilon D(D-1)]$, minimized at $k = \lfloor D/2\rfloor$: even $D \ge 2$ requires $\varepsilon(D-1) \ge A$, while odd $D \ge 3$ requires $\varepsilon D \ge A$, giving exact minimum $\kappa(A,\varepsilon)$. On $C_n^\diamond$ (WLOG $a_1 = \|\mathbf{a}\|_\infty \ge \dots \ge a_n \ge 0$, $a_{n+1} := 0$): restricting to $x = t e_1$ gives $a_1 t^2 + \varepsilon \in K_D([-1,1]) \implies D \ge \kappa(\|\mathbf{a}\|_\infty, \varepsilon)$; conversely, averaging $g_{\mathbf{s}}$ over trailing signs gives $1 \pm \sum_{j=1}^k s_j x_j \in K_1(C_n^\diamond)$, and telescoping $F_{\mathbf{a},\varepsilon}(x) = \sum_{k=1}^n \frac{a_k - a_{k+1}}{a_1}\E_{s_1,\dots,s_k\in\{\pm 1\}}[a_1(\sum_{j=1}^k s_j x_j)^2 + \varepsilon]$ lands in $K_{\kappa(a_1,\varepsilon)}(C_n^\diamond)$. On $[-1,1]^n$: restricting to $x = (t,\dots,t)$ gives $D \ge \kappa(\|\mathbf{a}\|_1, \varepsilon)$, while $F_{\mathbf{a},\varepsilon}(x) = \sum_{i=1}^n \frac{a_i}{\|\mathbf{a}\|_1}(\|\mathbf{a}\|_1 x_i^2 + \varepsilon) \in K_{\kappa(\|\mathbf{a}\|_1,\varepsilon)}([-1,1]^n)$.
-\end{proof}
-
-\subsection{Three Additional Matrix-Putinar and Full Matrix-Schm\"udgen Spectrahedra}\label{subsec:ext-matrix-putinar}
-
-Applying Lemma~\ref{lem:spectrahedral-pullback} (Section~\ref{subsec:matrix-putinar-proof}) extends Theorem~\ref{thm:matrix-putinar}(b) immediately to three further canonical compact spectrahedra:
-\begin{enumerate}
-  \item \emph{Stein--Lyapunov stability $\mathcal{S}_{\mathrm{Lyap}}(A)$} ($d \ge 2$, Schur-stable $\rho(A) < 1$, fixed orthonormal $v_+ \perp v_- \in \R^d$~\cite{HJ91}): $\{P \in \Sym_d(\R) : P \succeq 0,\ P - A^\top PA \succeq 0,\ \Tr(P - A^\top PA) = 1\}$ with readout $t_{\mathrm{Lyap}}(P) := \Tr((v_+ v_+^\top - v_- v_-^\top)(P - A^\top PA))$.
-  \item \emph{Quantum-Gaussian Heisenberg covariance $\mathcal{G}_{\mathrm{Heis},d}(E_0)$} ($d \ge 1$, $E_0 > 0$, $\Omega_d := \bigl(\begin{smallmatrix} 0 & I_d \\ -I_d & 0 \end{smallmatrix}\bigr)$~\cite{Sim94,Hol11}): $V \in \Sym_{2d}(\R)$ obeying $\Tr(V) = 2d + 2E_0$ and $G_{\mathrm{Heis}}(V) := \bigl(\begin{smallmatrix} V & -\Omega_d \\ \Omega_d & V \end{smallmatrix}\bigr) \succeq 0$, with readout $t_{\mathrm{Heis}}(V) := \frac{V_{1,1} - V_{d+1,d+1}}{2\sqrt{E_0(E_0+2)}}$.
-  \item \emph{Schur--Carath\'eodory--Fej\'er analytic contraction $\mathcal{S}_{\mathrm{Schur},d}$} ($d \ge 1$~\cite{AM02}): $\{c = (c_0,\dots,c_{d-1}) \in \R^d : G_{\mathrm{Schur}}(c) := \bigl(\begin{smallmatrix} I_d & T_L(c) \\ T_L(c)^\top & I_d \end{smallmatrix}\bigr) \succeq 0\}$ ($T_L(c)_{i,j} = c_{i-j}$ for $i \ge j$, else $0$) with readout $t_{\mathrm{Schur}}(c) := c_0$.
-\end{enumerate}
-
-\begin{theorem}[Matrix-Putinar and Full Matrix-Schm\"udgen Bounds on Stein--Lyapunov, Heisenberg, and Schur Spectrahedra]\label{thm:ext-matrix-putinar}
-For $\mathcal{X} \in \{\mathcal{S}_{\mathrm{Lyap}}(A),\; \mathcal{G}_{\mathrm{Heis},d}(E_0),\; \mathcal{S}_{\mathrm{Schur},d}\}$, any connected simple $3$-regular $\eta$-edge-expander $G_{\mathrm{exp}} = (V,E)$ ($n = |V| \ge 4$ even, $\frac{\eta}{3}n > 4$, $M = \frac{3}{2}n$) with odd charge $\sigma$, any $m \ge 1$, $\{A_v\} \subset \Sym_m(\R)_{++}$ ($\lambda_{\min}(A_v) \ge \lambda_0 > 0$), and $\varepsilon > 0$, $F_A(\mathbf{X}) := \sum_{v\in V}(1 - (-1)^{\sigma(v)}\prod_{e\ni v} t_{\mathcal{X}}(X_e)) A_v$ satisfies $F_A(\mathbf{X}) \succeq 2\lambda_0 I_m$ on $\mathcal{X}^M$, admits no degree-$2R$ $m \times m$ Matrix-Putinar certificate of $F_A \succeq \varepsilon I_m$ for $1 \le R < \frac{\eta}{6}n = \frac{\eta}{9}M$, and admits no degree-$2R$ Full Matrix-Schm\"udgen certificate for $1 \le R < \frac{\eta}{12}n = \frac{\eta}{18}M$.
-\end{theorem}
-
-\begin{proof}
-By Lemma~\ref{lem:spectrahedral-pullback}, we verify compactness, $t_{\mathcal{X}}(\mathcal{X}) \subseteq [-1,1]$, and feasible endpoints $X^\pm \in \mathcal{X}$ with $t_{\mathcal{X}}(X^\pm) = \pm 1$ (note affine equality constraints $\Tr(\cdot) = c$ are preserved identically by the affine pullback $\Phi(X_e) = \frac{1+z_e}{2}X^+ + \frac{1-z_e}{2}X^-$):
-\begin{enumerate}
-  \item \emph{$\mathcal{S}_{\mathrm{Lyap}}(A)$:} With $Q := P - A^\top PA \succeq 0$ and $\Tr(Q) = 1$, $\rho(A) < 1$ gives $P = \sum_{k=0}^\infty (A^\top)^k Q A^k$ with $\|P\|_2 \le \sum_{k=0}^\infty \|A^k\|_2^2 < \infty$ (compact), and $0 \le v_+^\top Q v_+ + v_-^\top Q v_- \le \Tr(Q) = 1 \implies t_{\mathrm{Lyap}}(P) \in [-1,1]$, attained at $P^\pm := \sum_{k=0}^\infty (A^\top)^k (v_\pm v_\pm^\top) A^k$.
-  \item \emph{$\mathcal{G}_{\mathrm{Heis},d}(E_0)$:} $G_{\mathrm{Heis}}(V) \succeq 0 \implies V \succeq 0$ and $\Tr(V) = 2d+2E_0$ (compact). For each mode $j \in [d]$, the $2 \times 2$ principal submatrix on $(j, 3d+j)$ is $\bigl(\begin{smallmatrix} V_{j,j} & -1 \\ -1 & V_{d+j,d+j} \end{smallmatrix}\bigr) \succeq 0$, forcing $V_{j,j} V_{d+j,d+j} \ge 1$ and $V_{j,j} + V_{d+j,d+j} \ge 2$. Thus $V_{1,1} + V_{d+1,d+1} \le 2 + 2E_0$ and $(V_{1,1} - V_{d+1,d+1})^2 \le (2+2E_0)^2 - 4 = 4E_0(E_0+2)$, so $t_{\mathrm{Heis}}(V) \in [-1,1]$. Setting $\alpha := 1 + E_0 + \sqrt{E_0(E_0+2)}$ ($\alpha + \alpha^{-1} = 2+2E_0$, $\alpha - \alpha^{-1} = 2\sqrt{E_0(E_0+2)}$), the squeezed-vacuum states $V^+ := \operatorname{diag}(\alpha,1,\dots,1;\alpha^{-1},1,\dots,1)$ and $V^- := \operatorname{diag}(\alpha^{-1},1,\dots,1;\alpha,1,\dots,1)$ are feasible with $t_{\mathrm{Heis}}(V^\pm) = \pm 1$.
-  \item \emph{$\mathcal{S}_{\mathrm{Schur},d}$:} By Schur complement, $I_d - T_L(c)^\top T_L(c) \succeq 0$, whose $(1,1)$ entry gives $\|c\|_2^2 \le 1$ (compact), so $t_{\mathrm{Schur}}(c) = c_0 \in [-1,1]$, attained at $c^\pm := (\pm 1, 0, \dots, 0)$ ($T_L(c^\pm) = \pm I_d$). \qedhere
-\end{enumerate}
-\end{proof}
-
-\section{Memory Lower Bounds for Graph-Test and Semiring Proof Lines}\label{sec:ext-frege}
-
-Here each proof line in memory tests a property of a graph whose edges depend on the input variables, and we prove space--download and decision-DAG depth lower bounds independent of the number of edges. Throughout this section, $N := |V|$ counts the vertices of the base expander graph. Complementing Theorem~\ref{thm:frege-space}, we treat six families of unbounded-edge ($m = \infty$) graph-structure and semiring gates. Fix vertex count $d \ge 2$, junta width $w \ge 1$, Betti cap $c \ge 1$, degree modulus $q \ge 2$, finite absorptive semiring $(\mathbb{S},\oplus,\otimes,\bar{0},\bar{1})$ ($a \oplus \bar{1} = \bar{1}$, $|\mathbb{S}| \ge 2$), finite group $G$ ($|G| \ge 2$), and let $B_d := |\Part([d])|$ denote the $d$-th Bell number. In each class $\mathcal{C} \circ \mathrm{ANY}_w$, an instance consists of an arbitrary number $m \ge 1$ of edges on $[d]$, each edge $e$ guarded by an arbitrary $w$-junta $T_e : \{0,1\}^{\mathcal{V}} \to \{0,1\}$ (zero restriction on variable reads), forming active subgraph $G_x$, followed by an arbitrary Boolean predicate $\Psi(\Sigma(G_x)) \in \{0,1\}$ on a finite state $\Sigma(G_x)$:
-\begin{enumerate}
-  \item $\mathrm{AbsSemiRing}_{d,\mathbb{S}} \circ \mathrm{ANY}_w$~\cite{GM08}: directed multigraph with edge weights $w_e \in \mathbb{S}$, active matrix $A(G_x)_{u,v} := \bigoplus_{e=(u,v): T_e(x)=1} w_e$ ($A_{u,u} = \bar{1}$), Kleene closure $\Sigma = A^*(G_x) := \bigoplus_{\ell=0}^{d-1} A(G_x)^{\otimes \ell}$; state count $N_{\mathcal{C}} := |\mathbb{S}|^{d(d-1)}$.
-  \item $\mathrm{GainGraph}_{d,G} \circ \mathrm{ANY}_w$~\cite{Zas89}: bidirected multigraph with gains $g_e \in G$ ($g_e^{-1}$ on reverse); writing $W_{G_x}(u, v) \subseteq G$ for the set of walk gains from $u$ to $v$ in $G_x$, the state $\Sigma_G(G_x) := \{(C, H_C, \bar{\phi}_C)\}$ records each connected component $C$ (root $r_C := \min C$), its holonomy subgroup $H_C = W_{G_x}(r_C, r_C) \le G$, and right-coset map $\bar{\phi}_C(v) = W_{G_x}(r_C, v) \in H_C\backslash G$; state count $N_{\mathcal{C}} \le B_d(|G|\,|\Sub(G)|)^d$ ($\le 2^d B_d$ at $G = \Z_2$, subsuming bipartiteness and unbounded-clause $2$-XOR-SAT).
-  \item $\mathrm{2EdgeConn}_d \circ \mathrm{ANY}_w$~\cite{Men27}: loopless undirected multigraph; state $(\Pi_2(G_x), F(G_x))$ recording the $2$-edge-connected component partition and contracted bridge forest; by Cayley's formula~\cite{Cay1889}, $N_{\mathcal{C}} \le B_d(d+1)^{d-1}$.
-  \item $\mathrm{2VertConn}_d \circ \mathrm{ANY}_w$~\cite{Tar72}: loopless undirected multigraph; state $\mathcal{BC}(G_x)$ recording the block-cut forest (maximal $2$-vertex-connected blocks and articulation points); by Cayley's formula on $r \le d-1$ block nodes, $N_{\mathcal{C}} \le \sum_{r=0}^{d-1}\frac{(d+r+1)^{d+r-1}}{r!} < (2d)^{d-1} e^{2d}$.
-  \item $\mathrm{CycBetti}_{d,c} \circ \mathrm{ANY}_w$~\cite{Zas82}: undirected multigraph (loops and parallel edges permitted); state $\Sigma_{\mathrm{cyc},c}(G_x) := \{(C, \min(c, \beta_1(G_x[C])))\}$ where $\beta_1(H) := |E(H)| - |V(H)| + 1$ (subsuming bicircular matroid rank at $c=1$ and pseudoforest independence at $c=2$); $N_{\mathcal{C}} \le (c+1)^d B_d$.
-  \item $\mathrm{EulerMod}_{d,q} \circ \mathrm{ANY}_w$: loopless undirected multigraph; state $(\Pi(G_x), (\deg_{G_x}(v)\bmod q)_{v\in[d]})$ (subsuming Eulerian circuit/trail existence at $q=2$, where looplessness guarantees non-triviality iff $|C| \ge 2$); $N_{\mathcal{C}} \le q^d B_d$ ($\le 2^{d-1} B_d$ at $q=2$ by handshaking).
-\end{enumerate}
-
-Define the exact zero-bias lift gadget $g_{w,K}(z_0, X_1,\dots,X_{w+1}) := z_0 \oplus \GIP_{w+1,K}(X_1,\dots,X_{w+1})$ ($z_0 \in \{0,1\}$, $X_p \in \{0,1\}^K$).
-
-\begin{lemma}[Six Exact Gluing Identities and Unbounded-Edge Correlation]\label{lem:six-gluing}
-For any edge partition $E = E_1 \sqcup \dots \sqcup E_{w+1}$ into subgraphs $G_x^{(1)},\dots,G_x^{(w+1)}$ on $[d]$, the global state $\Sigma(G_x)$ is uniquely determined by the tuple $(\Sigma(G_x^{(1)}),\dots,\Sigma(G_x^{(w+1)}))$ in all six classes. Consequently, for any $S \ge 1$ gates $C_1,\dots,C_S \in \mathcal{C}$ (arbitrary edge counts $m_s \ge 1$),
-\[
-\Bigl|\E\Bigl[\Bigl(\bigwedge_{s=1}^S C_s\Bigr)(-1)^{g_{w,K}}\Bigr]\Bigr| \;\le\; N_{\mathcal{C}}^{wS} (1 - 2^{-w})^{K/2^w} \;\le\; N_{\mathcal{C}}^{wS}\exp(-K/4^w) \quad (\text{and }\le N_{\mathcal{C}}^S 2^{-K/2}\text{ at }w=1).
-\]
-\end{lemma}
-
-\begin{proof}
-We verify the six gluing identities:
-\begin{enumerate}
-  \item \emph{$\mathrm{AbsSemiRing}$:} Under $a \le b \iff a \oplus b = b$, absorption $x \oplus \bar{1} = \bar{1}$ forces $x \le \bar{1}$, so $(A^*)^* = A^*$. With $M := \bigoplus_p A^*(G_x^{(p)})$, $A(G_x) \le M \le A^*(G_x)$ implies $A^*(G_x) \le M^* \le (A^*(G_x))^* = A^*(G_x)$, so $A^*(G_x) = M^*$.
-  \item \emph{$\mathrm{GainGraph}$:} Replacing each component $(C, H_C, \bar{\phi}_C)$ of $G_x^{(p)}$ by loops $\{h \in H_C\}$ at $r_C$ and star edges $(r_C, v)$ with one representative $g_v \in \bar{\phi}_C(v)$ yields $\widehat{G}_x^{(p)}$ with identical walk-gain sets $W_{\widehat{G}_x^{(p)}}(u,v) = W_{G_x^{(p)}}(u,v)$, hence $W_{\bigcup_p \widehat{G}_x^{(p)}}(u,v) = W_{G_x}(u,v)$ for all $u,v$.
-  \item \emph{$\mathrm{2EdgeConn}$:} Replacing each block $C \in \Pi_2(G_x^{(p)})$ by doubled star edges $\{\min C, v\}$ and each bridge $\{C,C'\} \in E(F(G_x^{(p)}))$ by $\{\min C, \min C'\}$ preserves $\min(2, \mathrm{cap}_{G_x^{(p)}}(S,\bar{S}))$ for every cut $(S,\bar{S})$; summing over $p$ and capping at $2$ preserves $\min(2, \mathrm{cap}_{G_x}(S,\bar{S}))$, which by Menger's theorem~\cite{Men27} uniquely determines $\Pi_2(G_x)$, the connected components of $G_x$ (via cap-$0$ cuts), and the bridge forest $F(G_x)$ ($C,C'$ lie in the same connected component---no cap-$0$ cut separates them---and, restricted to that component, a unique $\Pi_2$-respecting cap-$1$ cut separates them).
-  \item \emph{$\mathrm{2VertConn}$:} Replacing each block $B \in \mathcal{B}(G_x^{(p)})$ of size $\ge 3$ by a simple cycle $C_B$ (keeping bridges $|B|=2$) preserves both $\Pi(G_x^{(p)})$ and $\Pi(G_x^{(p)} - z)$ for every $z \in [d]$. Since vertex deletion commutes with edge union, $\Pi(\widehat{G}_x) = \Pi(G_x)$ and $\Pi(\widehat{G}_x - z) = \Pi(G_x - z)$ for all $z$; two distinct vertices $u,v$ in the same connected component share a block iff no third vertex $z \notin \{u,v\}$ separates them, and by the Helly property of subtrees of the block-cut tree this uniquely determines $\mathcal{BC}(G_x)$.
-  \item \emph{$\mathrm{CycBetti}$:} Replacing each component $C \in \Pi(G_x^{(p)})$ by a spanning star plus $\min(c, \beta_1(G_x^{(p)}[C]))$ loops at $\min C$ preserves $\Pi(G_x)$; for each component $D \in \Pi(G_x)$, $\beta_1(G_x[D]) = \Delta(D) + \sum_{p, C\subseteq D}\beta_1(G_x^{(p)}[C])$ with $\Delta(D) := \sum_{p, C\subseteq D}(|C|-1) - (|D|-1) \ge 0$, and $\min(c, a+b) = \min(c, a+\min(c,b))$ gives $\Sigma_{\mathrm{cyc},c}(\widehat{G}_x) = \Sigma_{\mathrm{cyc},c}(G_x)$.
-  \item \emph{$\mathrm{EulerMod}$:} Component partitions glue via join $\bigvee_p \Pi(G_x^{(p)})$ and degrees add modulo $q$.
-\end{enumerate}
-For the correlation bound, condition on $z_0 \in \{0,1\}$. Each $w$-junta edge of $C_s$ misses at least one player $p \in [w+1]$; partition $C_s$'s edges into $E_{s,1}\sqcup\dots\sqcup E_{s,w+1}$ accordingly. Summing over the $\le N_{\mathcal{C}}^{wS}$ tuples of states $(\Sigma(E_{s,p}))_{s\in[S], p\in[w]}$ writes $\bigwedge_{s=1}^S C_s$ as a sum of $\le N_{\mathcal{C}}^{wS}$ $(w+1)$-party $\{0,1\}$-cylinder products (since $\Sigma(E_{s,w+1})$ depends only on $X^{(-(w+1))}$ and determines $\bigwedge C_s$ given the first $w$ states). Applying Lemma~\ref{lem:peter-weyl}(1) with $r_0 = w+1$ ($d = w$) proves the bound.
-\end{proof}
-
-In \emph{full-erasure conjunction-memory semantic $\mathrm{Frege}(\mathcal{C})$} on block-lifted semantic axioms (each base clause of $\Tseitin_2$ downloaded as one semantic block-axiom, as in Section~\ref{sec:frege-space}), each derived line stored in $\mathcal{D}_t$ is a single gate $C_s \in \mathcal{C}$ (so $\Sat(\mathcal{D}_t)$ is a conjunction of at most $S$ live gates; arbitrary Boolean combinations of $S$ gates follow identically by replacing $N_{\mathcal{C}}^{wS}$ with $(2N_{\mathcal{C}}^w + 1)^S$ via Lemma~\ref{lem:peter-weyl}(4)).
-
-\begin{theorem}[Unbounded-Edge Graph and Semiring Frege Space--Download and Depth Barriers]\label{thm:ext-frege}
-Let $G_{\mathrm{exp}} = (V,E)$ be a connected simple $3$-regular $\eta$-edge-expander on even $N = |V| \ge 4$ vertices with $\eta N > 9$ (in this section $N := |V|$ denotes the vertex count; $w_0 = 3$, and by edge expansion $\Tseitin_2(G_{\mathrm{exp}}, \sigma)$ has resolution width at least $\frac{\eta N}{3}$ and hence admits an Atserias--Dalmau $D_{\mathrm{AD}}$-extendable family~\cite{AD08} with $D_{\mathrm{AD}} := \lceil \frac{\eta N}{3}\rceil - 1 \ge 3$) with odd charge $\sigma$, and put $\Phi_{w,K} := \Tseitin_2(G_{\mathrm{exp}}, \sigma) \circ g_{w,K}$. For each of the six classes $\mathcal{C}$ above (state bound $N_{\mathcal{C}}$):
-\begin{enumerate}
-  \item[\textup{(1)}] Every full-erasure conjunction-memory semantic $\mathrm{Frege}(\mathcal{C})$ refutation of $\Phi_{w,K}$ with peak axiom space $s_{\mathrm{ax}}$, peak $S$ live gates, and $T_{\mathrm{dl}} \ge 1$ downloads obeys $3 s_{\mathrm{ax}} > D_{\mathrm{AD}}$ or $6 T_{\mathrm{dl}} N_{\mathcal{C}}^{wS} \ge \exp(K/4^w)$ (and $6 T_{\mathrm{dl}} N_{\mathcal{C}}^S \ge 2^{K/2}$ at $w=1$).
-  \item[\textup{(2)}] Every arbitrary-size decision-DAG refutation of $\Phi_{w,K}$ over $\mathcal{C}$ has depth $D_{\mathrm{DAG}} \ge \frac{K}{4^w \ln(2 N_{\mathcal{C}}^w)}$ (and $D_{\mathrm{DAG}}(1 + \log_2 N_{\mathcal{C}}) \ge K/2$ at $w=1$).
-  \item[\textup{(3)}] Syntactic $\PC/\F_2$ refutes the lifted vertex-parity encoding of $\Phi_{w,K}$ in degree $w+1$, line space~$3$, and $O(KN^2)$ total monomial occurrences.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Each class $\mathcal{C}$ is closed under arbitrary variable restrictions and negation ($\Psi \mapsto 1-\Psi$). Since $g_{w,K}$ has exact zero bias ($\Pr[g_{w,K}=0] = \Pr[g_{w,K}=1] = \frac{1}{2}$), conditioning on $g_{w,K}(\mathbf{y}_{i^*}) = b$ changes $\Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t)]$ by at most $\varepsilon_0 := N_{\mathcal{C}}^{wS}\exp(-K/4^w)$ (Lemma~\ref{lem:six-gluing}); running the Atserias--Dalmau density maintenance of Theorem~\ref{thm:frege-space}(a) over $\le 2w_0 T_{\mathrm{dl}} = 6T_{\mathrm{dl}}$ extensions/drops gives $0 = p_T \ge 1 - 6T_{\mathrm{dl}}\varepsilon_0$, proving (1). Walking root-to-leaf along the heavier branch in a decision-DAG gives a leaf conjunction of $\le D_{\mathrm{DAG}}$ gates with probability $\ge 2^{-D_{\mathrm{DAG}}}$ on which some block $g_{w,K}$ is constant, yielding $2^{-D_{\mathrm{DAG}}} \le N_{\mathcal{C}}^{w D_{\mathrm{DAG}}}\exp(-K/4^w)$, proving (2). Part~(3) sums the $|V|$ degree-$(w+1)$ lifted parity axioms in $\F_2$ via one running accumulator.
-\end{proof}
-
-\section{Exponential and Combinatorial Ideal Proof System Lower Bounds}\label{sec:ext-ips-nc}
-
-In the Ideal Proof System ($\IPS$), a whole refutation is written as a single algebraic expression certifying $1$ from the axioms; here we establish three lower-bound suites for its linear-multiplier variants ($\IPS_{\mathrm{LIN}}$ and $\IPS_{\mathrm{LIN}'}$~\cite{GP18,FSTW21,CGMS25}). Throughout Sections~\ref{subsec:ml-formula-ips}--\ref{subsec:comb-ips}, for a polynomial $f$ on $\{0,1\}^N$ and a bipartition $(Y, Z)$ of $[N]$, $M_{Y,Z}(f)$ denotes its $2^{|Y|} \times 2^{|Z|}$ Boolean evaluation matrix with entry $f(\mathbf{y}, \mathbf{z})$ at row $\mathbf{y} \in \{0,1\}^{|Y|}$ and column $\mathbf{z} \in \{0,1\}^{|Z|}$.
-
-\subsection{Unbounded-Depth Syntactic Multilinear Formulas in $\IPS_{\mathrm{LIN}}/(\Z/m\Z)$}\label{subsec:ml-formula-ips}
-
-For even $N \ge 2$, even modulus $m \in 2\Z_{\ge 1}$, and binary parity-check matrix $H \in \{0,1\}^{(N/2)\times N}$, let $\mathcal{F}_H$ be the Boolean linear-code system over $(\Z/m\Z)[z_1,\dots,z_N]$ consisting of $E_r(\mathbf{z}) := \sum_{j=1}^N H_{r,j} z_j = 0$ ($r \in [N/2]$), $F_{C_H}(\mathbf{z}) := \prod_{r=1}^{N/2}(1 - E_r(\mathbf{z})) = 0$, and $z_j^2 - z_j = 0$ ($j \in [N]$). An unbounded-depth syntactic multilinear formula $\IPS_{\mathrm{LIN}}/(\Z/m\Z)$ refutation is a fan-in-$2$ formula $\Phi(\mathbf{z},\mathbf{u})$ homogeneous linear in $\mathbf{u} = (u_{\mathrm{bot}}, \mathbf{u}_E, \mathbf{u}_{\mathrm{bool}})$ with $\Phi(\mathbf{z}, F_{C_H}, \mathbf{E}, \mathbf{z}^2-\mathbf{z}) = 1$ in $(\Z/m\Z)[\mathbf{z}]$ such that $\operatorname{var}(v) \cap \operatorname{var}(w) = \emptyset$ at every $\times$-gate $v \times w$; $s(\Phi)$ counts its leaves.
-
-\begin{theorem}[Super-Polynomial Unbounded-Depth $\mathrm{ml\text{-}Formula\text{-}IPS}_{\mathrm{LIN}}$ Separation]\label{thm:ml-formula-ips}
-Fix any even $m \in 2\Z_{\ge 1}$ and even $N \ge 2$ ($r := \lfloor\frac{1}{4}\log_3 N\rfloor$). For at least $\frac{31}{32}$ of all $H \in \{0,1\}^{(N/2)\times N}$, $\mathcal{F}_H$ admits a depth-$3$ unrestricted $\Sigma\Pi\Sigma$ $\IPS_{\mathrm{LIN}}/(\Z/m\Z)$ refutation of size $O(N^3)$, whereas every unbounded-depth syntactic multilinear formula $\IPS_{\mathrm{LIN}}/(\Z/m\Z)$ refutation $\Phi$ obeys
-\[
-s(\Phi) \;\ge\; \min\!\left(\frac{1}{2\sqrt{2}\,N^{3/2}} N^{r/8},\; \frac{2^{\frac{N^{1/4}}{2}-5}-1}{N}\right) \;=\; N^{\Omega(\log N)}.
-\]
-\end{theorem}
-
-\begin{proof}
-Telescoping $u_{\mathrm{bot}} + \sum_{r'=1}^{N/2} u_{E_{r'}}\prod_{i=1}^{r'-1}(1 - E_i(\mathbf{z}))$ gives the size-$O(N^3)$ depth-$3$ upper bound. For any balanced $(Y,Z)$ ($|Y|=|Z|=m_0:=N/2$) and uniform $H \in \F_2^{m_0\times N}$, $\Pr[\mathrm{corank}(H_Y)\ge 3] \le 4\cdot 2^{-9} = \frac{1}{128}$, so by a union bound and Fubini--Markov at threshold $\frac{1}{2}$, at least $\frac{31}{32}$ of $H$ have $\rk(H_Y), \rk(H_Z) \ge m_0 - 2$ (hence $\rk_{\F_2}(M_{Y,Z}(F_{C_H})) = 2^{\rk(H_Y)+\rk(H_Z)-\rk(H)} \ge 2^{N/2 - 4}$) on at least $\frac{1}{2}$ of all balanced $(Y,Z)$. Fix such $H$ (for $N < 81$ the claimed lower bound is $< 1$ and holds vacuously; assume $N \ge 81$, so $r \ge 1$ and $3^{-r}N \ge N^{3/4}$). Reducing $\Phi = 1$ mod~$2$ on $\{0,1\}^N$ gives $\Phi_{\mathrm{bot}}(\mathbf{z})F_{C_H}(\mathbf{z}) + \sum_{r'=1}^{N/2} E_{r'}(\mathbf{z})\Phi_{r'}(\mathbf{z}) \equiv 1 \pmod 2$; because $F_{C_H}(\mathbf{z}) \in \{0,1\}$ and $F_{C_H}(\mathbf{z})=1$ forces every $E_{r'}(\mathbf{z}) \equiv 0 \pmod 2$ and hence $\Phi_{\mathrm{bot}}(\mathbf{z}) \equiv 1 \pmod 2$, we have $\Phi_{\mathrm{bot}} F_{C_H} \equiv F_{C_H} \pmod 2$ on $\{0,1\}^N$, yielding $F_{C_H}(\mathbf{z}) \equiv 1 - \sum_{r'=1}^{N/2} E_{r'}(\mathbf{z})\Phi_{r'}(\mathbf{z}) \pmod 2$ with each $\Phi_{r'}$ a syntactic multilinear formula of leaf size $\le s := s(\Phi)$.
-
-Following Raz's log-product decomposition~\cite{Raz09}, strong induction on $(r, s(F))$ decomposes any syntactic multilinear formula $F$ on $X_0$ ($|X_0| = k_0 \ge 3^r$, initialized at $k_0 = N$) into $\le s(F)$ terms, each either Type~A (missing a set $U$ of size $\ge \frac{1}{3}3^{-r}N$) or Type~B ($(\prod_{a=1}^r Q_a)G$ on disjoint $Y_1,\dots,Y_r, X_r$ with $|Y_a| \ge 3^{-r}N$): if $|\operatorname{var}(F)| \le \frac{2}{3}k_0$, output $F$ as Type~A; else walk to the first node $v$ with $\frac{1}{3}k_0 < |\operatorname{var}(v)| \le \frac{2}{3}k_0$, write $F = F_{v\leftarrow 0} + F'\cdot v$ ($\operatorname{var}(F') \subseteq X_0 \setminus \operatorname{var}(v)$), and recurse on $F_{v\leftarrow 0}$ at $(r, X_0)$ and $v$ at $(r-1, \operatorname{var}(v))$.
-
-Applying this to all $\Phi_{r'}$ yields $\le \frac{N}{2}s$ terms $P$. For Type~A, $\rk_{\F_2}(M_{Y,Z}(P)) \le 2^{(N-|U|)/2} \le 2^{N/2 - (N^{1/4}-2)/2}$ for every balanced $(Y,Z)$. For Type~B, under i.i.d.\ $\xi_x \in \{\pm 1\}$ ($Z_a := \sum_{x\in Y_a}\xi_x$, $L := \lfloor N^{1/4}\rfloor - 1$), $\max_u \Pr[Z_a = u] \le |Y_a|^{-1/2}$ and the fact that at most $L + 1$ values of the same parity as $|Y_a|$ lie in $[-L, L]$ give $\Pr[|Z_a| \le L] \le (L+1)N^{-3/8} \le N^{-1/8}$, so conditioning on $|Y|=N/2$ (prob $\ge (2N)^{-1/2}$) gives $\Pr_{\mathrm{bal}}[\sum_{a=1}^r |Z_a| \le L] \le \sqrt{2N}\,N^{-r/8}$; otherwise $\rk_{\F_2}(M_{Y,Z}(P)) \le 2^{N/2 - (N^{1/4}-2)/2}$. Since $\rk_{\F_2}(M_{Y,Z}(E_{r'}P)) \le 2\rk_{\F_2}(M_{Y,Z}(P))$, if $s$ violates the stated bound then $\frac{N}{2}s\sqrt{2N}N^{-r/8} < \frac{1}{4}$, so some good balanced $(Y,Z)$ satisfies $2^{N/2-4} \le 1 + Ns\cdot 2^{N/2 - (N^{1/4}-2)/2} < 2^{N/2-4}$, contradiction.
-\end{proof}
-
-\subsection{Exponential Sum of Arbitrary-Order $k$-Pass $\mathrm{oABP}$s in $\IPS_{\mathrm{LIN}'}$}\label{subsec:kpass-oabp-ips}
-
-For even $N \ge 4$ and an $N$-vertex graph $G$ (adjacency matrix $A$), let $f_A(\mathbf{x}) := \prod_{i<j:\,A_{i,j}=1}(1 - 2x_i x_j) \in \{\pm 1\}$ on $\{0,1\}^N$. A $\sum_{r=1}^s k\text{-}\mathrm{oABP}_r$ $\IPS_{\mathrm{LIN}'}$ refutation~\cite{GP18,CGMS25} over a field $\F$ ($\operatorname{char}\F \neq 2$) or odd ring $\Z/m_0\Z$ is a sum $C(\mathbf{x},z) = \sum_{r=1}^s B_r(\mathbf{x},z)$ of $s$ width-$\le W$ $k$-pass oblivious ABPs (each with its own independent variable order $\pi_r \in S_{N+1}$) linear in $z$ with $C(\mathbf{x},0) = 0$ and $C(\mathbf{x}, f_A(\mathbf{x})) = 1$ on $\{0,1\}^N$.
-
-\begin{theorem}[Exponential Sum-of-Arbitrary-Order $k$-Pass $\mathrm{oABP}$ $\IPS_{\mathrm{LIN}'}$ Lower Bound]\label{thm:kpass-oabp}
-For every even $N \ge 4$ and $> \frac{63}{64}$ of all $N$-vertex graphs $G$, simultaneously over every field $\F$ ($\operatorname{char}\F \neq 2$) and every odd $\Z/m_0\Z$, $f_A(\mathbf{x}) = 0$ has a size-$O(N^2)$ depth-$3$ $\IPS_{\mathrm{LIN}'}$ refutation ($C = z\cdot f_A$) and a size-$O(N^4)$ depth-$4$ syntactic $\IPS_{\mathrm{LIN}}$ refutation, whereas every $\sum_{r=1}^s k\text{-}\mathrm{oABP}_r$ $\IPS_{\mathrm{LIN}'}$ refutation of width $\le W \ge 2$ satisfies (with $b := 2048 k^2\lceil\log_2(2W)\rceil^2$, $m := \lfloor N/b\rfloor$)
-\[
-2s \;\ge\; \min\!\left(\frac{e^{m/32}}{\sqrt{2N}},\; 2^{m - \lceil\sqrt{N}\rceil - 2}\right).
-\]
-Hence, for $W \le N^c$ and $1 \le k \le N^{1/4}/(100(c+1)\log_2 N)$ (in particular, for every fixed $k \ge 1$), $s \ge 2^{\Omega_c(N/(k^2(\log N)^2))}$, and $sW \ge 2^{\Omega(N^{1/4}/k)}$ unconditionally for $1 \le k \le N^{1/4}/160$.
-\end{theorem}
-
-\begin{proof}
-Reduce mod an odd prime $p \mid m_0$ to work over $\F$ ($\operatorname{char}\F \neq 2$). The upper bound follows from $f_A^2 = 1$ on $\{0,1\}^N$ and $(1-2x_i x_j)^2 - 1 = 4x_j^2(x_i^2-x_i) + 4x_i(x_j^2-x_j)$. Putting $d := \lceil\sqrt{N}\rceil + 2$ ($n := N/2$), union-bounding over all $< 2^N$ balanced $(Y,Z)$ gives $\Pr_A[\exists(Y,Z): \rk_{\F_2}(A_{YZ}) \le n - d] < 2^N \cdot 4\cdot 2^{-d^2} < \frac{1}{64}$; for any surviving $A$, every balanced $(Y,Z)$ has a $2^r \times 2^r$ Hadamard submatrix ($r \ge n - d$) invertible in $\operatorname{char}\F \neq 2$, so $\rk_{\F}(M_{Y,Z}(f_A)) \ge 2^{n-d}$.
-
-The multiplier $C_1(\mathbf{x}) := C(\mathbf{x},1) - C(\mathbf{x},0) = \sum_{q=1}^{2s} E_q(\mathbf{x})$ equals $f_A$ on $\{0,1\}^N$ (if $m = 0$, the bound is vacuous; assume $m \ge 1$). Partitioning $[N]$ along each $E_q$'s order $\tilde{\pi}_q$ into $m$ blocks $I_1,\dots,I_m$ of size $2t$ ($t := 1024 k^2\lceil\log_2(2W)\rceil^2$) plus tail $I_0$ and expanding the $< k(m+1)$ block-boundary matrix multiplications gives $\rk_{\F}(M_{Y,Z}(E_q)) \le W^{k(m+1)} 2^{N/2 - \sum_{j=1}^m |k_j - t|}$ ($k_j := |I_j \cap Y|$). Under uniform random $(Y,Z)$, $\Pr[|Y|=N/2] \ge (2N)^{-1/2}$ and $\Pr[|k_j - t| \ge \sqrt{t}/4] \ge \frac{3}{8}$ independently across $j \in [m]$; by Hoeffding~\cite{Hoe63}, $\Pr[\sum_{j=1}^m \one[|k_j - t| \ge \sqrt{t}/4] < m/4] \le e^{-m/32}$. If $2s < e^{m/32}/\sqrt{2N}$, a balanced $(Y,Z)$ has $\sum_{j=1}^m |k_j^{(q)} - t| \ge m\sqrt{t}/16 = 2km\lceil\log_2(2W)\rceil$ for all $q \in [2s]$, giving $\rk_{\F}(M_{Y,Z}(E_q)) \le 2^{N/2 - m}$ and hence $2^{N/2 - d} \le 2s\cdot 2^{N/2 - m} \implies 2s \ge 2^{m - d}$. Finally, for $1 \le k \le N^{1/4}/160$, either $\log_2(2W) > N^{1/4}/(160k)$ (giving $sW \ge W = 2^{\Omega(N^{1/4}/k)}$) or $b \le 0.32\sqrt{N}$, whence $m \ge 3\sqrt{N}$ and $sW \ge s = 2^{\Omega(\sqrt{N})}$.
-\end{proof}
-
-\subsection{Combinatorial Matrix and Hypergraph $\IPS_{\mathrm{LIN}'}$ Lower Bounds via Deterministic Matching}\label{subsec:comb-ips}
-
-Consider any additive univariate matrix or tensor entries $A(\mathbf{x}) = A_0 + \sum_{i=1}^N A_i(x_i)$ (with no read restriction) over a field $\F$ ($\operatorname{char}\F \neq 2$) or odd ring $\Z/m_0\Z$, across seven combinatorial polynomial families (with scalar $u \in \F$, or weight function $u$ as indicated):
-\begin{enumerate}
-  \item $r$-uniform hypergraph matching $\mathrm{HyperMatch}_d^{(r)}(T;u) := \sum_{M\in\mathcal{M}(K_d^{(r)})} u(|M|)\prod_{e\in M} T_e$ ($r \ge 2, d \ge 2$, arbitrary $u : \{0,\dots,\lfloor d/r\rfloor\}\to\F$);
-  \item all-even-principal-submatrix Pfaffian $\mathrm{SubPf}_d(A;u) := \sum_{|I|=2k} u(k)\Pf(A|_{I\times I})$ ($d \ge 2$, $A^\top = -A$, arbitrary $u : \{0,\dots,\lfloor d/2\rfloor\}\to\F$);
-  \item length-weighted all-directed-simple-cycles $\mathrm{SimpCyc}_d(A;u) := \sum_{C_0\in\mathcal{C}_d} u(|C_0|)\prod_{e\in C_0} A_e$ ($d \ge 2$, $\mathcal{C}_d$ all directed simple cycles of length $2 \le |C_0| \le d$ in $K_d$, arbitrary $u : \{2,\dots,d\}\to\F$);
-  \item mixed permanent $\mathrm{MixPerm}_d(A^{(1)},\dots,A^{(d)}) := \sum_{\sigma\in S_d}\operatorname{perm}(A^{(\sigma(1))}_{\bullet,1},\dots,A^{(\sigma(d))}_{\bullet,d})$~\cite{Bar16};
-  \item mixed Hafnian and mixed Pfaffian~\cite{Ste90} on $d$ symmetric (resp.\ skew-symmetric) $2d \times 2d$ matrices ($\mathrm{PM}_{2d}$ = perfect matchings of $K_{2d}$, $\operatorname{sgn}(M) \in \{\pm 1\}$ canonical Pfaffian sign):
-  \begin{align*}
-  \mathrm{MixHaf}_{2d}(A^{(1)},\dots,A^{(d)}) &\;:=\; \sum_{M\in\mathrm{PM}_{2d}}\sum_{\sigma:M\xrightarrow{\sim}[d]}\prod_{\{i<j\}\in M} A^{(\sigma(\{i,j\}))}_{i,j}, \\
-  \mathrm{MixPf}_{2d}(A^{(1)},\dots,A^{(d)}) &\;:=\; \sum_{M\in\mathrm{PM}_{2d}}\operatorname{sgn}(M)\sum_{\sigma:M\xrightarrow{\sim}[d]}\prod_{\{i<j\}\in M} A^{(\sigma(\{i,j\}))}_{i,j};
-  \end{align*}
-  \item all-vertex-disjoint directed path cover and Hamiltonian path (where $c(P) = d - |E(P)|$ is the number of paths and $u \in \F$):
-  \[
-  \mathrm{PathCov}_d(A;u) \;:=\; \sum_{P\in\mathcal{PC}_d} u^{c(P)}\prod_{(i,j)\in E(P)} A_{i,j}, \qquad \mathrm{HamPath}_d(A) \;:=\; [u^1]\mathrm{PathCov}_d(A;u);
-  \]
-  \item undirected simple cycle packing (weighted by edge/vertex count $|E(F)|$, for $d \ge 3$ and $u \in \F$, where $\mathcal{CP}_d$ consists of all vertex-disjoint collections of simple undirected cycles of length $\ge 3$) and simple $2$-factor:
-  \[
-  \mathrm{CycPack}_d(A;u) \;:=\; \sum_{F\in\mathcal{CP}_d} u^{|E(F)|}\prod_{\{i<j\}\in E(F)} A_{i,j}, \qquad \mathrm{2Fac}_d(A) \;:=\; [u^d]\mathrm{CycPack}_d(A;u).
-  \]
-\end{enumerate}
-
-For even $N = 2m \ge 4$, fix $Y = \{1,\dots,m\}, Z = \{m+1,\dots,2m\}$ and define the explicit deterministic matching axiom
-\[
-f_{\mathrm{match}}(\mathbf{y},\mathbf{z}) \;:=\; \prod_{j=1}^m(1 - 2 y_j z_j) \;=\; 0 \qquad \text{on } \{0,1\}^{2m}.
-\]
-
-\begin{theorem}[Linear and Near-Linear Combinatorial $\IPS_{\mathrm{LIN}'}$ Lower Bounds]\label{thm:comb-ips}
-Over every field $\F$ of $\operatorname{char}\F \neq 2$ and every odd ring $\Z/m_0\Z$, any $\IPS_{\mathrm{LIN}'}$ refutation of $f_{\mathrm{match}}(\mathbf{y},\mathbf{z}) = 0$ (which has exact evaluation rank $R_*(N) = 2^{\lfloor N/2\rfloor}$) with multiplier a sum of $s$ instances of the respective family satisfies:
-\begin{enumerate}
-  \item[\textup{(1)}] $\mathrm{HyperMatch}_d^{(r)}$ or $\mathrm{SubPf}_d$: $s\cdot 2^{d-1} \ge 2^{\lfloor N/2\rfloor}$ (at $s=1$: $d \ge \lfloor N/2\rfloor + 1$);
-  \item[\textup{(2)}] $\mathrm{MixPerm}_d$: $s\cdot 8^d > 2^{\lfloor N/2\rfloor}$ ($d > \frac{1}{3}\lfloor N/2\rfloor$ at $s=1$); $\mathrm{MixHaf}_{2d}$ or $\mathrm{MixPf}_{2d}$: $s\cdot 2^{3d-1} \ge 2^{\lfloor N/2\rfloor}$ ($d \ge \frac{1}{3}(\lfloor N/2\rfloor + 1)$ at $s=1$);
-  \item[\textup{(3)}] $\mathrm{SimpCyc}_d$: $s\, d\, T_{\mathrm{cyc}}(d) \ge 2^{\lfloor N/2\rfloor}$; $\mathrm{PathCov}_d$ and $\mathrm{HamPath}_d$: $s\, T_{\mathrm{pc}}(d) \ge 2^{\lfloor N/2\rfloor}$; $\mathrm{2Fac}_d$ and $\mathrm{CycPack}_d$: $s\, T_{\mathrm{2fac}}(d) \ge 2^{\lfloor N/2\rfloor}$ (forcing near-linear $d = \Omega(N/\log N)$ at $s=1$, where $T_{\mathrm{cyc}}(d) \le 2^{2d-1}d^{d/2}$, $T_{\mathrm{pc}}(d) \le (\frac{d}{2}+1)4^d d^{d/2}$, and $T_{\mathrm{2fac}}(d) \le (\frac{d}{2}+1)6^d d^{d/2}$).
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Reduce mod an odd prime $p \mid m_0$. On $\{0,1\}^{2m}$, $f_{\mathrm{match}}(\mathbf{y},\mathbf{z}) \in \{\pm 1\}$, so any $\IPS_{\mathrm{LIN}'}$ multiplier $C$ equals $f_{\mathrm{match}}^{-1} = f_{\mathrm{match}}$ on $\{0,1\}^{2m}$, whose $(Y,Z)$-evaluation matrix is the Kronecker power $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\bigr)^{\otimes m}$ of exact rank $2^m = 2^{\lfloor N/2\rfloor}$ in every $\operatorname{char}\F \neq 2$. For any additive split $B(\mathbf{y}) + D(\mathbf{z})$, the seven integral $\Z$-rank bounds follow directly:
-(a) $\mathrm{HyperMatch}_d^{(r)}$ splits by covered $B$-vertices $S$ ($r \mid |S|$), and toggling $S \mapsto S \triangle \{1\}$ proves $|\{S : r \mid |S|\}| \le 2^{d-1}$;
-(b) $\mathrm{SubPf}_d$ splits by even $B$-vertex sets $S \subseteq [d]$ via Stembridge's Pfaffian sum identity~\cite{Ste90}, giving $2^{d-1}$ terms;
-(c) $\mathrm{MixPerm}_d$ splits by matrix subset $S$, column subset $J$, and Laplace row subset $I$ of size $k$, giving $\sum_{k=0}^d \binom{d}{k}^3 < 8^d$;
-(d) $\mathrm{MixHaf}_{2d}$ and $\mathrm{MixPf}_{2d}$ split by $S \in \binom{[d]}{k}$ and $2k$-vertex subset $U \in \binom{[2d]}{2k}$ (with sign $(-1)^{\mathrm{inv}(U,U^c)}$ for $\mathrm{MixPf}$), giving $\sum_{k=0}^d \binom{d}{k}\binom{2d}{2k} \le 2^{3d-1}$;
-(e) $\mathrm{SimpCyc}_d$ splits a cycle into all-$B$, all-$D$, or a $B$-forest of $r$ vertex-disjoint paths (boundary bijection $\pi : S_B \to T_B$, internal set $U_{\mathrm{int}}$, edge count $\ell_B \in [d-1]$), giving $\le 2 + (d-1)T_{\mathrm{cyc}}(d) < d\,T_{\mathrm{cyc}}(d)$ where $T_{\mathrm{cyc}}(d) := \sum_{r=0}^{\lfloor d/2\rfloor}\frac{d!}{r!(d-2r)!}2^{d-2r} \le 2^{2d-1}d^{d/2}$;
-(f) $\mathrm{PathCov}_d$/$\mathrm{HamPath}_d$ splits by internal set $I(P_B)$ and endpoint matching $M(P_B)$ (with $|E(P_B)| = |I| + |M|$ putting $u^{c(P)}$ integrally in the $D$-factor), giving $T_{\mathrm{pc}}(d) := 1 + \sum_{k=1}^{\lfloor d/2\rfloor}\frac{d!}{k!(d-2k)!}2^{d-2k} \le (\frac{d}{2}+1)4^d d^{d/2}$;
-(g) $\mathrm{2Fac}_d$/$\mathrm{CycPack}_d$ splits by vertex degree vector $d_B \in \{0,1,2\}^d$ and isolated-edge matching $M_1(F_B)$ (forbidding $E(F_D) \cap M_1(F_B) \neq \emptyset$), giving $T_{\mathrm{2fac}}(d) := \sum_{r=0}^{\lfloor d/2\rfloor}\frac{d!}{2^r r!(d-2r)!}3^{d-2r} \le (\frac{d}{2}+1)6^d d^{d/2}$.
-Subadditivity across $s$ summands vs.\ rank $2^{\lfloor N/2\rfloor}$ finishes the proof.
-\end{proof}
-
-\section{Classical--Quantum Gaps on Orthogonal Polar Graphs}\label{sec:polar-contextuality}
-
-Here we compare the classical maximum (independence number $\alpha$) against the quantum maximum (Lov\'asz number $\vartheta$) for graphs built from quadratic forms over $\F_2$, determining where $\NCSoS$ and commutative $\SoS$ certificates exist across the polar-graph families $VO^+(2m,2)$ ($m \ge 2$) and $NO^\pm(2m,2)$ ($m \ge 3$)~\cite{BCN89,BH12}. Let $Q_\varepsilon : \F_2^{2m} \to \F_2$ be a non-degenerate quadratic form of type $\varepsilon \in \{+,-\}$ ($\Arf(Q_+) = 0, \Arf(Q_-) = 1$) with alternating bilinear form $B(u,v) := Q_\varepsilon(u+v) + Q_\varepsilon(u) + Q_\varepsilon(v)$:
-\begin{itemize}
-  \item $VO^+(2m,2)$ ($m \ge 2$, $N = 4^m$): vertex set $\F_2^{2m}$, distinct $u \sim v \iff Q_+(u+v) = 0$;
-  \item $NO^\varepsilon(2m,2)$ ($m \ge 3$, $N_\varepsilon = 2^{m-1}(2^m - \varepsilon)$): vertex set $V_\varepsilon := \{v \in \F_2^{2m} : Q_\varepsilon(v) = 1\}$, distinct $u \sim v \iff B(u,v) = 0$.
-\end{itemize}
-For a graph $G$, let $\mathcal{I}_G := \langle P_u^2 - P_u,\, P_u P_v\ (u \sim v)\rangle$ on self-adjoint projectors $P_u$, $\mathcal{I}_G^{\mathrm{comm}}$ its commutative counterpart, and $S := \sum_{u\in V(G)} P_u$ (classical maximum $\alpha(G)$, Lov\'asz quantum maximum $\vartheta(G)$~\cite{Lov79,CSW14}).
-
-\input{fig5_polar_contextuality_v090.tex}
-
-\begin{theorem}[Exact Contextuality Phase Transitions for $VO^+(2m,2)$ and $NO^\pm(2m,2)$]\label{thm:polar-contextuality}
-The polar-graph families $VO^+(2m,2)$ and $NO^\pm(2m,2)$ satisfy the following certificate threshold transitions (in the separation window $[\alpha,\vartheta)$, the commutative degree lies in $[4, 2\alpha]$, with its exact value open):
-\begin{enumerate}
-  \item[\textup{(1)}] \emph{Hyperbolic affine polar graphs $VO^+(2m,2)$ ($m \ge 2$):} $\vartheta(VO^+(2m,2)) = 2^m$ and
-  \[
-  \alpha(VO^+(2m,2)) \;=\; \begin{cases} 2m+2 & m \equiv 3 \pmod 4, \\ 2m+1 & m \equiv 0 \pmod 4, \\ 2m & m \equiv 1,2 \pmod 4. \end{cases}
-  \]
-  Thus $m \in \{2,3\}$ is tight ($\alpha = \vartheta \in \{4,8\}$; $\NCSoS = \SoS = 2$ for $\gamma \ge \alpha$), while for every $m \ge 4$ ($\vartheta/\alpha = \Omega(2^m/m)$), $\gamma I - S$ has neither certificate for $\gamma < \alpha$, $\NCSoS = \infty$ vs.\ $4 \le d_{\SoS}(\gamma) \le 2\alpha \le 4m+4$ on $[\alpha, 2^m)$, and $\NCSoS = \SoS = 2$ for $\gamma \ge 2^m$.
-  \item[\textup{(2)}] \emph{Non-isotropic orthogonal polar graphs $NO^\pm(2m,2)$ ($m \ge 3$):} $\vartheta(NO^+(2m,2)) = 2^m - 1$, $\vartheta(NO^-(2m,2)) = 2^{m-1} + 2$, and
-  \begin{align*}
-  \alpha(NO^+(2m,2)) &\;=\; \begin{cases} 2m+1 & m \equiv 3 \pmod 4, \\ 2m & m \equiv 0 \pmod 4, \\ 2m-1 & m \equiv 1,2 \pmod 4, \end{cases} \\
-  \alpha(NO^-(2m,2)) &\;=\; \begin{cases} 2m+1 & m \equiv 1 \pmod 4, \\ 2m & m \equiv 2 \pmod 4, \\ 2m-1 & m \equiv 0,3 \pmod 4. \end{cases}
-  \end{align*}
-  Thus $NO^+(2m,2)$ has an exact phase transition at $m=4$ (tight $\alpha = \vartheta = 7$ at $m=3$, exponentially separated for all $m \ge 4$), whereas $NO^-(2m,2)$ is strictly separated for every $m \ge 3$ (starting at $\alpha = 5 < 6 = \vartheta$ on $36$-vertex $NO^-(6,2)$), with $\NCSoS = \infty$ vs.\ $4 \le d_{\SoS}(\gamma) \le 2\alpha \le 4m+2$ on $[\alpha, \vartheta)$ and $\NCSoS = \SoS = 2$ on $\gamma \ge \vartheta$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-We first record two short helpers for any graph $G$:
-(i) \emph{Contextuality $\SoS_2 \to \NCSoS_2$ lift:} in any $\gamma - S \equiv \sum_t (c_t + \sum_u w_{t,u} P_u)^2 \pmod{\mathcal{I}_G^{\mathrm{comm}}}$, linear independence of $\{1, P_u, P_u P_v\ (u \not\sim v, u < v)\}$ on independent sets forces $\sum_t w_{t,u} w_{t,v} = 0$ for all non-edges $u \not\sim v$ (while $P_u P_v \equiv 0$ on edges), so the exact same squares hold modulo $\mathcal{I}_G$, giving $\gamma < \vartheta \implies d_{\SoS}(\gamma) \ge 4$.
-(ii) \emph{Lagrange $\SoS_{2\alpha}$ upper bound:} modulo $\mathcal{I}_G^{\mathrm{comm}}$, $S$ takes values in $\{0,1,\dots,\alpha\}$, so $\prod_{j=0}^\alpha(S-j) \equiv 0$ and Lagrange polynomials $L_k(S) := \prod_{j\neq k}\frac{S-j}{k-j}$ ($\deg \le \alpha$) yield $\gamma - S \equiv \sum_{k=0}^\alpha (\gamma - k)L_k(S)^2 \pmod{\mathcal{I}_G^{\mathrm{comm}}}$, giving $d_{\SoS}(\gamma) \le 2\alpha$ for $\gamma \ge \alpha$.
-
-\emph{Exact SRG spectra, Hoffman $\NCSoS_2$, and real Gram realizations:}
-For $VO^+(2m,2)$, counting isotropic vectors in $\F_2^{2m}$ and quotients $v^\perp/\langle v\rangle \cong Q^+(2m-3,2)$ gives SRG parameters $k = (2^m-1)(2^{m-1}+1)$, $\lambda = 2^{2m-2} + 2^{m-1} - 2$, $\mu = 2^{m-1}(2^{m-1}+1)$, with eigenvalues $\lambda_0 = k$, $\lambda_+ = 2^{m-1}-1$, $\lambda_- = -(2^{m-1}+1)$ (multiplicity $m_- = 2^{m-1}(2^m-1)$). Putting $H := I_N + \frac{1}{-\lambda_-} A - \frac{1}{2^m} J_N = \sum_a w_a w_a^\top \succeq 0$ gives the Hoffman $\NCSoS_2$ identity
-\[
-2^m I - S \;\equiv\; 2^m\!\left(I - \frac{1}{2^m}S\right)^2 + \sum_a\left(\sum_u (w_a)_u P_u\right)^2 \pmod{\mathcal{I}_{VO^+(2m,2)}},
-\]
-while $Y := 2^m \Pi_0 + 2 \Pi_- = \frac{2^{m-1}-1}{2^{m-1}}I_N + \frac{1}{2^{m-1}}(J_N - A) \succeq 0$ (where $\Pi_0 := \frac{1}{N} J_N$ and $\Pi_-$ denote the orthogonal spectral projections onto the $\lambda_0$- and $\lambda_-$-eigenspaces of $A$) has $Y_{u,u}=1$, $Y_{u,v}=0$ on edges, and $Y\mathbf{1} = 2^m\mathbf{1}$ (factoring $Y_{u,v} = \langle \mathbf{v}_u, \mathbf{v}_v\rangle$ with unit vectors $\mathbf{v}_u$ gives rank-$1$ orthogonal projectors $P_u := \mathbf{v}_u \mathbf{v}_u^\top$ and unit handle $|\psi\rangle := (2^m N)^{-1/2}\sum_u \mathbf{v}_u$ achieving $\langle\psi|S|\psi\rangle = 2^m$), realizing $\vartheta = 2^m$ and forcing $\NCSoS = \infty$ for $\gamma < 2^m$.
-
-For $NO^\varepsilon(2m,2)$ (writing $I_{N_\varepsilon}, J_{N_\varepsilon}$ for the $N_\varepsilon \times N_\varepsilon$ identity and all-ones matrices, and $\Pi_0 := \frac{1}{N_\varepsilon}J_{N_\varepsilon}, \Pi_-$ for the orthogonal spectral projections onto the $k$- and $s_\varepsilon$-eigenspaces of $A$), counting cosets with $Q_\varepsilon = 1$ in $v^\perp/\langle v\rangle$, $(u+v)^\perp/\langle u+v\rangle$, and $\langle u,v\rangle^\perp$ (for non-adjacent distinct $u, v \in V_\varepsilon$) gives SRG parameters $k = 2^{2m-2}-1$, $\lambda = 2^{2m-3}-2$, $\mu = 2^{m-2}(2^{m-1}+\varepsilon)$, with eigenvalues $r_+ = 2^{m-2}-1, s_+ = -(2^{m-1}+1)$ (giving $\vartheta_+ = \frac{-N_+ s_+}{k - s_+} = 2^m - 1$) and $r_- = 2^{m-1}-1, s_- = -(2^{m-2}+1)$ (giving $\vartheta_- = \frac{-N_- s_-}{k - s_-} = 2^{m-1} + 2$). The exact same Hoffman $\NCSoS_2$ identity ($H_\varepsilon = I_{N_\varepsilon} + \frac{1}{-s_\varepsilon}A - \frac{1}{\vartheta_\varepsilon}J_{N_\varepsilon} \succeq 0$) gives $\NCSoS = \SoS = 2$ for $\gamma \ge \vartheta_\varepsilon$, while $Y_\varepsilon := I_{N_\varepsilon} + \frac{1}{r_\varepsilon+1}(J_{N_\varepsilon} - I_{N_\varepsilon} - A)$ ($Y_+ = \vartheta_+ \Pi_0 + 3 \Pi_- \succeq 0$, $Y_- = \vartheta_- \Pi_0 + \frac{3}{2} \Pi_- \succeq 0$) realizes $\vartheta_\varepsilon$ and forces $\NCSoS = \infty$ for $\gamma < \vartheta_\varepsilon$.
-
-\emph{Self-contained $\F_2$-Gram-rank and Arf-invariant derivation of $\alpha$ (matching~\cite{BCN89,BH12}):}
-In $NO^\varepsilon(2m,2)$ (and in $VO^+(2m,2)$ after translating an independent set to contain $0$, adding $+1$ to $|C|$), an independent set $C = \{v_1,\dots,v_s\} \subseteq V_\varepsilon$ satisfies $Q_\varepsilon(v_i) = 1$ and $B(v_i, v_j) = 1$ ($i \neq j$). Its $\F_2$-Gram matrix is $J_s - I_s$ of rank $2\lfloor s/2\rfloor \le 2m$, forcing $s \le 2m+1$. If $s \ge 2m$, then $v_1,\dots,v_{2m}$ form a basis defining an orthogonal symplectic basis $e_k := S_{k-1} + v_{2k-1}$, $f_k := S_{k-1} + v_{2k}$ ($S_{k-1} := \sum_{i=1}^{2k-2} v_i$, $1 \le k \le m$) with $Q_\varepsilon(e_k) = Q_\varepsilon(f_k) \equiv k \pmod 2$, forcing $\Arf(Q_\varepsilon) \equiv \sum_{k=1}^m k = \frac{m(m+1)}{2} \pmod 2$. Moreover, $s = 2m+1$ uniquely forces $v_{2m+1} = \sum_{i=1}^{2m} v_i$ with $Q_\varepsilon(v_{2m+1}) = 2m + \binom{2m}{2} \equiv m \pmod 2$, which equals $1$ iff $m$ is odd.
-\begin{itemize}
-  \item For $\varepsilon = +$ ($\Arf = 0$): $s \ge 2m$ requires $m \equiv 0,3 \pmod 4$, and $s = 2m+1$ requires $m \equiv 3 \pmod 4$. Reversing the symplectic construction achieves $s = 2m$ ($m \equiv 0$), $s = 2m+1$ ($m \equiv 3$, adjoining $S_m$), and for $m \equiv 1,2 \pmod 4$ flipping the last pair to $Q_+(e_m) = Q_+(f_m) \equiv m+1 \pmod 2$ and adjoining $v_{2m-1} := S_{m-1} + e_m + f_m$ ($m \equiv 1$) or $S_{m-1}$ ($m \equiv 2$) achieves $s = 2m-1$ (giving $\alpha(NO^+) = s$ and $\alpha(VO^+) = s + 1$).
-  \item For $\varepsilon = -$ ($\Arf = 1$): $s \ge 2m$ requires $m \equiv 1,2 \pmod 4$, and $s = 2m+1$ requires $m \equiv 1 \pmod 4$. Reversing the construction achieves $s = 2m+1$ ($m \equiv 1$), $s = 2m$ ($m \equiv 2$), and flipping the last pair achieves $s = 2m-1$ for $m \equiv 0,3 \pmod 4$ (with $v_{2m-1} := S_{m-1}$ for $m \equiv 0$ and $S_{m-1} + e_m + f_m$ for $m \equiv 3$).
-\end{itemize}
-Comparing $\alpha$ against $\vartheta$ gives $\alpha = \vartheta$ precisely at $VO^+(4,2), VO^+(6,2), NO^+(6,2)$, and strict exponential separation $\vartheta/\alpha = \Omega(2^m/m)$ in every other case.
-\end{proof}
-
 \section{Discussion}\label{sec:discussion}
 
-In short, across the four core arenas (Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}) and four further groups of results (Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality}), this expanded edition establishes unconditional lower-bound theorems showing when algebraic, memory-limited, and semidefinite proof systems must use exponentially many written-out monomials, large working memory, or high polynomial degree, together with complete $\NCSoS$-versus-$\SoS$ phase diagrams for the two Bell families (Section~\ref{sec:ncsos}) and exact Arf-invariant polar-graph contextuality transitions (Section~\ref{sec:polar-contextuality}, where the commutative degree in $[\alpha,\vartheta)$ is bounded in $[4, 2\alpha]$).
+In short, we have established four modular, unconditional lower-bound theorems showing when algebraic, memory-limited, and semidefinite proof systems must use exponentially many written-out monomials, large working memory, or high polynomial degree: non-commutative algebraic proofs over arbitrary rings (Theorem~\ref{thm:nc-pc-ns}), full-erasure rich-gate Frege space and decision-DAG depth (Theorem~\ref{thm:frege-space}), scalar and matrix Positivstellensatz degrees (Theorem~\ref{thm:matrix-putinar}), and complete classical-versus-quantum sum-of-squares phase diagrams (Theorem~\ref{thm:ncsos-phases}).
 
-Natural next questions stand at the boundary of these results. For non-commutative algebraic proofs, proving super-polynomial formula-size lower bounds for static $\NCNS^{\text{2-sided}}$ when multipliers are represented as algebraic formulas rather than expanded sums of monomials remains open. For rich-gate Frege space, determining whether full-erasure space lower bounds extend to non-virtually-abelian groups with unbounded representation dimension (such as $A_k$ as $k \to \infty$) remains open. For matrix Positivstellensatz certificates, proving linear-degree lower bounds for single high-dimensional control or spectral-gap instances with non-product coupling remains open. Finally, achieving a non-vanishing relative quantum--classical gap $(\beta_Q - \beta_C)/\beta_C = \Omega(1)$ paired with unboundedly growing commutative $\SoS$ degree inside a single complete phase-diagram family---and closing the $4 \le d_{\SoS} \le 2\alpha$ window on separated polar graphs $VO^+(2m,2)$ and $NO^\pm(2m,2)$---remain compelling open problems.
+Natural next questions stand at the boundary of each result. For free-variable non-commutative algebraic proofs, Theorem~\ref{thm:nc-pc-ns}(3) separates static full two-sided $\NCNS^{\text{2-sided}}/R$ from dynamic $\NCPC^{\mathrm{left}}/R$ in expanded monomial size across every nonzero unital ring; proving super-polynomial formula-size lower bounds for static $\NCNS^{\text{2-sided}}$ when multipliers are represented as algebraic formulas rather than expanded sums of monomials remains open. In Theorem~\ref{thm:frege-space}(a), the Peter--Weyl cylinder-norm bound depends on $d_{\max}(G)$ (or the abelian index $[G:A]$) rather than $|G|$; determining whether full-erasure space lower bounds extend to group families with no uniformly bounded abelian index and unbounded irreducible representation dimension (such as alternating groups $A_k$ as $k \to \infty$) is an inviting open direction. For matrix Positivstellensatz certificates, Theorem~\ref{thm:matrix-putinar}(b) transfers Grigoriev's Tseitin bound to $M$-fold products of any non-singleton compact spectrahedron via segment pullbacks; proving comparable linear-degree lower bounds for a single high-dimensional control or spectral-gap domain whose matrix blocks are coupled rather than independent copies remains open. Finally, while Theorem~\ref{thm:ncsos-phases} yields both a connected complete phase-diagram family with additive gap $\ge 2^d = \Theta(n/m)$ at exact degree~$4$ and a four-regime growing-$d_{\SoS}$ family, achieving a non-vanishing relative quantum--classical gap $(\beta_Q - \beta_C)/\beta_C = \Omega(1)$ paired with unboundedly growing commutative $\SoS$ degree inside a single complete phase-diagram family remains open.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
 {\raggedright\begin{thebibliography}{99}
-
-\bibitem{GoelFocused}
-D.~Goel, \emph{Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24685419}
-
-\bibitem{AM02}
-J.~Agler and J.~E.~McCarthy, \emph{Pick Interpolation and Hilbert Function Spaces}, Graduate Studies in Mathematics, vol.~44, Amer. Math. Soc., Providence, RI, 2002.
 
 \bibitem{AD08}
 A.~Atserias and V.~Dalmau, \emph{A combinatorial characterization of resolution width}, J. Comput. System Sci. \textbf{74} (2008), no.~3, 323--334.
@@ -771,9 +453,6 @@ L.~Babai, N.~Nisan, and M.~Szegedy, \emph{Multiparty protocols, pseudorandom gen
 
 \bibitem{BS24}
 L.~Baldi and L.~Slot, \emph{Degree bounds for Putinar's Positivstellensatz on the hypercube}, SIAM J. Appl. Algebra Geom. \textbf{8} (2024), no.~1, 1--25.
-
-\bibitem{Bar16}
-A.~Barvinok, \emph{Combinatorics and Complexity of Partition Functions}, Algorithms and Combinatorics, vol.~30, Springer, Cham, 2016.
 
 \bibitem{BN08}
 E.~Ben-Sasson and J.~Nordstr\"om, \emph{Short proofs may be spacious: an optimal separation of space and length in resolution}, Proc. 49th IEEE FOCS (2008), 709--718.
@@ -790,29 +469,11 @@ S.~Bernstein, \emph{Sur l'ordre de la meilleure approximation des fonctions cont
 \bibitem{BEFB94}
 S.~Boyd, L.~El~Ghaoui, E.~Feron, and V.~Balakrishnan, \emph{Linear Matrix Inequalities in System and Control Theory}, SIAM Studies in Applied Mathematics, vol.~15, SIAM, Philadelphia, 1994.
 
-\bibitem{BCN89}
-A.~E.~Brouwer, A.~M.~Cohen, and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, Berlin, 1989.
-
-\bibitem{BH12}
-A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of Graphs}, Universitext, Springer, New York, 2012.
-
-\bibitem{CSW14}
-A.~Cabello, S.~Severini, and A.~Winter, \emph{Graph-theoretic approach to quantum correlations}, Phys. Rev. Lett. \textbf{112} (2014), no.~4, 040401.
-
-\bibitem{Cay1889}
-A.~Cayley, \emph{A theorem on trees}, Quart. J. Pure Appl. Math. \textbf{23} (1889), 376--378.
-
-\bibitem{CGMS25}
-P.~Chatterjee, U.~Ghosal, P.~Mukhopadhyay, and A.~Sinhababu, \emph{IPS lower bounds for formulas and sum of ROABPs}, Proc. 45th FSTTCS (2025), LIPIcs vol.~360, \mbox{\url{https://arxiv.org/abs/2507.09515}}
-
 \bibitem{CG88}
 B.~Chor and O.~Goldreich, \emph{Unbiased bits from sources of weak randomness and probabilistic communication complexity}, SIAM J. Comput. \textbf{17} (1988), no.~2, 230--261.
 
 \bibitem{CR79}
 S.~A.~Cook and R.~A.~Reckhow, \emph{The relative efficiency of propositional proof systems}, J. Symbolic Logic \textbf{44} (1979), no.~1, 36--50.
-
-\bibitem{dKL10}
-E.~de~Klerk and M.~Laurent, \emph{Error bounds for some semidefinite programming approaches to polynomial minimization on the hypercube}, SIAM J. Optim. \textbf{20} (2010), no.~6, 3104--3120.
 
 \bibitem{ET01}
 J.~L.~Esteban and J.~Tor\'an, \emph{Space bounds for resolution}, Inform. and Comput. \textbf{171} (2001), no.~1, 84--97.
@@ -826,17 +487,14 @@ M.~Fiedler, \emph{Algebraic connectivity of graphs}, Czechoslovak Math. J. \text
 \bibitem{FKP19}
 N.~Fleming, P.~Kothari, and T.~Pitassi, \emph{Semialgebraic proofs and efficient algorithm design}, Found. Trends Theor. Comput. Sci. \textbf{14} (2019), no.~1--2, 1--221.
 
-\bibitem{FSTW21}
-M.~A.~Forbes, A.~Shpilka, I.~Tzameret, and A.~Wigderson, \emph{Proof complexity lower bounds from algebraic circuit complexity}, Theory Comput. \textbf{17} (2021), no.~10, 1--88.
-
 \bibitem{GPT15}
 N.~Galesi, P.~Pudl\'ak, and N.~Thapen, \emph{The space complexity of cutting planes refutations}, Proc. 30th CCC (2015), LIPIcs vol.~33, 433--447.
 
 \bibitem{GBS08}
 A.~Ghosh, S.~Boyd, and A.~Saberi, \emph{Minimizing effective resistance of a graph}, SIAM Rev. \textbf{50} (2008), no.~1, 37--66.
 
-\bibitem{GM08}
-M.~Gondran and M.~Minoux, \emph{Graphs, Dioids and Semirings: New Models and Algorithms}, Operations Research/Computer Science Interfaces, vol.~41, Springer, New York, 2008.
+\bibitem{GoelExpanded}
+D.~Goel, \emph{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24685413}
 
 \bibitem{GooP18}
 M.~G\"o\"os and T.~Pitassi, \emph{Communication lower bounds via critical block sensitivity}, SIAM J. Comput. \textbf{47} (2018), no.~5, 1778--1806.
@@ -847,20 +505,11 @@ D.~Grigoriev, \emph{Linear lower bound on degrees of Positivstellensatz calculus
 \bibitem{Gri01b}
 D.~Grigoriev, \emph{Complexity of Positivstellensatz proofs for the knapsack}, Comput. Complexity \textbf{10} (2001), no.~2, 139--154.
 
-\bibitem{GP18}
-J.~A.~Grochow and T.~Pitassi, \emph{Circuit complexity, proof complexity, and polynomial identity testing: the ideal proof system}, J. ACM \textbf{65} (2018), no.~6, Art.~37, 1--59.
-
 \bibitem{Han88}
 D.~Handelman, \emph{Representing polynomials by positive linear functions on compact convex polyhedra}, Pacific J. Math. \textbf{132} (1988), no.~1, 35--62.
 
-\bibitem{Hoe63}
-W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
-
-\bibitem{Hol11}
-A.~S.~Holevo, \emph{Probabilistic and Statistical Aspects of Quantum Theory}, 2nd ed., Edizioni della Normale, Pisa, 2011.
-
-\bibitem{HJ91}
-R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, Cambridge, 1991.
+\bibitem{Hua25}
+L.~Huang, \emph{On the complexity of matrix Putinar's Positivstellens\"atz}, SIAM J. Optim. \textbf{35} (2025), no.~1, 567--591.
 
 \bibitem{HN12}
 T.~Huynh and J.~Nordstr\"om, \emph{On the virtue of succinct proofs: amplifying communication complexity hardness to time-space trade-offs in proof complexity}, Proc. 44th ACM STOC (2012), 233--248.
@@ -886,14 +535,8 @@ M.~Laurent, \emph{Lower bound for the number of iterations in semidefinite hiera
 \bibitem{LTW18}
 F.~Li, I.~Tzameret, and Z.~Wang, \emph{Characterizing propositional proofs as noncommutative formulas}, SIAM J. Comput. \textbf{47} (2018), no.~4, 1424--1462.
 
-\bibitem{Lov79}
-L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), no.~1, 1--7.
-
 \bibitem{Mar89}
 A.~A.~Markov, \emph{On a question of D.~I.~Mendeleev}, Zap. Imp. Akad. Nauk St. Petersburg \textbf{62} (1889), 1--24.
-
-\bibitem{Men27}
-K.~Menger, \emph{Zur allgemeinen Kurventheorie}, Fund. Math. \textbf{10} (1927), 96--115.
 
 \bibitem{Nis91}
 N.~Nisan, \emph{Lower bounds for non-commutative computation}, Proc. 23rd ACM STOC (1991), 410--418.
@@ -907,17 +550,8 @@ J.~Nordstr\"om, \emph{Pebble games, proof complexity, and time-space trade-offs}
 \bibitem{PNA10}
 S.~Pironio, M.~Navascu\'es, and A.~Ac\'in, \emph{Convergent relaxations of polynomial optimization problems with noncommuting variables}, SIAM J. Optim. \textbf{20} (2010), no.~5, 2157--2180.
 
-\bibitem{PR01}
-V.~Powers and B.~Reznick, \emph{A new bound for P\'olya's theorem with applications to polynomials positive on polyhedra}, J. Pure Appl. Algebra \textbf{164} (2001), no.~1--2, 221--229.
-
-\bibitem{PD01}
-A.~Prestel and C.~N.~Delzell, \emph{Positive Polynomials: From Hilbert's 17th Problem to Real Algebra}, Springer Monographs in Mathematics, Springer, Berlin, 2001.
-
 \bibitem{Put93}
 M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ. Math. J. \textbf{42} (1993), no.~3, 969--984.
-
-\bibitem{Raz09}
-R.~Raz, \emph{Multi-linear formulas for permanent and determinant are of super-polynomial size}, J. ACM \textbf{56} (2009), no.~2, Art.~8, 1--17.
 
 \bibitem{Raz16}
 A.~A.~Razborov, \emph{Proof complexity and beyond}, ACM SIGACT News \textbf{47} (2016), no.~2, 66--86.
@@ -934,20 +568,11 @@ K.~Schm\"udgen, \emph{The $K$-moment problem for compact semi-algebraic sets}, M
 \bibitem{Ser77}
 J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics, vol.~42, Springer, New York, 1977.
 
-\bibitem{Sim94}
-R.~Simon, N.~Mukunda, and B.~Dutta, \emph{Quantum-noise matrix for multimode systems: $U(n)$ invariance, squeezing, and normal forms}, Phys. Rev. A \textbf{49} (1994), no.~3, 1567--1583.
-
-\bibitem{Ste90}
-J.~R.~Stembridge, \emph{Nonintersecting paths, Pfaffians, and plane partitions}, Adv. Math. \textbf{83} (1990), no.~1, 96--131.
-
 \bibitem{Ste74}
 G.~Stengle, \emph{A Nullstellensatz and a Positivstellensatz in semialgebraic geometry}, Math. Ann. \textbf{207} (1974), 87--97.
 
-\bibitem{Tar72}
-R.~E.~Tarjan, \emph{Depth-first search and linear graph algorithms}, SIAM J. Comput. \textbf{1} (1972), no.~2, 146--160.
-
 \bibitem{TB26}
-A.~Taveira~Blomenhofer, S.~Gribling, D.~Henrion, M.~Korda, P.~Kumar, V.~Magron, L.~Slot, L.~F.~Vargas, and J.~Vera, \emph{Optimal degree bounds for sum-of-squares representations}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2610.24638}}
+A.~Taveira~Blomenhofer, S.~Gribling, D.~Henrion, M.~Korda, P.~Kumar, V.~Magron, L.~Slot, L.~F.~Vargas, and J.~Vera, \emph{Optimal degree bounds for sum-of-squares representations}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2610.24638v1}}
 
 \bibitem{TT26}
 H.~A.~Tran and K.-C.~Toh, \emph{Extension on the convergence rates of moment-SOS hierarchies via approximation of truncated moment sequences}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2609.37286}}
@@ -960,12 +585,6 @@ S.~Wehner, \emph{Tsirelson bounds for generalized Clauser--Horne--Shimony--Holt 
 
 \bibitem{Yak62}
 V.~A.~Yakubovich, \emph{The solution of certain matrix inequalities in automatic control theory}, Dokl. Akad. Nauk SSSR \textbf{143} (1962), 1304--1307.
-
-\bibitem{Zas82}
-T.~Zaslavsky, \emph{Bicircular geometry and the lattice of forests of a graph}, Quart. J. Math. Oxford Ser.~(2) \textbf{33} (1982), no.~132, 493--511.
-
-\bibitem{Zas89}
-T.~Zaslavsky, \emph{Biased graphs. I. Bias, balance, and gains}, J. Combin. Theory Ser.~B \textbf{47} (1989), no.~1, 32--52.
 
 \end{thebibliography}}
 
