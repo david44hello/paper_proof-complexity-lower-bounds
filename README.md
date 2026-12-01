@@ -6,10 +6,10 @@ Author: Dave Goel
 
 - **Focused paper (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01492
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685419
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685419 (version 3.10: https://doi.org/10.5281/zenodo.24731618)
 - **Expanded companion (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01491
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413 (version 3.10: https://doi.org/10.5281/zenodo.24731617)
 
 ## What is in this repository
 
