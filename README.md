@@ -2,22 +2,22 @@
 
 Author: Dave Goel
 
-## Papers
+## Papers (v3.10)
 
-- Short paper (v2.00):
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685419
+- **Focused paper (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01492
-- Expanded version (v2.00):
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685419
+- **Expanded companion (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01491
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413
 
 ## What is in this repository
 
-- `paper/` — frozen PDFs of the short paper (`proof_complexity_bounds_focused_v2.00.pdf`) and expanded version (`proof_complexity_bounds_expanded_v2.00.pdf`).
-- `tex/short/` — public LaTeX source for the short paper.
-- `tex/expanded/` — public LaTeX source for the expanded version.
-- [lean/](lean/): the statements and proofs in Lean 4, with a guide and a one-command check.
-- [comparator/](comparator/): the statements alone, with their proofs left open, for `lake comparator`.
+- `paper/` — frozen PDFs of the focused paper (`proof_complexity_bounds_focused_v3.10.pdf`) and expanded companion (`proof_complexity_bounds_expanded_v3.10.pdf`).
+- `tex/short/` — public LaTeX source for the focused paper.
+- `tex/expanded/` — public LaTeX source for the expanded companion.
+- [lean/](lean/) — the Lean 4 formalization of *Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems* (pinned at tag [`v3.10`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean); 38/38 focused results proved from Lean's three standard axioms alone; the expanded companion's ten further theorem and lemma environments are outside Lean scope). Its README says what is proved and how to verify it.
+- [comparator/](comparator/) — the statements alone, with their proofs left open, for `lake comparator`.
 
 ## Licensing
 

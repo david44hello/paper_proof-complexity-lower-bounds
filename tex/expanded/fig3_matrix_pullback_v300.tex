@@ -2,23 +2,24 @@
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  box/.style={draw=black!75, rounded corners=2pt, line width=0.55pt, align=center, execute at begin node=\centering, inner sep=4pt},
+  box/.style={draw=black!75, rounded corners=2pt, line width=0.55pt, align=center, execute at begin node=\centering, inner sep=4pt, minimum height=3.45cm},
   arr/.style={->, >=stealth, thick, draw=black!75}
 ]
-\node[box, fill=priorK, text width=4.35cm, minimum height=2.95cm] (dom) at (2.30, 0) {\textbf{$M$-Fold Product $\mathcal{X}^M$}\\[3pt]
+\node[box, fill=priorK, text width=4.35cm] (dom) at (2.30, 0) {\textbf{$M$-Fold Product $\mathcal{X}^M$}\\[3pt]
 $\mathcal{K}_{\mathrm{KYP}}(A,B)$ (Passive Control)\\
-$\mathcal{R}_{\mathrm{Ric}}(A,B,Q,R_0)$ (LQR Riccati)\\
-$\mathcal{F}_{\mathrm{Fied},d}(\mu)$ (Fiedler Graph)\\[2pt]
+$\mathcal{R}_{\mathrm{Ric}}$ (LQR Riccati)\\
+$\mathcal{F}_{\mathrm{Fied},d}(\mu)$ (Fiedler Graph)\\[3pt]
 \scriptsize Two points $X^\pm \in \mathcal{X}$, $t_{\mathcal{X}}(X^\pm)=\pm 1$};
 
-\node[box, fill=holdsK!45, text width=4.35cm, minimum height=2.95cm] (pull) at (7.55, 0) {\textbf{Degree-$1$ Change of Variables $\Phi$}\\[3pt]
+\node[box, fill=holdsK!45, text width=4.35cm] (pull) at (7.55, 0) {\textbf{Degree-$1$ Change of Variables $\Phi$}\\[3pt]
 $\Phi(X_e) := \frac{1+z_e}{2}X^+ + \frac{1-z_e}{2}X^-$\\[3pt]
-$G(\Phi(X_e)) \equiv \bigl(\frac{1+z_e}{2}S_+ + \frac{1-z_e}{2}S_-\bigr)^2$\\[2pt]
+$G(\Phi(X_e)) \equiv \bigl(\frac{1+z_e}{2}S_+ + \frac{1-z_e}{2}S_-\bigr)^2$\\[3pt]
 \scriptsize mod $z_e^2-1$ (endpoint roots $S_\pm \implies$ deg-$1$ factor)};
 
-\node[box, fill=ruledNow!20, text width=4.45cm, minimum height=2.95cm] (sos) at (12.85, 0) {\textbf{No Low-Degree Certificate}\\[3pt]
-Trace collapses $m\times m$ proof to scalar\\
-$\SoS$ on Grigoriev's hard parity system\\[3pt]
+\node[box, fill=ruledNow!20, text width=4.45cm] (sos) at (12.85, 0) {\textbf{No Low-Degree Certificate}\\[3pt]
+Trace collapses $m\times m$ proof\\
+to scalar $\SoS$ on Grigoriev's\\
+hard parity system\\[3pt]
 \scriptsize \textbf{Result: $F_A \succeq \varepsilon I_m$ has NO deg-$2R$ proof}\\
 \scriptsize Putinar: $R < \tfrac{\eta}{9}M$\\
 \scriptsize Full Schm\"udgen: $R < \tfrac{\eta}{18}M$};
