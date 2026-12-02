@@ -1,9 +1,11 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Defs.FormulaSize
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Defs.Positivstellensatz
-import ProofComplexity.Defs.FregeSpace
-import ProofComplexity.Paper.Statements
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Defs.FormulaSize
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Defs.Positivstellensatz
+public import ProofComplexity.Defs.FregeSpace
+public import ProofComplexity.Paper.Statements

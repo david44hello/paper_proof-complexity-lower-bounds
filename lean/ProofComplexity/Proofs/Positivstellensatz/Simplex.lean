@@ -1,20 +1,25 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.Positivstellensatz
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import ProofComplexity.Defs.Positivstellensatz
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Theorem 1.3(a): Archimedean LICQ Separation on the Standard Simplex `Δ_n`

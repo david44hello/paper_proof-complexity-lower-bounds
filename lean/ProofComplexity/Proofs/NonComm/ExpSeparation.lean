@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import Mathlib.Algebra.Group.Hom.End
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import Mathlib.Algebra.Group.Hom.End
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Exponential Monomial-Size Separation in Non-Commutative Proof Systems

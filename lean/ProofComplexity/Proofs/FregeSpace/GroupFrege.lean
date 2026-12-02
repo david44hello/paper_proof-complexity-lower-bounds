@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.FregeSpace
-import ProofComplexity.Proofs.FregeSpace.AdDensity
-import ProofComplexity.Proofs.FregeSpace.CylinderNorm
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.FregeSpace
+public import ProofComplexity.Proofs.FregeSpace.AdDensity
+public import ProofComplexity.Proofs.FregeSpace.CylinderNorm
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Theorem 1.2(a): Non-Abelian Finite & Infinite Virtually-Abelian Group-Product Frege Bounds

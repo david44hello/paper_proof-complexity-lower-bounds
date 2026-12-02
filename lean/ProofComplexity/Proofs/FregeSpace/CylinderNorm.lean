@@ -1,19 +1,24 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.FregeSpace
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.InnerProductSpace.Orthogonal
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Module.PID
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.FregeSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Module.PID
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Multiparty Cylinder-Norm & Group-Product Bounds (Lemma 3.1)

@@ -1,15 +1,20 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Defs.FormulaSize
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Defs.Positivstellensatz
-import ProofComplexity.Defs.FregeSpace
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Defs.FormulaSize
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Defs.Positivstellensatz
+public import ProofComplexity.Defs.FregeSpace
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Formal Statements of the Paper's Results

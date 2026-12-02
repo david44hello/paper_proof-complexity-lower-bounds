@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Proofs.NonComm.ProjSoundness
-import Mathlib.Data.List.Sort
-import Mathlib.Data.List.Perm.Basic
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Proofs.NonComm.ProjSoundness
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.List.Perm.Basic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Foundations for Commutator Simulation (Theorem 1.1(1), Part 2)

@@ -1,13 +1,18 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Proofs.Positivstellensatz.SpectrahedralPullback
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Order.Filter.AtTopBot.Tendsto
-import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import ProofComplexity.Proofs.Positivstellensatz.SpectrahedralPullback
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Canonical Control and Spectral Spectrahedra (Theorem 1.3(b))

@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Proofs.NonComm.ExpSeparation
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Proofs.NonComm.ExpSeparation
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # One-Sided vs. Two-Sided and Dynamic vs. Static Degree Dichotomies

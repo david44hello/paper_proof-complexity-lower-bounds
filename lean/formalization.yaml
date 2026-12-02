@@ -1,0 +1,235 @@
+version: v0.4
+project:
+  name: Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound) with zero custom axioms and zero sorry all four main
+    theorems (Theorems 1.1-1.4) and every numbered theorem, lemma, and remark (38 declarations
+    total) of the Focused v3.10 paper: (1) non-commutative Polynomial Calculus and Nullstellensatz
+    separations over arbitrary fields and nonzero unital associative rings (all-field projector
+    soundness, exact commutator simulation in degree and monomial-sum size, one-sided vs.
+    two-sided and dynamic vs. static degree dichotomies, and exact k^n monomial-size separation);
+    (2) proof-space lower bounds for semantic Frege systems with global group-product gates
+    (including degree-<= d abelian polynomial-equality gates, paired with low-degree,
+    constant-line-space, O_d(N^3)-monomial PC/F_2 refutations) and unbounded-weight
+    linear-threshold Frege systems on lifted Tseitin formulas over connected 3-regular expanders;
+    (3) quantitative Archimedean Putinar degree bounds (vs. degree-2 Krivine/Schmudgen/Stengle
+    certificates and Putinar non-representability at eps = 0) on the simplex and matrix
+    Positivstellensatz lower bounds for KYP, discrete-time Riccati, and Fiedler spectrahedra; and (4) complete commutative vs. non-commutative
+    sum-of-squares (SoS) phase diagrams for odd-cycle x hypercube and odd-cycle x odd-clique XOR
+    Bell inequalities.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - cs.CC
+  - math.LO
+  - math.OC
+  - quant-ph
+  msc2020:
+  - 03F20
+  - 68Q17
+  - 90C22
+  - 16S15
+sources:
+- title: Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24731618
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24731618
+  relationship: formalizes
+- title: 'Expanded Version of "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24731617
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24731617
+  relationship: background
+status:
+  scope: >-
+    Formalizes every numbered theorem, lemma, and remark of the Focused v3.10 paper
+    (10.5281/zenodo.24731618, 23 pp.) in Lean 4.35.0: all 38 declarations in
+    ProofComplexity.Paper.Statements are proved unconditionally from Lean's three standard axioms
+    alone (propext, Classical.choice, Quot.sound) with zero sorry anywhere in the proof library,
+    zero custom axioms, zero unproved literature hypotheses, and no computer checks taken as given.
+    The self-contained Mathlib-only Palomar challenge (RegistryChallenge.lean) compares all 21
+    headline declarations covering every part of Theorems 1.1-1.4; all 17 remaining supporting
+    lemmas, remarks, and in-text results in ProofComplexity.Paper.Statements are proved
+    unconditionally and checked by the 38-target comparator. Note on parameters: Theorems 1.2 and
+    1.3(b) and Lemma 4.1 quantify over any connected 3-regular eta-edge-expander graph as an
+    explicit printed hypothesis (Lean does not construct an explicit expander family). Explicitly
+    NOT formalized in Lean: the ten further theorem and lemma environments appearing only in the
+    background Expanded companion (10.5281/zenodo.24731617, 35 pp.), and fourteen auxiliary
+    in-proof counts, explicit witness formulas, or intermediate steps inventoried in
+    lean/AUDIT_NOTES.md (while all numbered results proved by those sections are proved in Lean).
+    Posted v3.10 editions: Focused 23-page PDF (10.5281/zenodo.24731618, concept
+    10.5281/zenodo.24685419, Hexagon 2611.01492, PDF MD5 45f0360768ed9cc7a0ce05aeddd5c65d) and
+    Expanded 35-page PDF (10.5281/zenodo.24731617, concept 10.5281/zenodo.24685413, Hexagon
+    2611.01491, PDF MD5 c13f53358ac70f415a115d431e446a2b).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any numbered statement of the formalized Focused v3.10 paper (10.5281/zenodo.24731618).
+    As documented in lean/AUDIT_NOTES.md, several internal proof routes differ from the printed
+    proof while proving identical formal statements (direct irreducible-representation
+    decomposition without SVD in Lemma 3.1(2), finite-quotient bound in Lemma 3.1(3), direct
+    giant-component Atserias-Dalmau extendable family without resolution width in Theorem 1.2(a),
+    uniform rectangle discrepancy in Lemma 3.2(2), hypercube sl_2 harmonic decomposition for the
+    odd-clique SoS case in Theorem 1.4(b), and direct quadratic-form PSD verification for the
+    Fiedler endpoints in Theorem 1.3(b)(3)). Ten further theorem and lemma environments appearing
+    only in the background Expanded companion (10.5281/zenodo.24731617) are not formalized.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent reviewer matched all 21 compared declarations (Theorems 1.1-1.4) against the
+    posted v3.10 Focused Zenodo PDF (10.5281/zenodo.24731618, MD5 45f0360768ed9cc7a0ce05aeddd5c65d)
+    and verified scope alignment against the background Expanded companion PDF
+    (10.5281/zenodo.24731617, MD5 c13f53358ac70f415a115d431e446a2b), cold-built the Lean 4.35.0
+    module-mode library (38/38 declarations), ran the axiom, sorry, and source-policy audit, and
+    ran the 21-target Palomar registry comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and
+    negative changed-definition control). The 38-target paper comparator (6-kernel paranoid) and
+    whole-library kernel replay (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche,
+    con-ron) ran during packaging on the byte-identical Lean tree; the reviewer checked their input
+    hashes and log records.
+alignment:
+  namespace: ProofComplexity.Paper
+  statements:
+  - source: Theorem 1.1(1) all-field matrix-projector soundness (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_1_proj_soundness
+    module: RegistryChallenge
+    status: proved
+    note: Over every field F (including char F = 2), F_proj has commutative PC degree 0 and
+      two-sided NCPC degree infinity.
+  - source: Theorem 1.1(1) exact commutator simulation degree (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_1_commutator_sim_deg
+    module: RegistryChallenge
+    status: proved
+    note: Adding commutator axioms simulates commutative PC of degree D >= 2 in two-sided NCPC at
+      exact degree D.
+  - source: Theorem 1.1(1) commutator simulation monomial-sum size (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_1_commutator_sim_size
+    module: RegistryChallenge
+    status: proved
+    note: Exact degree-D two-sided NCPC simulation with explicit polynomial monomial-sum size bound.
+  - source: Theorem 1.1(2) left vs. right dichotomy on {xy - 1, y} (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_2_xy_dichotomy
+    module: RegistryChallenge
+    status: proved
+    note: Over every field F, deg_{NCNS^left} = deg_{NCPC^left} = 2 while deg_{NCPC^right} = infinity.
+  - source: Theorem 1.1(2) two-sided vs. one-sided dichotomy on {xyz - 1, y} (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_2_xyz_dichotomy
+    module: RegistryChallenge
+    status: proved
+    note: Over every field F, deg_{NCNS^{2-sided}} = deg_{NCPC^{2-sided}} = 3 while both one-sided
+      NCPC degrees are infinity.
+  - source: Theorem 1.1(2) dynamic vs. static degree dichotomy on F_d^(n) (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_2_chain_dichotomy
+    module: RegistryChallenge
+    status: proved
+    note: Dynamic NCPC degree is d while static NCNS degree is (d - 1)n + 1 for all d >= 2, n >= 1.
+  - source: Theorem 1.1(3) dynamic NCPC upper bound on F_{exp,k}^(n) (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_3_dynamic_upper
+    module: RegistryChallenge
+    status: proved
+    note: Over every nonzero unital associative ring R, dynamic left NCPC refutes F_{exp,k}^(n) in
+      degree 2, (2k + 1)n + 3 lines, and O(k^2 n) monomials.
+  - source: Theorem 1.1(3) static NCNS exponential lower bound and tightness (Focused p. 5; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_1_3_static_lower
+    module: RegistryChallenge
+    status: proved
+    note: Every full two-sided NCNS refutation of F_{exp,k}^(n) has collected degree >= n + 1 and
+      >= k^n distinct monomials, with simultaneous tightness attained.
+  - source: Theorem 1.2(a) group-product Frege space lower bound and PC/F_2 upper bound (Focused pp. 5-6; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_2_a_group_frege
+    module: RegistryChallenge
+    status: proved
+    note: Linear space lower bound for semantic Frege with global group-product gates on lifted
+      expander Tseitin formulas, together with low-degree, line-space-3, O_d(N^3)-monomial
+      syntactic PC/F_2 refutations.
+  - source: Theorem 1.2(a) abelian polynomial-equality gate inclusion in GlobalGrpClassD (Focused pp. 5-6; Expanded p. 5)
+    lean: ProofComplexity.Paper.thm_1_2_a_abelian_poly_gate
+    module: RegistryChallenge
+    status: proved
+    note: At D = 1, tau = 1, every degree-<= d multilinear polynomial-equality gate 1[P(y) = c]
+      over any finite or infinite abelian group (A, +) lies in GlobalGrpClassD N (d + 1) K 1 1,
+      bringing all such gates under Theorem 1.2(a)'s space lower bound.
+  - source: Theorem 1.2(b) unbounded-weight LTF Frege space lower bound (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_2_b_ltf_frege
+    module: RegistryChallenge
+    status: proved
+    note: Explicit space lower bound for unbounded-weight linear-threshold + mod-q Frege on lifted
+      expander Tseitin formulas.
+  - source: Theorem 1.2(b) asymptotic LTF Frege space tradeoff (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_2_b_ltf_asymptotic
+    module: RegistryChallenge
+    status: proved
+    note: For Q = N^b, K = ceil(C N (log_2 N)^2), and polynomial downloads T_dl <= N^a, every
+      refutation satisfies s_ax >= c N or S_LTF (log_2 N)^2 + S_lin log_2 N >= c N (log_2 N)^2
+      (giving S_LTF = Omega(N) whenever S_lin <= (c/2) N log_2 N).
+  - source: Theorem 1.3(a) Archimedean quadratic module on the simplex (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_a_archimedean
+    module: RegistryChallenge
+    status: proved
+    note: The simplex quadratic module is Archimedean for every n >= 2.
+  - source: Theorem 1.3(a) degree-2 Krivine/Schmudgen/Stengle upper bound on the simplex (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_a_upper_deg2
+    module: RegistryChallenge
+    status: proved
+    note: Proves D_Kriv = D_Schm = D_Sten = 2 for f_eps(x) = x_1 x_2 + eps on Delta_n for all
+      eps >= 0.
+  - source: Theorem 1.3(a) eps = 0 Putinar non-representability on the simplex (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_a_putinar_eps0
+    module: RegistryChallenge
+    status: proved
+    note: Proves dPutinar n (simplexTestPoly n hn 0) = top, i.e., x_1 x_2 admits no finite-degree
+      Putinar certificate on Delta_n (D_Put(x_1 x_2; Delta_n) = infinity).
+  - source: Theorem 1.3(a) quantitative Putinar degree lower bound (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_a_putinar_lower
+    module: RegistryChallenge
+    status: proved
+    note: Quantitative lower bound on Putinar degree for eps-shifted nonnegativity on the simplex.
+  - source: Theorem 1.3(b) KYP spectrahedron matrix Positivstellensatz lower bound (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_b_kyp
+    module: RegistryChallenge
+    status: proved
+    note: Compactness, readout endpoints, and matrix Positivstellensatz degree lower bound for KYP
+      spectrahedra pulled back along expander Tseitin.
+  - source: Theorem 1.3(b) discrete-time Riccati spectrahedron lower bound (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_b_riccati
+    module: RegistryChallenge
+    status: proved
+    note: Compactness, readout endpoints, and matrix Positivstellensatz degree lower bound for
+      discrete-time LQR Riccati spectrahedra.
+  - source: Theorem 1.3(b) Fiedler spectrahedron lower bound (Focused p. 6; Expanded p. 6)
+    lean: ProofComplexity.Paper.thm_1_3_b_fiedler
+    module: RegistryChallenge
+    status: proved
+    note: Compactness, readout endpoints, and matrix Positivstellensatz degree lower bound for
+      Fiedler algebraic-connectivity spectrahedra.
+  - source: Theorem 1.4(a) odd-cycle x hypercube SoS phase diagram (Focused p. 7; Expanded pp. 6-7)
+    lean: ProofComplexity.Paper.thm_1_4_a_cycle_hypercube
+    module: RegistryChallenge
+    status: proved
+    note: Exact classical/quantum values, 1-qubit |Phi^+> witness, and complete commutative vs.
+      non-commutative SoS degree phase diagram for C_{2m+1} x Q_d.
+  - source: Theorem 1.4(b) odd-cycle x odd-clique SoS phase diagram (Focused p. 7; Expanded pp. 6-7)
+    lean: ProofComplexity.Paper.thm_1_4_b_cycle_clique
+    module: RegistryChallenge
+    status: proved
+    note: Exact classical/quantum values, 1-qubit |Phi^+> witness, and complete commutative vs.
+      non-commutative SoS degree phase diagram for C_{2m+1} x K_{2s+1}.

@@ -1,0 +1,34 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "ProofComplexity.Paper.thm_1_1_1_proj_soundness",
+    "ProofComplexity.Paper.thm_1_1_1_commutator_sim_deg",
+    "ProofComplexity.Paper.thm_1_1_1_commutator_sim_size",
+    "ProofComplexity.Paper.thm_1_1_2_xy_dichotomy",
+    "ProofComplexity.Paper.thm_1_1_2_xyz_dichotomy",
+    "ProofComplexity.Paper.thm_1_1_2_chain_dichotomy",
+    "ProofComplexity.Paper.thm_1_1_3_dynamic_upper",
+    "ProofComplexity.Paper.thm_1_1_3_static_lower",
+    "ProofComplexity.Paper.thm_1_4_a_cycle_hypercube",
+    "ProofComplexity.Paper.thm_1_4_b_cycle_clique",
+    "ProofComplexity.Paper.thm_1_3_a_archimedean",
+    "ProofComplexity.Paper.thm_1_3_a_upper_deg2",
+    "ProofComplexity.Paper.thm_1_3_a_putinar_eps0",
+    "ProofComplexity.Paper.thm_1_3_a_putinar_lower",
+    "ProofComplexity.Paper.thm_1_3_b_kyp",
+    "ProofComplexity.Paper.thm_1_3_b_riccati",
+    "ProofComplexity.Paper.thm_1_3_b_fiedler",
+    "ProofComplexity.Paper.thm_1_2_a_group_frege",
+    "ProofComplexity.Paper.thm_1_2_a_abelian_poly_gate",
+    "ProofComplexity.Paper.thm_1_2_b_ltf_frege",
+    "ProofComplexity.Paper.thm_1_2_b_ltf_asymptotic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

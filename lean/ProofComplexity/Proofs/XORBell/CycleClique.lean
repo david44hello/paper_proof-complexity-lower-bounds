@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Proofs.XORBell.BasicIdentities
-import ProofComplexity.Proofs.XORBell.SoSLift
-import ProofComplexity.Proofs.XORBell.OddCycleFourier
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Proofs.XORBell.BasicIdentities
+public import ProofComplexity.Proofs.XORBell.SoSLift
+public import ProofComplexity.Proofs.XORBell.OddCycleFourier
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Theorem 1.4(b): Four-Regime Growing-Degree Phase Diagram on `C_{2m+1} □ K_{2s+1}`

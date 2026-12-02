@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import ProofComplexity.Defs.XORBell
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Basic Section 5 Identities and Reductions (`XORBell/BasicIdentities.lean`)

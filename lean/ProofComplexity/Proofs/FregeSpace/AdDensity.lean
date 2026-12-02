@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.FregeSpace
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.FregeSpace
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Shared Section 3 Helpers: Atserias–Dalmau Density Maintenance, Expander Tseitin, and PC/𝔽₂

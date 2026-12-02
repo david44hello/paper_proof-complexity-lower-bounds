@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.ZMod.Basic
+module
+
+public import ProofComplexity.Defs.XORBell
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # 1D Odd-Cycle Discrete Fourier `SoS_2` and Trigonometric Bounds (`XORBell/OddCycleFourier.lean`)

@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Proofs.XORBell.BasicIdentities
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Algebra.FreeMonoid.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Proofs.XORBell.BasicIdentities
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Algebra.FreeMonoid.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Soundness and `SoS_2 → NCSoS_2` Lift (`XORBell/SoSLift.lean`)

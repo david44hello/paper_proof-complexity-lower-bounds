@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import ProofComplexity.Defs.XORBell
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Odd-Clique Sum-of-Squares Lower and Upper Bounds on the Boolean Hypercube

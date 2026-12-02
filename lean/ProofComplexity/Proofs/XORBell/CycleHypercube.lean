@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Proofs.XORBell.BasicIdentities
-import ProofComplexity.Proofs.XORBell.SoSLift
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Proofs.XORBell.BasicIdentities
+public import ProofComplexity.Proofs.XORBell.SoSLift
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Theorem 1.4(a): Connected Three-Regime Phase Diagram on `C_{2m+1} □ Q_d`

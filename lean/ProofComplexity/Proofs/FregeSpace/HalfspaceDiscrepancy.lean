@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.FregeSpace
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.FregeSpace
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Single-Block Real Halfspace Protocol and Discrepancy (Lemma 3.2)

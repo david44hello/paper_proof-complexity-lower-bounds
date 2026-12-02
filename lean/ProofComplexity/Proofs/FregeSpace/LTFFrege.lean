@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.FregeSpace
-import ProofComplexity.Proofs.FregeSpace.AdDensity
-import ProofComplexity.Proofs.FregeSpace.HalfspaceDiscrepancy
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.FregeSpace
+public import ProofComplexity.Proofs.FregeSpace.AdDensity
+public import ProofComplexity.Proofs.FregeSpace.HalfspaceDiscrepancy
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Theorem 1.2(b): Unbounded-Weight Halfspace + Mixed-Modulus Congruence Frege Space

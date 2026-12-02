@@ -22,12 +22,23 @@ scan_sources() {
     esac
     # Deliberately conservative: forbidden words in comments/strings also fail.
     # Scan hidden/untracked Lean files too; dependencies, Git data, and root backups are excluded.
+    # RegistryChallenge.lean is the standalone Palomar open-proof challenge file (`sorry` only);
+    # it is scanned separately below for every other forbidden construct and for `axiom`.
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \
-        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' "${final_skip[@]}" "$forbidden" .) || status=$?
+        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' \
+        --glob '!RegistryChallenge.lean' "${final_skip[@]}" "$forbidden" .) || status=$?
     if (( status == 0 )); then
         echo 'ERROR: proof hole or forbidden proof construct in local Lean sources (including Cited).' >&2
         failed=1
     elif (( status != 1 )); then return "$status"; fi
+    if [[ -f "$source_dir/RegistryChallenge.lean" ]]; then
+        status=0
+        (cd "$source_dir" && rg -n -w "${forbidden#sorry|}" RegistryChallenge.lean) || status=$?
+        if (( status == 0 )); then
+            echo 'ERROR: forbidden proof construct in RegistryChallenge.lean.' >&2
+            failed=1
+        elif (( status != 1 )); then return "$status"; fi
+    fi
     if [[ "$mode" == final ]]; then
         # Statements.lean: every forbidden word but the placeholder, whose placement final_gate.py checks.
         status=0

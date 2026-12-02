@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.RingTheory.AdjoinRoot
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.RingTheory.AdjoinRoot
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Proof of Theorem 1.1(1), Part 1: All-Field Matrix-Projector Soundness

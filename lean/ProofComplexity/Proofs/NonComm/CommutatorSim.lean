@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Proofs.NonComm.CommutatorSimBase
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Log
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Proofs.NonComm.CommutatorSimBase
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Proof of Theorem 1.1(1), Part 2: Exact Commutator Simulation

@@ -1,23 +1,28 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import ProofComplexity.Defs.NonCommAlgebra
-import ProofComplexity.Defs.FormulaSize
-import ProofComplexity.Defs.XORBell
-import ProofComplexity.Defs.Positivstellensatz
-import ProofComplexity.Defs.FregeSpace
-import ProofComplexity.Proofs.Positivstellensatz.SpectrahedralPullback
-import ProofComplexity.Proofs.XORBell.CycleHypercube
-import ProofComplexity.Proofs.XORBell.CycleClique
-import ProofComplexity.Proofs.XORBell.OddCliqueSoS
-import ProofComplexity.Proofs.FregeSpace.LTFFrege
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+module
+
+public import ProofComplexity.Defs.NonCommAlgebra
+public import ProofComplexity.Defs.FormulaSize
+public import ProofComplexity.Defs.XORBell
+public import ProofComplexity.Defs.Positivstellensatz
+public import ProofComplexity.Defs.FregeSpace
+public import ProofComplexity.Proofs.Positivstellensatz.SpectrahedralPullback
+public import ProofComplexity.Proofs.XORBell.CycleHypercube
+public import ProofComplexity.Proofs.XORBell.CycleClique
+public import ProofComplexity.Proofs.XORBell.OddCliqueSoS
+public import ProofComplexity.Proofs.FregeSpace.LTFFrege
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+
+@[expose] public section
+set_option backward.proofsInPublic true
 
 /-!
 # Supplemental Proofs for Complete Claim Coverage
