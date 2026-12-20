@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 17:28:30 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `e83fc65d7893d92053bd41cce5008174f00e36bc94e7a494350880c1de52e619`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 17:28:23 UTC** (signed by DigiCert, serial `0x0D385DC73B6C8565FB9690376C5E82DD`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 17:28 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC** (block hash `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -71,8 +71,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `e83fc65d7893d92053bd41cce5008174f00e36bc94e7a494350880c1de52e619`) at **`2026-12-20 17:28:23 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf.tsr` certifies `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf` (SHA-256 `6efb8e548af74998f49c1ab46a89829f1f0c774d78b038d5283b2b2fa7064629`) at **`2026-12-20 17:28:23 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e83fc65d7893d92053bd41cce5008174f00e36bc94e7a494350880c1de52e619`) — **Pending Bitcoin confirmation — submitted 2026-12-20 17:28 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf.ots` certifies `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf` (SHA-256 `6efb8e548af74998f49c1ab46a89829f1f0c774d78b038d5283b2b2fa7064629`) — **Pending Bitcoin confirmation — submitted 2026-12-20 17:28 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e83fc65d7893d92053bd41cce5008174f00e36bc94e7a494350880c1de52e619`) — **Confirmed in Bitcoin block #980959 at `2026-12-20 17:44:32 UTC`** (block `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`).
+- **OpenTimestamps (`.ots`):** `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf.ots` certifies `Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf` (SHA-256 `6efb8e548af74998f49c1ab46a89829f1f0c774d78b038d5283b2b2fa7064629`) — **Confirmed in Bitcoin block #980959 at `2026-12-20 17:44:32 UTC`** (block `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25457784
