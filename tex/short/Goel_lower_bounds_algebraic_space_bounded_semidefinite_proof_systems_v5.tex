@@ -60,7 +60,6 @@
 \title[Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proofs]{Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems}
 \author{Dave Goel}
 
-\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2611.01491}\spacefactor=3000 }
 
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
@@ -71,29 +70,34 @@
 \usepackage{enumitem}
 \usepackage{xurl}
 \urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 \thispagestyle{empty}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\fontsize{7.8}{9.2}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-30, 16:12 UTC} --- v1.30 / first public release (Zenodo / DataCite DOI \& Hexagon \href{https://hexagonmath.org/2611.01492}{2611.01492}): Registered \href{https://doi.org/10.5281/zenodo.24685420}{doi:10.5281/zenodo.24685420} (latest at \href{https://doi.org/10.5281/zenodo.24685419}{doi:10.5281/zenodo.24685419}).
-\item \textbf{2026-12-01, 22:00 UTC} --- v3.10 (Zenodo \href{https://doi.org/10.5281/zenodo.24731618}{doi:10.5281/zenodo.24731618} \& GitHub tag \texttt{v3.10}): Full Lean~4 formalization (registry snapshot anchored on tag \texttt{v3.11}).
-\item \textbf{2026-12-20, 16:53 UTC} --- v4 (this version; Zenodo draft reserved; front-page wording standardized, mathematics and formalization unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457784}{doi:10.5281/zenodo.25457784} and GitHub \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v4}
-\end{itemize}}
-\footnotetext[2]{\fnone}
-\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} (covering 21 selected results of Theorems~1.1--1.4 on tag \texttt{v3.11}). Lean source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean} Details: All 38 compared declarations on tag \texttt{v3.10} prove Theorems~1.1--1.4 unconditionally from Lean's three standard axioms alone with zero custom axioms---covering the arbitrary-ring non-commutative separation, group-product and halfspace/congruence gate models, Putinar and matrix certificate degrees, and both XOR Bell game families---while the 21-target Palomar registration is anchored separately to tag \texttt{v3.11}. The expanded companion~\cite{GoelExpanded} lies outside this Lean formalization.\spacefactor=3000 }
-\setcounter{footnote}{3}
+\item \textbf{2026-11-30, 16:12 UTC} --- v1.30: \href{https://doi.org/10.5281/zenodo.24685420}{doi:10.5281/zenodo.24685420} (latest \href{https://doi.org/10.5281/zenodo.24685419}{24685419}) $\cdot$ \href{https://hexagonmath.org/2611.01492}{Hexagon 2611.01492}
+\item \textbf{2026-12-01, 09:37 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24712659}{doi:10.5281/zenodo.24712659}
+\item \textbf{2026-12-01, 22:00 UTC} --- v3.10: \href{https://doi.org/10.5281/zenodo.24731618}{doi:10.5281/zenodo.24731618} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10}{GitHub v3.10}
+\item \textbf{2026-12-20, 17:28 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25457784}{doi:10.5281/zenodo.25457784} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 04:36 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25551812}{doi:10.5281/zenodo.25551812} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v5}{GitHub v5}
+\end{itemize}
+Expanded version, with further results~\cite{GoelExpanded}: \url{https://hexagonmath.org/2611.01491}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000017} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} registers 21 selected statements, covering Theorems~1.1--1.4, on tag \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} ). All 38 checked statements (Theorems~1.1--1.4, Lemmas~3.1, 3.2, 4.1, and~5.1, Remark~2.1, and the in-text supporting claims of~Sections~2--5) are proved unconditionally using only Lean's three standard axioms (the open problems in~Section~6 and the expanded companion~\cite{GoelExpanded} lie outside this formalization).}
+}
+\setcounter{footnote}{2}
 \vspace{-12pt}
 
 \begin{center}
-\footnotesize \href{https://doi.org/10.5281/zenodo.24685420}{First version: \paperfirstdate.}\footnotemark[1]\quad This version: \paperdate.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24685420}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GDWIE.UFFBN}{mathpreprints.org/GDWIE.UFFBN}
 \end{center}
 
 \begin{abstract}
 We prove four lower-bound theorems on the limits of algebraic, space-bounded, and semidefinite proof systems. A proof system is a fixed set of rules for proving that equations have no solution or that an inequality holds; a lower bound shows that, under those rules, every proof of certain hard instances must use many terms, large working memory, or high polynomial degree. First, for all integers $k \ge 2$ and $n \ge 1$ and every nonzero associative ring with~$1$, a system of $n + 2$ equations in $n + k + 1$ non-commuting variables has a step-by-step refutation (dynamic left polynomial calculus) of degree~$2$ with $O(k^2 n)$ monomials, while every one-shot refutation (static two-sided Nullstellensatz) needs at least $k^n$ written-out monomials. Over every field, we also separate these systems from their commutative and one-sided versions. Second, we study semantic proofs whose lines combine either group-product gates or real halfspaces and modular congruences. A group-product gate tests whether a fixed-length product of multiparty (number-on-forehead) group-valued functions---each omitting one input block---lands in a small accepted set, over finite groups of bounded irreducible representation dimension or (finite or infinite) groups with a normal abelian subgroup of bounded index. On lifted formulas (each variable replaced by a block of new variables), we prove trade-offs between proof memory and the number of times input clauses are loaded; in the group cases, decision diagrams (querying one gate per node) of any size need depth proportional to the block length.
 
-Third, on the standard $n$-simplex $\Delta_n$ ($n \ge 2$), a short elementary proof shows that certifying $x_1 x_2 + \varepsilon$ positive needs Putinar degree above $\frac{1}{8}\varepsilon^{-1/4}$ for $0 < \varepsilon \le 1$ (no certificate exists at $\varepsilon = 0$), although Schm\"udgen, Krivine, and Stengle certificates have degree~$2$; moreover, on a product of $M$ copies of any compact spectrahedron with at least two points, we construct matrix inequalities whose Putinar and Schm\"udgen certificates need degree linear in~$M$. Fourth, for two infinite families of XOR Bell inequalities we determine, for every proposed upper bound $\gamma$ on the two-party game score, whether a commutative (classical) and a non-commutative (quantum) sum-of-squares certificate exist, and their exact smallest degrees.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
+Third, on the standard $n$-simplex $\Delta_n$ ($n \ge 2$), a short elementary proof shows that certifying $x_1 x_2 + \varepsilon$ positive needs Putinar degree above $\frac{1}{8}\varepsilon^{-1/4}$ for $0 < \varepsilon \le 1$ (no certificate exists at $\varepsilon = 0$), although Schm\"udgen, Krivine, and Stengle certificates have degree~$2$; moreover, on a product of $M$ copies of any compact spectrahedron with at least two points, we construct matrix inequalities whose Putinar and Schm\"udgen certificates need degree linear in~$M$. Fourth, for two infinite families of XOR Bell inequalities we determine, for every proposed upper bound $\gamma$ on the two-party game score, whether a commutative (classical) and a non-commutative (quantum) sum-of-squares certificate exist, and their exact smallest degrees.\footnotemark[2]
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -455,7 +459,7 @@ In short, we have established four lower-bound theorems showing when algebraic, 
 Natural next questions stand at the boundary of each result. For free-variable non-commutative algebraic proofs, Theorem~\ref{thm:nc-pc-ns}(3) separates static full two-sided $\NCNS^{\text{2-sided}}/R$ from dynamic $\NCPC^{\mathrm{left}}/R$ in expanded monomial size across every nonzero unital ring; proving super-polynomial formula-size lower bounds for static $\NCNS^{\text{2-sided}}$ when multipliers are represented as algebraic formulas rather than expanded sums of monomials remains open. In Theorem~\ref{thm:frege-space}(a), the Peter--Weyl cylinder-norm bound depends on $d_{\max}(G)$ (or the abelian index $[G:A]$) rather than $|G|$; determining whether full-erasure space lower bounds extend to group families with no uniformly bounded abelian index and unbounded irreducible representation dimension (such as alternating groups $A_k$ as $k \to \infty$) is an inviting open direction. For matrix Positivstellensatz certificates, Theorem~\ref{thm:matrix-putinar}(b) transfers Grigoriev's Tseitin bound to $M$-fold products of any non-singleton compact spectrahedron via segment pullbacks; proving comparable linear-degree lower bounds for a single high-dimensional control or spectral-gap domain whose matrix blocks are coupled rather than independent copies remains open. Finally, while Theorem~\ref{thm:ncsos-phases} yields both a connected complete phase-diagram family with additive gap $\ge 2^d = \Theta(n/m)$ at exact degree~$4$ and a four-regime growing-$d_{\SoS}$ family, achieving a non-vanishing relative quantum--classical gap $(\beta_Q - \beta_C)/\beta_C = \Omega(1)$ paired with unboundedly growing commutative $\SoS$ degree inside a single complete phase-diagram family remains open.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 {\raggedright\begin{thebibliography}{99}
 

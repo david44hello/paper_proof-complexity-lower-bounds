@@ -4,15 +4,17 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
 ## Papers & Registry
 
-- **Focused paper (v4, December 20, 2026):**
-  - PDF: [paper/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf](paper/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf) (`23 pages`)
-  - LaTeX source: [tex/short/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.tex](tex/short/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.tex)
+- **Focused paper (v5):**
+  - PDF: [paper/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.pdf](paper/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.pdf) (`23 pages`)
+  - LaTeX source: [tex/short/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.tex](tex/short/Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.tex)
+  - Permanent record: https://mathpreprints.org/GDWIE.UFFBN
   - Hexagon: https://hexagonmath.org/2611.01492
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685419
-  - Zenodo (v4): https://doi.org/10.5281/zenodo.25457784
+  - Zenodo (v5): https://doi.org/10.5281/zenodo.25551812
   - Cryptographic timestamp proofs: [timestamps](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps)
-  - Palomar Registry (`PALOMAR-2026-12-03-000017` v1): https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 (anchored at tag [`v3.11`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean))
 - **Self-contained companion paper (v2, 14 pages — Dynamic Non-Commutative Proofs & Rich-Gate Frege Space):**
+  - PDF: [paper/Goel_dynamic_nc_proofs_rich_gate_frege_space_v2.pdf](paper/Goel_dynamic_nc_proofs_rich_gate_frege_space_v2.pdf)
+  - LaTeX source: [tex/p3c/Goel_dynamic_nc_proofs_rich_gate_frege_space_v2.tex](tex/p3c/Goel_dynamic_nc_proofs_rich_gate_frege_space_v2.tex)
   - Permanent record: https://mathpreprints.org/IFERB.RJPVP
   - Hexagon: https://hexagonmath.org/2612.00453
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24840247
@@ -23,12 +25,12 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000017` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 registers 21 selected statements, covering the broader focused suite including 12 targets for Theorems 1.1 and 1.2 of this paper, on tag https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean ). All 22 checked statements (the 22 Lean statements mapped to this paper among 38 total declarations in the repository: Theorems 1.1 and 1.2, Lemmas 3.1 and 3.2, Remark 2.1, and the in-text matrix-solution and vertex-parity claims of Sections 2–3) are proved unconditionally using only Lean's three standard axioms (the open conjectures in Section 4 and the broader archive article lie outside this 22-statement map).
+Lean 4 source: https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000017` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 registers 21 selected statements, covering Theorems 1.1–1.4, on tag https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean ). All 38 checked statements (Theorems 1.1–1.4, Lemmas 3.1, 3.2, 4.1, and 5.1, Remark 2.1, and the in-text supporting claims of Sections 2–5) are proved unconditionally using only Lean's three standard axioms (the open problems in Section 6 and the expanded companion lie outside this formalization).
 
 ## What is in this repository
 
-- `paper/` — frozen PDFs of the focused paper (`Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v4.pdf`, v4, 23 pages) and expanded companion (`proof_complexity_bounds_expanded_v3.10.pdf`, v3.10).
-- `tex/short/` — public LaTeX source for the focused paper (v4).
+- `paper/` — frozen PDFs of the focused paper (`Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.pdf`, v5, 23 pages) and expanded companion (`proof_complexity_bounds_expanded_v3.10.pdf`, v3.10).
+- `tex/short/` — public LaTeX source for the focused paper (v5).
 - `tex/expanded/` — public LaTeX source for the expanded companion (v3.10).
 - [lean/](lean/) — the Lean 4 formalization of *Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems* (pinned at tag [`v3.10`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean); 38/38 focused results proved from Lean's three standard axioms alone; the expanded companion's ten further theorem and lemma environments are outside Lean scope). Its README says what is proved and how to verify it.
 - [comparator/](comparator/) — the statements alone, with their proofs left open, for `lake comparator`.
