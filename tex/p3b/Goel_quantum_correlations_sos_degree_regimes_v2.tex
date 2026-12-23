@@ -1,0 +1,310 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{235,250,232}
+\definecolor{failred}{RGB}{165,20,35}
+\definecolor{failredfill}{RGB}{235,162,162}
+\definecolor{opengrey}{RGB}{95,95,100}
+\definecolor{opengreyfill}{RGB}{212,212,216}
+\definecolor{accentblue}{RGB}{30,90,160}
+\definecolor{accentbluefill}{RGB}{196,218,242}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={Quantum Correlations Split Sum-of-Squares Proofs into Exact Degree Regimes},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Arf}{\operatorname{Arf}}
+\newcommand{\SoS}{\mathrm{SoS}}
+\newcommand{\NCSoS}{\mathrm{NC\text{-}SoS}}
+\newcommand{\MaxCut}{\mathrm{MaxCut}}
+
+\newcommand{\paperversion}{1.30}
+\newcommand{\paperdate}{December 4, 2026}
+\newcommand{\paperfirstdate}{November 30, 2026}
+
+\title[Quantum Correlations Split Sum-of-Squares Proofs]{Quantum Correlations Split Sum-of-Squares Proofs into Exact Degree Regimes}
+\author{Dave Goel}
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.60}
+
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
+\begin{document}
+
+\maketitle
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-04, 10:18 UTC} --- v1.30: \href{https://doi.org/10.5281/zenodo.24825476}{doi:10.5281/zenodo.24825476} (latest \href{https://doi.org/10.5281/zenodo.24825475}{24825475}) $\cdot$ \href{https://hexagonmath.org/2612.00420}{Hexagon 2612.00420}
+\item \textbf{2026-12-23, 15:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25572544}{doi:10.5281/zenodo.25572544} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/p3b-v2}{GitHub v2}
+\end{itemize}
+Self-contained companion paper presenting the non-commutative versus commutative sum-of-squares phase diagrams first announced on November 30, 2026 in the broader archive article~\cite{GoelArchive}: \url{https://hexagonmath.org/2611.01491}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000017} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} registers 2 selected statements, covering~Theorem~1.1 among 21 registered for the broader suite, on tag \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} ). All 7 checked statements (the 7 Lean statements mapped to this paper among 38 mapped theorem statements in the repository: Theorem~1.1 covering complete 3-regime and 4-regime non-commutative versus commutative SoS phase diagrams on odd-cycle times hypercube and odd-cycle times odd-clique bipartite XOR Bell families, Lemma~2.1 covering degree-2 SoS-to-NCSoS lift and odd-cycle degree-4 SoS triangulation, and the in-text Section~2 results on the classical MaxCut ceiling, vanishing relative gap, and the explicit 5-variable degree-6 SoS identity) are proved unconditionally using only Lean's three standard axioms. Theorem~1.2 and~Section~3 (exact contextuality phase transitions for binary orthogonal polar graphs), the open conjectures in~Section~4, and the broader archive article~\cite{GoelArchive} are not formalized as stated.}
+}
+\setcounter{footnote}{2}
+\vspace{-16pt}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24825476}{November 30, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/JRTBN.QHWUE}{mathpreprints.org/JRTBN.QHWUE}
+\end{center}
+
+\begin{abstract}
+Non-commutative sum-of-squares certificates (the Navascu\'es--Pironio--Ac\'in hierarchy) bound quantum correlations in Bell and contextuality scenarios, whereas commutative sum-of-squares certificates bound classical correlations. Determining, across every real threshold, whether each certificate exists and its exact smallest degree reveals the full algebraic structure of the classical-versus-quantum gap.
+
+We establish two explicit classification results. First, we determine complete non-commutative versus commutative sum-of-squares phase diagrams for two connected infinite families of bipartite Laplacian XOR Bell inequalities: odd-cycle times hypercube graphs achieve an exponentially growing additive quantum--classical gap at exact classical degree~$4$, while odd-cycle times odd-clique graphs step cleanly through four exact degree regimes. Second, for three infinite families of binary orthogonal polar graphs, we pair explicit Hoffman $\NCSoS_2$ certificates and real Gram realizations of the quantum Lov\'asz maxima with a self-contained $\F_2$-Gram-rank and Arf-invariant derivation of the classical independence numbers, establishing an exact Witt-index-$4$ (eight-dimensional) tightness-to-separation phase transition for two families versus strict exponential separation across all higher dimensions for the third.\footnotemark[2]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A Bell or contextuality inequality bounds the maximum score achievable by a correlation experiment: classical (commuting) models reach at most a classical ceiling ($\beta_C$ for a bipartite XOR game, or the independence number $\alpha(G)$ for a contextuality exclusivity graph~$G$), whereas quantum (non-commuting) models reach a strictly larger quantum ceiling ($\beta_Q$, or the Lov\'asz number $\vartheta(G)$). At any proposed upper bound $\gamma \in \R$ for the corresponding Bell or contextuality operator $\mathcal{O}$, one asks whether $\gamma I - \mathcal{O}$ admits a non-commutative sum-of-squares ($\NCSoS$) or commutative sum-of-squares ($\SoS$) certificate, and what is the exact minimum even degree of each?
+
+\input{fig1_before_after.tex}
+
+By Tsirelson's theorem for bipartite XOR games~\cite{Tsi87,Weh06} and the non-commutative sum-of-squares (Navascu\'es--Pironio--Ac\'in, NPA) hierarchy of Pironio, Navascu\'es, and Ac\'in~\cite{PNA10}, degree-$2$ $\NCSoS_2$ is exact at the quantum maximum $\beta_Q$ of every bipartite XOR Bell operator. On the commutative side, Grigoriev~\cite{Gri01b}, Laurent~\cite{Lau03}, and Fawzi, Saunderson, and Parrilo~\cite{FSP16} pinned down exact commutative $\SoS$ degrees for knapsack and odd-clique constraints (see also Kunisky and Yu~\cite{KY26} for linear-algebraic $\SoS$ degrees). In contextuality theory, Cabello, Severini, and Winter~\cite{CSW14} identified the Lov\'asz number $\vartheta(G)$~\cite{Lov79} with the quantum maximum of an exclusivity graph~$G$, while Brouwer, Cohen, and Neumaier~\cite{BCN89} and Brouwer and Haemers~\cite{BH12} established the strongly regular parameters and independence numbers of the binary orthogonal polar graphs $VO^+(2m,2)$ and $NO^\pm(2m,2)$.
+
+This paper contributes complete threshold classifications across both settings (summarized in Figure~\ref{fig:before-after} and Table~\ref{tab:summary}):
+\begin{enumerate}
+  \item \emph{Complete $\NCSoS$-versus-$\SoS$ phase diagrams for connected infinite XOR Bell families (Theorem~\ref{thm:ncsos-phases}).} For odd-cycle times hypercube Laplacian Bell operators $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ on $n = 2^d(2m+1)$ vertices, we classify every $\gamma \in \R$ into three exact regimes with additive gap $\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ and exact classical degree $d_{\SoS}(\gamma) = 4$ throughout $[\beta_C, \beta_Q)$ (where $\NCSoS = \infty$, witnessed by $1$-qubit-per-party observables on $|\Phi^+\rangle$). For odd-cycle times odd-clique operators $\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$, we obtain a single connected family stepping through four exact regimes with classical degree $d_{\SoS}(\gamma) = 2s+2 \to 4 \to 2$.
+  \item \emph{Exact contextuality phase transitions on binary orthogonal polar graphs (Theorem~\ref{thm:polar-contextuality}).} Across $VO^+(2m,2)$ ($m \ge 2$) and $NO^\pm(2m,2)$ ($m \ge 3$), we combine explicit Hoffman $\NCSoS_2$ certificates, real Gram realizations of $\vartheta$, and a self-contained $\F_2$-Gram-rank and Arf-invariant derivation of $\alpha$ to establish an exact $m=4$ tightness-to-separation transition on $VO^+(2m,2)$ and $NO^+(2m,2)$ versus strict separation for every $m \ge 3$ on $NO^-(2m,2)$, with exponential separation $\vartheta/\alpha = \Omega(2^m/m)$ and classical degree $4 \le d_{\SoS}(\gamma) \le 2\alpha$ on $[\alpha,\vartheta)$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Graph Family} & \textbf{Classical vs.\ Quantum Ceiling} & \textbf{Threshold Classification ($\gamma \in \R$)} & \textbf{Lean~4} \\
+\midrule
+Bipartite XOR Bell $C_{2m+1}\square Q_d$ ($m \ge 1, d \ge 2$, $n=2^d(2m+1)$) &
+$\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ &
+3 exact regimes: none ($<\beta_C$); $\NCSoS=\infty$ vs.\ exact $d_{\SoS}=4$ ($[\beta_C,\beta_Q)$); $\NCSoS=\SoS=2$ ($\ge\beta_Q$) (Thm.~\ref{thm:ncsos-phases}(a)) &
+Verified (unconditional) \\
+\addlinespace[3pt]
+Bipartite XOR Bell $C_{2m+1}\square K_{2s+1}$ ($m \ge 1, s \ge 2$) &
+$\beta_Q - \beta_C \ge 2m+2s+2$ &
+4 exact regimes: none; $d_{\SoS}=2s+2$ ($[\beta_C,\beta_*)$); $d_{\SoS}=4$ ($[\beta_*,\beta_Q)$), both $\NCSoS=\infty$; degree~$2$ ($\ge\beta_Q$) (Thm.~\ref{thm:ncsos-phases}(b)) &
+Verified (unconditional) \\
+\addlinespace[3pt]
+Polar graphs $VO^+(2m,2)$ ($m \ge 2$), $NO^\pm(2m,2)$ ($m \ge 3$) &
+$\alpha = \Theta(m)$ vs.\ $\vartheta = \Theta(2^m)$ ($\vartheta/\alpha = \Omega(2^m/m)$) &
+Exact $m=4$ transition on $VO^+/NO^+$ vs.\ strict separation $\forall m \ge 3$ on $NO^-$; $\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$ on $[\alpha,\vartheta)$; degree~$2$ on $\ge \vartheta$ (Thm.~\ref{thm:polar-contextuality}) &
+Hand-proved companion \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{Overview of classical-versus-quantum sum-of-squares phase diagrams across bipartite XOR Bell and polar-graph families.}}
+\label{tab:summary}
+\end{table}
+
+\subsection{Statements of the Main Theorems}\label{subsec:statements}
+
+For two graphs $G, H$, their \emph{Cartesian product} $G \square H$ has vertex set $V(G)\times V(H)$ with $(u,w)$ adjacent to $(u',w')$ iff either $u = u'$ and $\{w,w'\} \in E(H)$, or $w = w'$ and $\{u,u'\} \in E(G)$. Let $\mathcal{A}_n := \R\langle A_1,\dots,A_n, B_1,\dots,B_n\rangle$ be the free associative $*$-algebra on Hermitian generators ($A_u^* = A_u, B_v^* = B_v$), with bipartite Bell ideal $\mathcal{I}_{\mathrm{Bell},n} := \langle A_u^2 - 1,\, B_v^2 - 1,\, [A_u, B_v]\rangle \subset \mathcal{A}_n$ and commutative counterpart $\mathcal{I}_{\mathrm{Bell},n}^{\mathrm{comm}} := \langle A_u^2 - 1,\, B_v^2 - 1\rangle \subset \R[\mathbf{A},\mathbf{B}]$. On a graph $H = (V,E)$ with $|V| = n$ and Laplacian $L(H)$, the bipartite XOR Bell operator is $\mathcal{B}_{L(H)} := \mathbf{A}^\top L(H)\mathbf{B} = \sum_{\{u,v\}\in E}(A_u - A_v)(B_u - B_v)$, with classical maximum $\beta_C$ and quantum maximum $\beta_Q$. Denote by $d_{\NCSoS}(\gamma)$ (resp.\ $d_{\SoS}(\gamma)$) the minimum even integer $2r$ such that $\gamma I - \mathcal{B}_{L(H)} \equiv \sum_t p_t^* p_t$ modulo $\mathcal{I}_{\mathrm{Bell},n}$ (resp.\ $\mathcal{I}_{\mathrm{Bell},n}^{\mathrm{comm}}$) with $\deg(p_t) \le r$, or $\infty$ if no such sum of squares exists (abbreviated below as $\NCSoS = d$ and $\SoS = d$); $|\Phi^+\rangle := \frac{|00\rangle+|11\rangle}{\sqrt{2}}$ is the maximally entangled two-qubit state.
+
+\begin{theorem}[Complete Non-Commutative vs.\ Commutative $\SoS$ Phase Diagrams]\label{thm:ncsos-phases}
+Modulo the bipartite Bell ideal $\mathcal{I}_{\mathrm{Bell},n} := \langle A_u^2 - 1,\, B_v^2 - 1,\, [A_u, B_v] \rangle$:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Connected three-regime classification with additive gap $\ge 2^d$:} For all integers $m \ge 1$ and $d \ge 2$, the odd-cycle $\times$ hypercube Laplacian XOR Bell inequality $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ ($n = 2^d(2m+1)$ vertices) has exact classical maximum $\beta_C = 2^d(2d(2m+1) + 8m)$ and quantum maximum $\beta_Q = 2^d(2m+1)(2d + 2 + 2\cos\frac{\pi}{2m+1})$ with additive gap $\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ ($> 2 \cdot 2^d$ for $m \ge 2$). For $\gamma I - \mathcal{B}_{L(C_{2m+1}\square Q_d)}$: neither $\NCSoS$ nor $\SoS$ exists for $\gamma < \beta_C$; on $\gamma \in [\beta_C, \beta_Q)$, $\NCSoS = \infty$ (witnessed by $1$-qubit-per-party observables on $|\Phi^+\rangle$) whereas commutative $\SoS$ has exact degree $d_{\SoS}(\gamma) = 4$; and for $\gamma \ge \beta_Q$, both $\NCSoS = 2$ and $\SoS = 2$.
+  \item[\textup{(b)}] \emph{Four-regime growing-degree classification:} For all integers $m \ge 1$ and $s \ge 2$, the odd-cycle $\times$ odd-clique Laplacian XOR Bell inequality $\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$ ($n = (2s+1)(2m+1)$) has $\beta_C = 4s(s+1)(2m+1) + 8(2s+1)m$, $\beta_* := \beta_C + 2m + 1$, and $\beta_Q = (2s+1)(2m+1)(2s + 3 + 2\cos\frac{\pi}{2m+1})$ with gap $\beta_Q - \beta_C \ge 2m + 2s + 2$. For $\gamma I - \mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$: neither exists for $\gamma < \beta_C$; on $[\beta_C, \beta_*)$ (width $2m+1$), $\NCSoS = \infty$ whereas exact $d_{\SoS}(\gamma) = 2s + 2$; on $[\beta_*, \beta_Q)$ (width $\ge 2s+1$), $\NCSoS = \infty$ (witnessed by $1$-qubit-per-party observables) whereas exact $d_{\SoS}(\gamma) = 4$; and for $\gamma \ge \beta_Q$, both $\NCSoS = 2$ and $\SoS = 2$.
+\end{enumerate}
+\end{theorem}
+
+For a graph $G$ (defined on binary orthogonal polar spaces in Section~\ref{sec:polar-contextuality}), let $\mathcal{I}_G := \langle P_u^2 - P_u,\, P_u P_v\ (u \sim v)\rangle$ on self-adjoint projectors $P_u$, $\mathcal{I}_G^{\mathrm{comm}}$ its commutative counterpart, and $S := \sum_{u\in V(G)} P_u$ (classical maximum $\alpha(G)$, quantum Lov\'asz maximum $\vartheta(G)$~\cite{Lov79,CSW14}), with $d_{\NCSoS}(\gamma)$ and $d_{\SoS}(\gamma)$ defined identically as the minimum even degree $2r$ of a sum-of-squares certificate for $\gamma I - S$ modulo $\mathcal{I}_G$ and $\mathcal{I}_G^{\mathrm{comm}}$, respectively.
+
+\begin{theorem}[Exact Contextuality Phase Transitions for $VO^+(2m,2)$ and $NO^\pm(2m,2)$]\label{thm:polar-contextuality}
+The polar-graph families $VO^+(2m,2)$ and $NO^\pm(2m,2)$ satisfy the following certificate threshold transitions (in the separation window $[\alpha,\vartheta)$, the commutative degree lies in $[4, 2\alpha]$, with its exact value open):
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{Hyperbolic affine polar graphs $VO^+(2m,2)$ ($m \ge 2$):} $\vartheta(VO^+(2m,2)) = 2^m$ and
+  \[
+  \alpha(VO^+(2m,2)) \;=\; \begin{cases} 2m+2 & m \equiv 3 \pmod 4, \\ 2m+1 & m \equiv 0 \pmod 4, \\ 2m & m \equiv 1,2 \pmod 4. \end{cases}
+  \]
+  Thus $m \in \{2,3\}$ is tight ($\alpha = \vartheta \in \{4,8\}$; $\NCSoS = \SoS = 2$ for $\gamma \ge \alpha$), while for every $m \ge 4$ ($\vartheta/\alpha = \Omega(2^m/m)$), $\gamma I - S$ has neither certificate for $\gamma < \alpha$, $\NCSoS = \infty$ vs.\ $4 \le d_{\SoS}(\gamma) \le 2\alpha \le 4m+4$ on $[\alpha, 2^m)$, and $\NCSoS = \SoS = 2$ for $\gamma \ge 2^m$.
+  \item[\textup{(2)}] \emph{Non-isotropic orthogonal polar graphs $NO^\pm(2m,2)$ ($m \ge 3$):} $\vartheta(NO^+(2m,2)) = 2^m - 1$, $\vartheta(NO^-(2m,2)) = 2^{m-1} + 2$, and
+  \begin{align*}
+  \alpha(NO^+(2m,2)) &\;=\; \begin{cases} 2m+1 & m \equiv 3 \pmod 4, \\ 2m & m \equiv 0 \pmod 4, \\ 2m-1 & m \equiv 1,2 \pmod 4, \end{cases} \\
+  \alpha(NO^-(2m,2)) &\;=\; \begin{cases} 2m+1 & m \equiv 1 \pmod 4, \\ 2m & m \equiv 2 \pmod 4, \\ 2m-1 & m \equiv 0,3 \pmod 4. \end{cases}
+  \end{align*}
+  Thus $NO^+(2m,2)$ has an exact phase transition at $m=4$ (tight $\alpha = \vartheta = 7$ at $m=3$, exponentially separated for all $m \ge 4$), whereas $NO^-(2m,2)$ is strictly separated for every $m \ge 3$ (starting at $\alpha = 5 < 6 = \vartheta$ on $36$-vertex $NO^-(6,2)$), with $\NCSoS = \infty$ vs.\ $4 \le d_{\SoS}(\gamma) \le 2\alpha \le 4m+2$ on $[\alpha, \vartheta)$ and $\NCSoS = \SoS = 2$ on $\gamma \ge \vartheta$.
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:ncsos} proves Theorem~\ref{thm:ncsos-phases} for the two bipartite XOR Bell families. Section~\ref{sec:polar-contextuality} proves Theorem~\ref{thm:polar-contextuality} for the three binary orthogonal polar-graph families. Section~\ref{sec:discussion} formulates two conjectures at the boundary of these results.
+
+\section{Complete Phase Diagrams for Bipartite XOR Bell Games}\label{sec:ncsos}
+
+Here we compare classical (commuting) and quantum (non-commuting) sum-of-squares certificates for the two connected XOR Bell families, proving Theorem~\ref{thm:ncsos-phases} (Figure~\ref{fig:ncsos-phases}). Since $L(H) \succeq 0$, Cauchy--Schwarz gives $x^\top L(H) y \le \frac{1}{2}(x^\top L(H) x + y^\top L(H) y)$ for all $x, y \in \{\pm 1\}^n$ (with equality at $x = y$), so $\beta_C = \max_{x,y\in\{\pm 1\}^n} x^\top L(H) y = 4\MaxCut(H)$. Note that in Part~(a) below, connectedness of $C_{2m+1}\square Q_d$ is essential (as $2^d$ disjoint copies of $C_{2m+1}$ trivially yield an additive gap $\Omega(2^d)$), while the relative gap $(\beta_Q - \beta_C)/\beta_C = \Theta(1/(d m))$ tends to~$0$. We first record two short algebraic identities.
+
+\input{fig2_ncsos_phases.tex}
+
+\begin{lemma}[$\SoS_2 \to \NCSoS_2$ Lift and Odd-Cycle $\SoS_4$ Triangulation]\label{lem:ncsos-helpers}
+The following two algebraic reductions hold for all graphs and odd cycles.
+\begin{enumerate}
+  \item[\textup{(1)}] For any graph $H$ on $n$ vertices and any $\gamma \in \R$, if $\gamma - \mathcal{B}_{L(H)}$ admits a commutative degree-$2$ $\SoS$ certificate modulo $\mathcal{I}_{\mathrm{Bell},n}^{\mathrm{comm}}$, then it admits a non-commutative degree-$2$ $\NCSoS_2$ certificate modulo $\mathcal{I}_{\mathrm{Bell},n}$ (recovering for Laplacian XOR operators the classical XOR-game equivalence of Tsirelson~\cite{Tsi87} and Wehner~\cite{Weh06}; hence $\gamma < \beta_Q \implies d_{\SoS}(\gamma) \ge 4$).
+  \item[\textup{(2)}] For every integer $m \ge 1$ and commuting variables $x_0,\dots,x_{2m}$ modulo $\langle x_k^2 - 1\rangle$ (indices mod $2m+1$), we have the exact $(2m-1)$-square $\SoS_4$ identity
+  \[
+  \sum_{k=0}^{2m}\bigl(1 + x_k x_{k+1}\bigr) - 2 \;\equiv\; \frac{1}{4}\sum_{k=1}^{2m-1}\Bigl(\bigl(x_0 + (-1)^{k-1} x_k\bigr)\bigl(x_k + x_{k+1}\bigr)\Bigr)^2 \pmod{\langle x_k^2 - 1\rangle}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Write $\gamma - \mathcal{B}_{L(H)} \equiv \sum_t (c_t + \mathbf{u}_t^\top \mathbf{A} + \mathbf{v}_t^\top \mathbf{B})^2 \pmod{\mathcal{I}_{\mathrm{Bell},n}^{\mathrm{comm}}}$. By linear independence of $\{1, A_i, B_j, A_i B_j, A_i A_{i'}, B_j B_{j'}\}$ ($i < i', j < j'$) on $\{\pm 1\}^{2n}$, the absence of same-side off-diagonal terms in $\gamma - \mathcal{B}_{L(H)}$ forces $\sum_t u_{t,i} u_{t,i'} = \sum_t v_{t,j} v_{t,j'} = 0$ for all $i \neq i'$ and $j \neq j'$. Expanding the exact same squares in the non-commutative quotient $\mathcal{A}_n / \mathcal{I}_{\mathrm{Bell},n}$ therefore cancels every off-diagonal product $A_i A_{i'}$ and $B_j B_{j'}$ identically without using $[A_i, A_{i'}]$ or $[B_j, B_{j'}]$, giving a valid $\NCSoS_2$ certificate.
+
+(2) Define alternating chords $c_k := (-1)^{k-1} x_0 x_k$ ($1 \le k \le 2m$), so $c_1 = x_0 x_1$, $c_{2m} = -x_0 x_{2m}$, and $c_{k+1} \equiv -c_k x_k x_{k+1}$ modulo $x_k^2 - 1$. For each $1 \le k \le 2m-1$,
+\[
+1 + c_k + x_k x_{k+1} - c_{k+1} \;\equiv\; (1 + c_k)(1 + x_k x_{k+1}) \;\equiv\; \frac{1}{4}\Bigl(\bigl(x_0 + (-1)^{k-1} x_k\bigr)\bigl(x_k + x_{k+1}\bigr)\Bigr)^2 \pmod{\langle x_j^2 - 1\rangle}.
+\]
+Summing $k = 1,\dots,2m-1$ telescopes $\sum_{k=1}^{2m-1}(c_k - c_{k+1}) = c_1 - c_{2m} = x_0 x_1 + x_{2m} x_0$, yielding $(2m-1) + \sum_{k=0}^{2m} x_k x_{k+1} = \sum_{k=0}^{2m}(1 + x_k x_{k+1}) - 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ncsos-phases}(a)]
+The Laplacian $L := L(C_{2m+1} \square Q_d) = L(C_{2m+1})\otimes I_{2^d} + I_{2m+1}\otimes L(Q_d)$ ($n = 2^d(2m+1)$) has eigenvalues $(2 - 2\cos\frac{2\pi j}{2m+1}) + 2r$ ($0 \le j \le 2m$, $0 \le r \le d$, multiplicity $\binom{d}{r}$), with $\mu_0 = 0$ (multiplicity~$1$) and maximum $\mu_{\max} = 2d + 2 + 2\cos\frac{\pi}{2m+1}$ on eigenspace $J_{\max}$ of multiplicity~$2$.
+
+\emph{Quantum maximum $\beta_Q$ and Regime~3 ($\gamma \ge \beta_Q$):} In a real orthonormal eigenbasis $\{u_a\}_{a=0}^{n-1}$ of $L$ ($X_a := u_a^\top \mathbf{A}, Y_a := u_a^\top \mathbf{B}$, $[X_a, Y_a] = 0$), the exact $(n - 1) + 2(n - 2) = 3n - 5$ square zero-commutator $\NCSoS_2$ identity (plus $(\sqrt{\gamma - \beta_Q})^2$ for $\gamma > \beta_Q$)
+\[
+n\mu_{\max} I - \mathcal{B}_L \;\equiv\; \sum_{a \neq 0}\frac{\mu_a}{2}(X_a - Y_a)^2 + \sum_{a \notin J_{\max}}\frac{\mu_{\max} - \mu_a}{2}(X_a^2 + Y_a^2) \pmod{\mathcal{I}_{\mathrm{Bell},n}}
+\]
+proves $\beta_Q \le n\mu_{\max}$ and $\NCSoS = \SoS = 2$ for $\gamma \ge n\mu_{\max}$ (since $\sum_a X_a^2 = \sum_u A_u^2 \equiv nI$ and $\sum_a Y_a^2 \equiv nI$ by orthogonality of $\{u_a\}$, requiring no $[A_u, A_{u'}]$ or $[B_v, B_{v'}]$ commutators). Conversely, setting $\theta := \frac{2\pi m}{2m+1}$ and $|y| := \sum_{i=1}^d y_i$, the $1$-qubit-per-party observables $A_{(k,y)} = B_{(k,y)} := (-1)^{|y|}(\cos(\theta k)\sigma_X + \sin(\theta k)\sigma_Z)$ on $|\Phi^+\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}$ satisfy $\langle\Phi^+|\sigma_X\otimes\sigma_X|\Phi^+\rangle = \langle\Phi^+|\sigma_Z\otimes\sigma_Z|\Phi^+\rangle = 1$ and $\langle\Phi^+|\sigma_X\otimes\sigma_Z|\Phi^+\rangle = 0$, hence $\langle\Phi^+|A_{(k,y)}\otimes B_{(k',y')}|\Phi^+\rangle = (-1)^{|y|+|y'|}\cos(\theta(k-k'))$ and $\langle\mathcal{B}_L\rangle = n\mu_{\max} = \beta_Q$, proving $\NCSoS = \infty$ for all $\gamma < \beta_Q$.
+
+\emph{Classical maximum $\beta_C$, additive gap, and Regime~2 ($\gamma \in [\beta_C, \beta_Q)$):} Partitioning $E(C_{2m+1}\square Q_d)$ into $2m+1$ bipartite hypercubes $Q_d$ (having $\MaxCut(Q_d) = d\cdot 2^{d-1}$) and $2^d$ odd cycles $C_{2m+1}$ (having $\MaxCut(C_{2m+1}) = 2m$) gives $\MaxCut \le (2m+1)d 2^{d-1} + 2m 2^d$, attained by $x_{(k,y)} := (-1)^{k + |y|}$, so $\beta_C = 4\MaxCut = 2^d(2d(2m+1) + 8m)$. Direct subtraction yields
+\[
+\beta_Q - \beta_C \;=\; 2^d\Bigl[4 - 2(2m+1)\Bigl(1 - \cos\frac{\pi}{2m+1}\Bigr)\Bigr] \;\ge\; 2^d,
+\]
+with equality $4 - 6(1-\frac{1}{2}) = 1$ at $m=1$ and $> 2\cdot 2^d$ for all $m \ge 2$ since $4(2m+1)\sin^2\frac{\pi}{4m+2} < \frac{\pi^2}{2m+1} < 2$. On $[\beta_C, \beta_Q)$, Lemma~\ref{lem:ncsos-helpers}(1) forces $d_{\SoS}(\gamma) \ge 4$. Conversely, $\beta_C - \mathcal{B}_L = \frac{1}{2}(\mathbf{A} - \mathbf{B})^\top L(\mathbf{A} - \mathbf{B}) + \frac{1}{2}P(\mathbf{A}) + \frac{1}{2}P(\mathbf{B})$, where $\frac{1}{2}(\mathbf{A}-\mathbf{B})^\top L(\mathbf{A}-\mathbf{B}) = \sum_{a=1}^{n-1}\frac{\mu_a}{2}(X_a - Y_a)^2$ contributes $n - 1$ eigenbasis squares and
+\[
+P(\mathbf{A}) \;:=\; \beta_C - \mathbf{A}^\top L\mathbf{A} \;\equiv\; \sum_{k=0}^{2m}\sum_{\{y,y'\}\in E(Q_d)}(A_{k,y} + A_{k,y'})^2 + 2\sum_{y\in\{0,1\}^d}\Bigl(\sum_{k=0}^{2m}(1 + A_{k,y} A_{k+1,y}) - 2\Bigr).
+\]
+Applying Lemma~\ref{lem:ncsos-helpers}(2) to each $C_{2m+1}$-fiber expresses $P(\mathbf{A})$ as $2^{d-1}((2d+4)m + d - 2)$ degree-$\le 2$ squares, giving $(n-1) + 2\cdot 2^{d-1}((2d+4)m + d - 2) = 2^d((2d+6)m + d - 1) - 1$ squares for $\beta_C - \mathcal{B}_L$ (plus $+1$ for $\gamma > \beta_C$), proving $d_{\SoS}(\gamma) = 4$ identically on $[\beta_C, \beta_Q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ncsos-phases}(b)]
+For $L := L(C_{2m+1} \square K_{2s+1})$ ($n = (2s+1)(2m+1)$), the eigenvalues are $(2 - 2\cos\frac{2\pi j}{2m+1}) + \nu_b$, where $\nu_b$ ranges over the spectrum of $L(K_{2s+1})$ consisting of $0$ (multiplicity~$1$) and $2s+1$ with multiplicity $2s$. Thus $\mu_0 = 0$ (multiplicity~$1$) and $\mu_{\max} = 2s + 3 + 2\cos\frac{\pi}{2m+1}$ on eigenspace $J_{\max}$ of multiplicity $4s$.
+
+\emph{Quantum maximum $\beta_Q$ and Regime~4 ($\gamma \ge \beta_Q$):} The same eigenbasis $\NCSoS_2$ identity uses $(n-1) + 2(n - 4s) = 12sm + 6m - 2s + 2$ squares to prove $\beta_Q \le n\mu_{\max}$ and $\NCSoS = \SoS = 2$ on $\gamma \ge \beta_Q$. Setting $\theta := \frac{2\pi m}{2m+1}$ and $\phi := \frac{2\pi}{2s+1}$ (so $\sum_{a=0}^{2s} e^{i\phi a} = 0$, making $v_{(k,a)} := \cos(\theta k + \phi a)$ and $w_{(k,a)} := \sin(\theta k + \phi a)$ real $\mu_{\max}$-eigenvectors of $L$), the $1$-qubit-per-party observables $A_{(k,a)} = B_{(k,a)} := \cos(\theta k + \phi a)\sigma_X + \sin(\theta k + \phi a)\sigma_Z$ on $|\Phi^+\rangle$ achieve $\langle\mathcal{B}_L\rangle = v^\top L v + w^\top L w = n\mu_{\max} = \beta_Q$, proving $\NCSoS = \infty$ for $\gamma < \beta_Q$.
+
+\emph{Classical maximum $\beta_C$ and Regimes~2 \& 3:} Partitioning edges into $2m+1$ cliques $K_{2s+1}$ ($\MaxCut(K_{2s+1}) = s(s+1)$) and $2s+1$ cycles $C_{2m+1}$ ($\MaxCut(C_{2m+1}) = 2m$) gives $\beta_C = 4s(s+1)(2m+1) + 8(2s+1)m$ (attained by $x_{(k,a)} = (-1)^k$ for $0 \le a \le s$ and $-(-1)^k$ for $s+1 \le a \le 2s$), with gap $\beta_Q - \beta_C = (2m+1) + (2s+1)[4 - 2(2m+1)(1 - \cos\frac{\pi}{2m+1})] \ge 2m + 2s + 2$.
+\begin{itemize}
+  \item \emph{Regime~2 ($\gamma \in [\beta_C, \beta_C + 2m + 1)$):} Specializing $A_{(k,a)} = B_{(k,a)} := (-1)^k x_a$ ($x \in \{\pm 1\}^{2s+1}$) fixes every cycle fiber at $8m$ and reduces $\gamma - \mathcal{B}_L$ identically to $(\gamma - \beta_C) + (2m+1)((\sum_{a=0}^{2s} x_a)^2 - 1)$. Evaluating the degree-$2s$ knapsack pseudo-expectation $\tilde{\E}_s$ of Grigoriev~\cite{Gri01b} and Laurent~\cite[Theorems~5 and~6]{Lau03} (PSD on degree $\le s$ with $\tilde{\E}_s[(\sum_{a=0}^{2s} x_a)^2] = 0$) gives $\tilde{\E}_s[\gamma - \mathcal{B}_L] = (\gamma - \beta_C) - (2m+1) < 0$, forcing $d_{\SoS}(\gamma) \ge 2s + 2$. Conversely, writing $\gamma - \mathcal{B}_L = (\gamma - \beta_C) + \frac{1}{2}(\mathbf{A}-\mathbf{B})^\top L(\mathbf{A}-\mathbf{B}) + \frac{1}{2}P(\mathbf{A}) + \frac{1}{2}P(\mathbf{B})$ with $P(\mathbf{A}) \equiv \sum_{k=0}^{2m}((\sum_{a=0}^{2s} A_{k,a})^2 - 1) + 2\sum_{a=0}^{2s}(\sum_{k=0}^{2m}(1 + A_{k,a} A_{k+1,a}) - 2)$, every cycle is $\SoS_4$ by Lemma~\ref{lem:ncsos-helpers}(2) ($4 \le 2s+2$) and every odd-clique term $(\sum_{a=0}^{2s} A_{k,a})^2 - 1$ lies in $\SoS_{2s+2}$ on $\{\pm 1\}^{2s+1}$ by Fawzi, Saunderson, and Parrilo~\cite{FSP16} (proving Laurent's Conjecture~4~\cite{Lau03} that every nonnegative quadratic form in $n$ binary variables admits a sum-of-squares certificate of degree at most $2\lceil n/2\rceil$); for instance, at $s=2$ with $e_1 := \sum_{i=1}^5 x_i$, $e_3 := \sum_{i<j<k} x_i x_j x_k$, and leave-one-out elementary symmetric polynomials $e_2^{(-i)} := \sum_{\{j,k\}\subset[5]\setminus\{i\}} x_j x_k$ and $e_3^{(-i)} := \sum_{\{j,k,\ell\}\subset[5]\setminus\{i\}} x_j x_k x_\ell$, explicitly $(\sum_{i=1}^5 x_i)^2 - 1 \equiv \frac{11}{320}\sum_{i=1}^5(2x_i + x_i e_2^{(-i)} - e_3^{(-i)})^2 + \frac{17}{320}(e_3 + 2e_1)^2 \pmod{x_i^2-1}$. Thus exact $d_{\SoS}(\gamma) = 2s + 2$.
+  \item \emph{Regime~3 ($\gamma \in [\beta_C + 2m + 1, \beta_Q)$):} Lemma~\ref{lem:ncsos-helpers}(1) gives $d_{\SoS}(\gamma) \ge 4$. Conversely, at $\gamma = \beta_C + 2m + 1$, the $-1$ cancels on all $2m+1$ cliques, leaving $P_+(\mathbf{A}) \equiv \sum_{k=0}^{2m}(\sum_{a=0}^{2s} A_{k,a})^2 + 2\sum_{a=0}^{2s}(\sum_{k=0}^{2m}(1 + A_{k,a} A_{k+1,a}) - 2)$, which Lemma~\ref{lem:ncsos-helpers}(2) writes as $(4s+4)m - 2s$ squares; combined with the $n - 1$ eigenbasis squares of $\frac{1}{2}(\mathbf{A}-\mathbf{B})^\top L(\mathbf{A}-\mathbf{B})$, this gives a $((12s+10)m - 2s)$-square $\SoS_4$ certificate and exact $d_{\SoS}(\gamma) = 4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Exact Contextuality Phase Transitions on Orthogonal Polar Graphs}\label{sec:polar-contextuality}
+
+We now compare the classical maximum (independence number $\alpha$) against the quantum maximum (Lov\'asz number $\vartheta$) for graphs built from quadratic forms over $\F_2$, proving Theorem~\ref{thm:polar-contextuality} (Figure~\ref{fig:polar-contextuality}) across the polar-graph families $VO^+(2m,2)$ ($m \ge 2$) and $NO^\pm(2m,2)$ ($m \ge 3$)~\cite{BCN89,BH12}. Let $Q_\varepsilon : \F_2^{2m} \to \F_2$ be a non-degenerate quadratic form of type $\varepsilon \in \{+,-\}$ ($\Arf(Q_+) = 0, \Arf(Q_-) = 1$) with alternating bilinear form $B(u,v) := Q_\varepsilon(u+v) + Q_\varepsilon(u) + Q_\varepsilon(v)$:
+\begin{itemize}
+  \item $VO^+(2m,2)$ ($m \ge 2$, $N = 4^m$): vertex set $\F_2^{2m}$, distinct $u \sim v \iff Q_+(u+v) = 0$;
+  \item $NO^\varepsilon(2m,2)$ ($m \ge 3$, $N_\varepsilon = 2^{m-1}(2^m - \varepsilon)$): vertex set $V_\varepsilon := \{v \in \F_2^{2m} : Q_\varepsilon(v) = 1\}$, distinct $u \sim v \iff B(u,v) = 0$.
+\end{itemize}
+
+\input{fig3_polar_contextuality.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polar-contextuality}]
+We first record two short helpers for any graph $G$:
+(i) \emph{Contextuality $\SoS_2 \to \NCSoS_2$ lift:} in any identity $\gamma - S \equiv \sum_t (c_t + \sum_u w_{t,u} P_u)^2$ modulo $\mathcal{I}_G^{\mathrm{comm}}$, linear independence of $\{1, P_u, P_u P_v\ (u \not\sim v, u < v)\}$ on independent sets forces $\sum_t w_{t,u} w_{t,v} = 0$ for all non-edges $u \not\sim v$ (while $P_u P_v \equiv 0$ on edges), so the exact same squares hold modulo $\mathcal{I}_G$, giving $\gamma < \vartheta \implies d_{\SoS}(\gamma) \ge 4$.
+(ii) \emph{Lagrange $\SoS_{2\alpha}$ upper bound:} since $\mathcal{I}_G^{\mathrm{comm}}$ is the radical vanishing ideal of independent sets of $G$, $S$ takes values in $\{0,1,\dots,\alpha\}$ on its zero set, so $\prod_{j=0}^\alpha(S-j) \equiv 0$ and Lagrange polynomials $L_k(S) := \prod_{j\neq k}\frac{S-j}{k-j}$ ($\deg \le \alpha$) yield $\gamma - S \equiv \sum_{k=0}^\alpha (\gamma - k)L_k(S)^2 \pmod{\mathcal{I}_G^{\mathrm{comm}}}$, giving $d_{\SoS}(\gamma) \le 2\alpha$ for $\gamma \ge \alpha$.
+
+\emph{Exact SRG spectra, Hoffman $\NCSoS_2$, and real Gram realizations:}
+For $VO^+(2m,2)$, counting isotropic vectors in $\F_2^{2m}$ and quotients $v^\perp/\langle v\rangle \cong Q^+(2m-3,2)$ gives strongly regular graph (SRG) parameters $k = (2^m-1)(2^{m-1}+1)$, $\lambda = 2^{2m-2} + 2^{m-1} - 2$, $\mu = 2^{m-1}(2^{m-1}+1)$, with eigenvalues $\lambda_0 = k$, $\lambda_+ = 2^{m-1}-1$, $\lambda_- = -(2^{m-1}+1)$ (multiplicity $m_- = 2^{m-1}(2^m-1)$). Putting $H := I_N + \frac{1}{-\lambda_-} A - \frac{1}{2^m} J_N = \sum_a w_a w_a^\top \succeq 0$ gives the Hoffman $\NCSoS_2$ identity
+\[
+2^m I - S \;\equiv\; 2^m\!\left(I - \frac{1}{2^m}S\right)^2 + \sum_a\left(\sum_u (w_a)_u P_u\right)^2 \pmod{\mathcal{I}_{VO^+(2m,2)}},
+\]
+while $Y := 2^m \Pi_0 + 2 \Pi_- = \frac{2^{m-1}-1}{2^{m-1}}I_N + \frac{1}{2^{m-1}}(J_N - A) \succeq 0$ (where $\Pi_0 := \frac{1}{N} J_N$ and $\Pi_-$ denote the orthogonal spectral projections onto the $\lambda_0$- and $\lambda_-$-eigenspaces of $A$) has $Y_{u,u}=1$, $Y_{u,v}=0$ on edges, and $Y\mathbf{1} = 2^m\mathbf{1}$ (factoring $Y_{u,v} = \langle \mathbf{v}_u, \mathbf{v}_v\rangle$ with unit vectors $\mathbf{v}_u$ gives rank-$1$ orthogonal projectors $P_u := \mathbf{v}_u \mathbf{v}_u^\top$ and unit handle $|\psi\rangle := (2^m N)^{-1/2}\sum_u \mathbf{v}_u$ achieving $\langle\psi|S|\psi\rangle = 2^m$), realizing $\vartheta = 2^m$ and forcing $\NCSoS = \infty$ for $\gamma < 2^m$.
+
+For $NO^\varepsilon(2m,2)$ (writing $I_{N_\varepsilon}, J_{N_\varepsilon}$ for the $N_\varepsilon \times N_\varepsilon$ identity and all-ones matrices, and $\Pi_0 := \frac{1}{N_\varepsilon}J_{N_\varepsilon}, \Pi_-$ for the orthogonal spectral projections onto the $k$- and $s_\varepsilon$-eigenspaces of $A$), counting cosets with $Q_\varepsilon = 1$ in $v^\perp/\langle v\rangle$, $(u+v)^\perp/\langle u+v\rangle$, and $\langle u,v\rangle^\perp$ (for non-adjacent distinct $u, v \in V_\varepsilon$) gives SRG parameters $k = 2^{2m-2}-1$, $\lambda = 2^{2m-3}-2$, $\mu = 2^{m-2}(2^{m-1}+\varepsilon)$, with eigenvalues $r_+ = 2^{m-2}-1, s_+ = -(2^{m-1}+1)$ (giving $\vartheta_+ = \frac{-N_+ s_+}{k - s_+} = 2^m - 1$) and $r_- = 2^{m-1}-1, s_- = -(2^{m-2}+1)$ (giving $\vartheta_- = \frac{-N_- s_-}{k - s_-} = 2^{m-1} + 2$). The exact same Hoffman $\NCSoS_2$ identity ($H_\varepsilon = I_{N_\varepsilon} + \frac{1}{-s_\varepsilon}A - \frac{1}{\vartheta_\varepsilon}J_{N_\varepsilon} \succeq 0$) gives $\NCSoS = \SoS = 2$ for $\gamma \ge \vartheta_\varepsilon$, while $Y_\varepsilon := I_{N_\varepsilon} + \frac{1}{r_\varepsilon+1}(J_{N_\varepsilon} - I_{N_\varepsilon} - A)$ ($Y_+ = \vartheta_+ \Pi_0 + 3 \Pi_- \succeq 0$, $Y_- = \vartheta_- \Pi_0 + \frac{3}{2} \Pi_- \succeq 0$) realizes $\vartheta_\varepsilon$ and forces $\NCSoS = \infty$ for $\gamma < \vartheta_\varepsilon$.
+
+\emph{Self-contained $\F_2$-Gram-rank and Arf-invariant derivation of $\alpha$ (matching~\cite{BCN89,BH12}):}
+In $NO^\varepsilon(2m,2)$ (and in $VO^+(2m,2)$ after translating an independent set to contain $0$, adding $+1$ to $|C|$, since for $v \neq 0$, $v \not\sim 0 \iff Q_+(v) = 1$, and for $u, v \in V_+$, $Q_+(u+v) = 1 \iff B(u,v) = 1$), an independent set $C = \{v_1,\dots,v_s\} \subseteq V_\varepsilon$ satisfies $Q_\varepsilon(v_i) = 1$ and $B(v_i, v_j) = 1$ ($i \neq j$). Its $\F_2$-Gram matrix is $J_s - I_s$ of rank $2\lfloor s/2\rfloor \le 2m$, forcing $s \le 2m+1$. If $s \ge 2m$, then $v_1,\dots,v_{2m}$ form a basis defining an orthogonal symplectic basis $e_k := S_{k-1} + v_{2k-1}$, $f_k := S_{k-1} + v_{2k}$ ($S_{k-1} := \sum_{i=1}^{2k-2} v_i$, $1 \le k \le m$) with $Q_\varepsilon(e_k) = Q_\varepsilon(f_k) \equiv k \pmod 2$, forcing $\Arf(Q_\varepsilon) \equiv \sum_{k=1}^m k = \frac{m(m+1)}{2} \pmod 2$. Moreover, $s = 2m+1$ uniquely forces $v_{2m+1} = \sum_{i=1}^{2m} v_i$ with $Q_\varepsilon(v_{2m+1}) = 2m + \binom{2m}{2} \equiv m \pmod 2$, which equals $1$ iff $m$ is odd.
+\begin{itemize}
+  \item For $\varepsilon = +$ ($\Arf = 0$): $s \ge 2m$ requires $m \equiv 0,3 \pmod 4$, and $s = 2m+1$ requires $m \equiv 3 \pmod 4$. Reversing the symplectic construction (with $S_k = \sum_{j=1}^k(e_j + f_j)$) achieves $s = 2m$ ($m \equiv 0$), $s = 2m+1$ ($m \equiv 3$, adjoining $S_m$), and for $m \equiv 1,2 \pmod 4$ flipping the last pair to $Q_+(e_m) = Q_+(f_m) \equiv m+1 \pmod 2$ and adjoining $v_{2m-1} := S_{m-1} + e_m + f_m$ ($m \equiv 1$) or $S_{m-1}$ ($m \equiv 2$) achieves $s = 2m-1$ (giving $\alpha(NO^+) = s$ and $\alpha(VO^+) = s + 1$).
+  \item For $\varepsilon = -$ ($\Arf = 1$): $s \ge 2m$ requires $m \equiv 1,2 \pmod 4$, and $s = 2m+1$ requires $m \equiv 1 \pmod 4$. Reversing the construction achieves $s = 2m+1$ ($m \equiv 1$), $s = 2m$ ($m \equiv 2$), and flipping the last pair achieves $s = 2m-1$ for $m \equiv 0,3 \pmod 4$ (with $v_{2m-1} := S_{m-1}$ for $m \equiv 0$ and $S_{m-1} + e_m + f_m$ for $m \equiv 3$).
+\end{itemize}
+Comparing $\alpha$ against $\vartheta$ gives $\alpha = \vartheta$ precisely at $VO^+(4,2), VO^+(6,2), NO^+(6,2)$, and strict exponential separation $\vartheta/\alpha = \Omega(2^m/m)$ in every other case.
+\end{proof}
+
+\section{Discussion and Conjectures}\label{sec:discussion}
+
+The exact phase diagrams of Section~\ref{sec:ncsos} and the polar-graph transitions of Section~\ref{sec:polar-contextuality} suggest two sharper structural conjectures at the boundary of our bounds.
+
+\medskip\noindent\textbf{Conjecture 4.1 (Constant Relative Quantum--Classical Gap with Unbounded Classical $\SoS$ Degree).}
+\emph{There exists a connected infinite family of bipartite XOR Bell inequalities with a non-vanishing relative gap $(\beta_Q - \beta_C)/\beta_C = \Omega(1)$ whose exact commutative $\SoS$ certificate degree grows unboundedly inside the quantum--classical separation window $[\beta_C, \beta_Q)$.}
+
+In Theorem~\ref{thm:ncsos-phases}, $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ achieves an exponentially large additive separation $\beta_Q - \beta_C \ge 2^d = \Theta(n/m)$ at exact degree~$4$ with relative gap $\Theta(1/(dm)) \to 0$, while $\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$ achieves unbounded classical degree $d_{\SoS}(\gamma) = 2s + 2$ on $[\beta_C, \beta_*)$ only as $s \to \infty$, where its relative gap $\Theta(1/s^2 + 1/(sm)) \to 0$. Because that decay stems purely from taking Cartesian products with dense odd cliques, replacing the clique factor by a constant-degree expander XOR instance (where Grigoriev's linear $\SoS$ degree lower bound already holds on bounded-degree graphs) should preserve a constant relative gap alongside unbounded classical $\SoS$ degree.
+
+\medskip\noindent\textbf{Conjecture 4.2 (Linear Commutative $\SoS$ Degree on Separated Binary Orthogonal Polar Graphs).}
+\emph{On every separated binary orthogonal polar graph ($VO^+(2m,2)$ and $NO^+(2m,2)$ for $m \ge 4$, and $NO^-(2m,2)$ for $m \ge 3$), the minimum commutative $\SoS$ degree at the classical threshold satisfies $d_{\SoS}(\alpha) = \Omega(m)$, matching the $\Theta(m)$ Lagrange upper bound $2\alpha$ of Theorem~\ref{thm:polar-contextuality} up to a constant factor.}
+
+In Theorem~\ref{thm:polar-contextuality}, every separated polar graph satisfies $4 \le d_{\SoS}(\gamma) \le 2\alpha \le 4m+4$ throughout the exponential separation window $\gamma \in [\alpha, \vartheta)$. Because the classical ceiling $\alpha = 2m + O(1)$ is governed by global $\F_2$-symplectic rank and the Arf invariant---global parity obstructions over $\F_2^{2m}$ akin to those resisting low-degree $\SoS$ refutations in Grigoriev's knapsack bounds~\cite{Gri01b} and Kunisky--Yu's linear-algebraic bounds~\cite{KY26}---we expect no constant-degree commutative $\SoS$ certificate to exist at $\gamma = \alpha$; pinpointing the exact leading constant in $d_{\SoS}(\alpha)$ remains open.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+{\raggedright\begin{thebibliography}{99}
+
+\bibitem{BCN89}
+A.~E.~Brouwer, A.~M.~Cohen, and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, Berlin, 1989.
+
+\bibitem{BH12}
+A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of Graphs}, Universitext, Springer, New York, 2012.
+
+\bibitem{CSW14}
+A.~Cabello, S.~Severini, and A.~Winter, \emph{Graph-theoretic approach to quantum correlations}, Phys. Rev. Lett. \textbf{112} (2014), no.~4, 040401.
+
+\bibitem{FSP16}
+H.~Fawzi, J.~Saunderson, and P.~A.~Parrilo, \emph{Sparse sums of squares on finite abelian groups and improved semidefinite lifts}, Math. Program. \textbf{160} (2016), no.~1--2, Ser.~A, 149--191.
+
+\bibitem{GoelArchive}
+D.~Goel, \emph{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}, Hexagon (November 30, 2026): \url{https://hexagonmath.org/2611.01491} -- Zenodo: \url{https://doi.org/10.5281/zenodo.24685413} -- Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1}
+
+\bibitem{Gri01b}
+D.~Grigoriev, \emph{Complexity of Positivstellensatz proofs for the knapsack}, Comput. Complexity \textbf{10} (2001), no.~2, 139--154.
+
+\bibitem{KY26}
+D.~Kunisky and X.~Yu, \emph{The sum-of-squares complexity of linear-algebraic principles}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2611.05250}}
+
+\bibitem{Lau03}
+M.~Laurent, \emph{Lower bound for the number of iterations in semidefinite hierarchies for the cut polytope}, Math. Oper. Res. \textbf{28} (2003), no.~4, 871--883.
+
+\bibitem{Lov79}
+L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), no.~1, 1--7.
+
+\bibitem{PNA10}
+S.~Pironio, M.~Navascu\'es, and A.~Ac\'in, \emph{Convergent relaxations of polynomial optimization problems with noncommuting variables}, SIAM J. Optim. \textbf{20} (2010), no.~5, 2157--2180.
+
+\bibitem{Tsi87}
+B.~S.~Tsirelson, \emph{Quantum analogues of the Bell inequalities. The case of two spatially separated domains}, J. Soviet Math. \textbf{36} (1987), no.~4, 557--570.
+
+\bibitem{Weh06}
+S.~Wehner, \emph{Tsirelson bounds for generalized Clauser--Horne--Shimony--Holt inequalities}, Phys. Rev. A \textbf{73} (2006), no.~2, 022110.
+
+\end{thebibliography}}
+
+\end{document}

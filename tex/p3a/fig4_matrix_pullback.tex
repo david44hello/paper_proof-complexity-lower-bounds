@@ -1,0 +1,81 @@
+\begin{figure}[htbp!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  card/.style={rounded corners=2.5pt, line width=0.85pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt, draw=black!80}
+]
+
+\node[font=\footnotesize\bfseries\sffamily, color=black!85] at (7.80, 5.42) {Proof-by-contradiction pipeline (Steps 1--3):};
+
+\draw[card, draw=opengrey, dashed, fill=opengreyfill] (0, 0) rectangle (4.70, 5.10);
+\node[font=\scriptsize\bfseries, align=center] at (2.35, 4.76) {1. Compact Spectrahedron $\mathcal{X}$};
+\begin{scope}[shift={(2.35, 2.86)}]
+  \draw[opengrey!85!black, densely dashed, line width=0.6pt] (-1.30, -0.94) -- (-1.30, 0.94);
+  \draw[opengrey!85!black, densely dashed, line width=0.6pt] ( 1.30, -0.94) -- ( 1.30, 0.94);
+  \node[font=\scriptsize\bfseries, color=accentblue!65!black, anchor=south] at (-1.30, 0.94) {$t{=}{-}1$};
+  \node[font=\scriptsize\bfseries, color=failred, anchor=south] at ( 1.30, 0.94) {$t{=}{+}1$};
+  \fill[white] (0,0) ellipse [x radius=1.30, y radius=0.86];
+  \draw[black!85, line width=0.9pt] (0,0) ellipse [x radius=1.30, y radius=0.86];
+  \draw[accentblue!80!black, line width=1.45pt] (-1.30, 0) -- (1.30, 0);
+  \fill[accentblue!65!black] (-1.30, 0) circle (2.5pt);
+  \fill[failred] (1.30, 0) circle (2.5pt);
+  \node[font=\scriptsize\bfseries, color=accentblue!65!black] at (-0.86, -0.26) {$X^-$};
+  \node[font=\scriptsize\bfseries, color=failred] at (0.86, 0.26) {$X^+$};
+  \node[font=\scriptsize] at (0.00, 0.34) {$\Phi(z_e)$};
+\end{scope}
+\node[font=\scriptsize, align=center, text width=4.40cm] at (2.35, 0.90) {$G_a(X^\pm) \succeq 0 \implies S_{a,\pm} := G_a(X^\pm)^{1/2}$\\[1pt]6 domains: KYP, Riccati, Fiedler + 3};
+
+\draw[card, draw=okgreen!85!black, double, fill=okgreenfill] (5.20, 0) rectangle (10.50, 5.10);
+\node[font=\scriptsize\bfseries, color=okgreen!75!black, align=center] at (7.85, 4.76) {2. Degree-$1$ PSD Pullback $\Phi^*$};
+\begin{scope}[shift={(7.85, 2.86)}]
+  \fill[white] (-1.82, -1.06) rectangle (2.10, 1.24);
+  \draw[black!25, thin] (-1.82, -1.06) rectangle (2.10, 1.24);
+  \draw[-{Stealth[length=1.5mm]}, black!70, thin] (-1.34, -0.68) -- (1.46, -0.68) node[right=0pt, font=\scriptsize] {$z_e$};
+  \draw[-{Stealth[length=1.5mm]}, black!70, thin] (-1.12, -0.76) -- (-1.12, 1.14);
+  \draw[black!45, thin] (0, -0.68) -- (0, -0.74) (1.12, -0.68) -- (1.12, -0.74);
+  \node[font=\scriptsize, below] at (-1.12, -0.72) {$-1$};
+  \node[font=\scriptsize, below] at (0, -0.72) {$0$};
+  \node[font=\scriptsize, below] at (1.12, -0.72) {$+1$};
+  \draw[black!85, line width=1.15pt] (-1.12, -0.68) -- (1.12, 0.96);
+  \draw[accentblue!90!black, dashed, line width=1.15pt, domain=-1.12:1.12, samples=36]
+    plot (\x, {-0.68 + 0.41*(1 + \x/1.12)*(1 + \x/1.12)});
+  \fill[accentblue!90!black] (-1.12, -0.68) circle (2.1pt);
+  \fill[failred] (1.12, 0.96) circle (2.1pt);
+  \node[font=\scriptsize\bfseries, anchor=west] at (-1.08, 0.98) {Chord $G_a$};
+  \node[font=\scriptsize\bfseries, color=accentblue!75!black, inner sep=0pt, anchor=west] at (0.24, -0.46) {$M_a(z_e)^2$};
+  \draw[<->, failred, line width=0.90pt] (0, -0.25) -- (0, 0.12);
+  \node[font=\scriptsize\bfseries, color=failred, inner sep=1pt, anchor=west] (ralbl) at (0.52, -0.06) {$R_a{=}1{-}z_e^2$};
+  \draw[failred, -{Stealth[length=1.3mm]}, thin] (ralbl.west) -- (0.04, -0.06);
+\end{scope}
+\node[font=\scriptsize, align=center, text width=5.05cm] at (7.85, 0.90) {$G_a(\Phi(z_e)) \equiv M_a(z_e)^2\,(\mathrm{mod}\; z_e^2{-}1)$\\[1pt]\textbf{deg.\ preserved} (Putinar)\\[-1pt]\textbf{$\le 2\times$ deg.} (Full Schm\"udgen)};
+
+\draw[card, draw=failred!90!black, solid, fill=failredfill] (11.00, 0) rectangle (15.60, 5.10);
+\node[font=\scriptsize\bfseries, color=failred!45!black, align=center] at (13.30, 4.76) {3. Moment Matrix $\tilde{\E}$ Barrier};
+\begin{scope}[shift={(13.30, 2.94)}]
+  \fill[white] (-1.28, -1.10) rectangle (1.28, 1.10);
+  \draw[black!85, line width=0.85pt] (-1.28, -1.10) rectangle (1.28, 1.10);
+  \fill[okgreenfill] (-1.18, 0.38) rectangle (-0.42, 1.02);
+  \draw[okgreen!80!black, line width=0.75pt] (-1.18, 0.38) rectangle (-0.42, 1.02);
+  \node[font=\scriptsize\bfseries] at (-0.80, 0.70) {$\epsilon_1\epsilon_1^\top$};
+
+  \fill[okgreenfill] (-0.36, -0.34) rectangle (0.38, 0.32);
+  \draw[okgreen!80!black, line width=0.75pt] (-0.36, -0.34) rectangle (0.38, 0.32);
+  \node[font=\scriptsize\bfseries] at (0.01, -0.01) {$\epsilon_2\epsilon_2^\top$};
+
+  \fill[okgreenfill] (0.42, -1.02) rectangle (1.18, -0.38);
+  \draw[okgreen!80!black, line width=0.75pt] (0.42, -1.02) rectangle (1.18, -0.38);
+  \node[font=\scriptsize\bfseries] at (0.80, -0.70) {$\epsilon_k\epsilon_k^\top$};
+
+  \node[font=\scriptsize, color=opengrey] at (0.62, 0.64) {$0$};
+  \node[font=\scriptsize, color=opengrey] at (-0.64, -0.62) {$0$};
+\end{scope}
+\node[font=\scriptsize, align=center, text width=4.35cm] at (13.30, 0.90) {$\tilde{\E}[\Sigma_{\SoS}] \ge 0 > -\varepsilon m$\\[1pt]\textbf{No Putinar ($R{<}\frac{\eta}{9}M$)}\\ \textbf{or Schm\"udgen ($R{<}\frac{\eta}{18}M$)}};
+
+\draw[arr] (4.70, 2.70) -- (5.20, 2.70);
+\draw[arr] (10.50, 2.70) -- (11.00, 2.70);
+
+\end{tikzpicture}
+\caption{\textbf{Proof-by-contradiction pipeline for the degree-$1$ PSD square-root pullback (Lemma~\ref{lem:spectrahedral-pullback} and Theorem~\ref{thm:matrix-putinar}).} Assuming a low-degree $m\times m$ Matrix-Putinar or Full Matrix-Schm\"udgen certificate exists on $\mathcal{X}^M$: Step~1 (dashed gray) connects two boundary extrema $X^\pm\in\mathcal{X}$ on parallel supporting hyperplanes $t_{\mathcal{X}}(X^\pm) = \pm 1$ by the affine segment $\Phi(z_e)$; Step~2 (double-bordered green; illustrated with scalar endpoints $G_a(X^-)=0$, $G_a(X^+)=4$, $S_{a,-}=0$, $S_{a,+}=2$) shows that the affine chord $G_a(\Phi(z_e)) = 2(1+z_e)$ matches the square $M_a(z_e)^2 = (1+z_e)^2$ modulo $z_e^2 - 1$ up to the ideal remainder $R_a(z_e) = \frac{1-z_e^2}{4}(S_{a,+}-S_{a,-})^2$, pulling the matrix certificate back to a scalar SoS refutation without degree inflation (Matrix-Putinar) or at most $2\times$ inflation (Full Matrix-Schm\"udgen); Step~3 (solid red) reaches a contradiction against Grigoriev's block-diagonal coboundary moment matrix with rank-$1$ PSD blocks ($\tilde{\E}[\Sigma_{\SoS}] \ge 0 > -\varepsilon m$), ruling out low-degree certificates.}
+\label{fig:matrix-pullback}
+\end{figure}

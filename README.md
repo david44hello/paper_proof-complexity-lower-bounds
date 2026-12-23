@@ -19,6 +19,20 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
   - Hexagon: https://hexagonmath.org/2612.00453
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24840247
   - Zenodo (v2): https://doi.org/10.5281/zenodo.25551585
+- **Self-contained companion paper (v2, 10 pages — Quantum Correlations Split Sum-of-Squares Proofs into Exact Degree Regimes):**
+  - PDF: [paper/Goel_quantum_correlations_sos_degree_regimes_v2.pdf](paper/Goel_quantum_correlations_sos_degree_regimes_v2.pdf)
+  - LaTeX source: [tex/p3b/Goel_quantum_correlations_sos_degree_regimes_v2.tex](tex/p3b/Goel_quantum_correlations_sos_degree_regimes_v2.tex)
+  - Permanent record: https://mathpreprints.org/JRTBN.QHWUE
+  - Hexagon: https://hexagonmath.org/2612.00420
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24825475
+  - Zenodo (v2): https://doi.org/10.5281/zenodo.25572544
+- **Self-contained companion paper (v2, 16 pages — Where Schmüdgen Needs Degree 2, Putinar Can Need Unbounded Degree):**
+  - PDF: [paper/Goel_schmudgen_degree2_putinar_unbounded_v2.pdf](paper/Goel_schmudgen_degree2_putinar_unbounded_v2.pdf)
+  - LaTeX source: [tex/p3a/Goel_schmudgen_degree2_putinar_unbounded_v2.tex](tex/p3a/Goel_schmudgen_degree2_putinar_unbounded_v2.tex)
+  - Permanent record: https://mathpreprints.org/SZSIZ.JCBRT
+  - Hexagon: https://hexagonmath.org/2612.00320
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24785147
+  - Zenodo (v2): https://doi.org/10.5281/zenodo.25572558
 - **Expanded companion (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01491
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413 (version 3.10: https://doi.org/10.5281/zenodo.24731617)
@@ -27,11 +41,15 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
 Lean 4 source: https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000017` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 registers 21 selected statements, covering Theorems 1.1–1.4, on tag https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean ). All 38 checked statements (Theorems 1.1–1.4, Lemmas 3.1, 3.2, 4.1, and 5.1, Remark 2.1, and the in-text supporting claims of Sections 2–5) are proved unconditionally using only Lean's three standard axioms (the open problems in Section 6 and the expanded companion lie outside this formalization).
 
+- **Companion paper `046-P3B` (`v2`, Quantum Correlations Split Sum-of-Squares Proofs into Exact Degree Regimes):** Lean 4 source at https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean (`PALOMAR-2026-12-03-000017` v1 registers 2 selected statements, covering Theorem 1.1 among 21 registered for the suite). All 7 checked statements mapped to this paper (Theorem 1.1, Lemma 2.1, and Section 2 claims) are proved unconditionally using only Lean's three standard axioms; Theorem 1.2, Section 3, Section 4 open conjectures, and the broader archive article are not formalized as stated.
+- **Companion paper `046-P3A` (`v2`, Where Schmüdgen Needs Degree 2, Putinar Can Need Unbounded Degree):** Lean 4 source at https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean (`PALOMAR-2026-12-03-000017` v1 registers 7 selected statements, covering Theorems 1.1 and 1.3 part a among 21 registered for the suite). All 9 checked statements mapped to this paper (Theorem 1.1, Lemma 4.1, and Theorem 1.3 part a) are proved unconditionally using only Lean's three standard axioms; Theorem 1.2, Theorem 1.3(b), Remark 2.1, Section 5 open conjectures, and the broader archive article are not formalized as stated.
+
 ## What is in this repository
 
 - `paper/` — frozen PDFs of the focused paper (`Goel_lower_bounds_algebraic_space_bounded_semidefinite_proof_systems_v5.pdf`, v5, 23 pages) and expanded companion (`proof_complexity_bounds_expanded_v3.10.pdf`, v3.10).
 - `tex/short/` — public LaTeX source for the focused paper (v5).
 - `tex/expanded/` — public LaTeX source for the expanded companion (v3.10).
+- `tex/p3c/`, `tex/p3b/`, `tex/p3a/` — public LaTeX sources for the self-contained companion papers (`v2`).
 - [lean/](lean/) — the Lean 4 formalization of *Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems* (pinned at tag [`v3.10`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean); 38/38 focused results proved from Lean's three standard axioms alone; the expanded companion's ten further theorem and lemma environments are outside Lean scope). Its README says what is proved and how to verify it.
 - [comparator/](comparator/) — the statements alone, with their proofs left open, for `lake comparator`.
 - `SHA256SUMS` — SHA-256 checksums for the tracked repository files.

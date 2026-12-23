@@ -1,0 +1,44 @@
+\begin{figure}[htbp!]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  seg/.style={line width=0.75pt, align=center, execute at begin node=\centering, minimum height=1.22cm, inner sep=3pt, anchor=west}
+]
+\begin{scope}[shift={(0, 3.06)}]
+  \fill[failredfill] (0.05, -0.11) rectangle (0.38, 0.13);
+  \draw[failred!90!black, line width=0.8pt] (0.05, -0.11) rectangle (0.38, 0.13);
+  \node[font=\scriptsize\bfseries, anchor=west, color=failred!85!black] at (0.45, 0.01) {No certificate ($\gamma < \beta_C$)};
+  \fill[okgreenfill] (4.35, -0.11) rectangle (4.68, 0.13);
+  \draw[okgreen!85!black, double, line width=0.8pt] (4.35, -0.11) rectangle (4.68, 0.13);
+  \node[font=\scriptsize\bfseries, anchor=west, color=okgreen!75!black] at (4.75, 0.01) {$\NCSoS=\infty$ vs.\ finite $\SoS$};
+  \fill[opengreyfill] (9.55, -0.11) rectangle (9.88, 0.13);
+  \draw[opengrey, dashed, line width=0.8pt] (9.55, -0.11) rectangle (9.88, 0.13);
+  \node[font=\scriptsize\bfseries, anchor=west, color=black!80] at (9.95, 0.01) {Both degree~$2$ ($\gamma \ge \beta_Q$)};
+\end{scope}
+
+\node[font=\footnotesize\bfseries, anchor=west] at (0, 2.45) {(a) Connected family $\mathcal{B}_{L(C_{2m+1}\square Q_d)}$ ($m \ge 1, d \ge 2$, $n = 2^d(2m+1)$): additive gap $\beta_Q - \beta_C \ge 2^d$};
+\node[seg, draw=failred!90!black, solid, fill=failredfill, text width=2.70cm] at (0.00, 1.38) {\textbf{Regime 1}\\$\gamma < \beta_C$\\No certificate};
+\node[seg, draw=okgreen!85!black, double, fill=okgreenfill, text width=7.25cm] at (2.95, 1.38) {\textbf{Regime 2 (width $\ge 2^d = \Theta(n/m)$):}\; $\gamma \in [\beta_C,\, \beta_Q)$\\$\NCSoS = \infty$ (no quantum proof)\; vs.\; \textbf{exact $d_{\SoS} = 4$}\\(alternating-chord odd-cycle $\SoS_4$)};
+\node[seg, draw=opengrey, dashed, fill=opengreyfill, text width=4.05cm] at (10.45, 1.38) {\textbf{Regime 3:}\; $\gamma \ge \beta_Q$\\$\NCSoS = \SoS = 2$\\(zero-commutator $\NCSoS_2$)};
+\draw[thick] (2.93, 0.75) -- (2.93, 0.61);
+\draw[thick] (10.43, 0.75) -- (10.43, 0.61);
+\node[font=\scriptsize, anchor=north] at (2.93, 0.60) {$\beta_C$};
+\node[font=\scriptsize, anchor=north] at (10.43, 0.60) {$\beta_Q$};
+\draw[-{Stealth[length=2mm]}, thick] (13.45, 0.25) -- (14.70, 0.25) node[midway, below, font=\scriptsize] {$\gamma$ grows};
+
+\node[font=\footnotesize\bfseries, anchor=west] at (0, -0.60) {(b) Four-regime family $\mathcal{B}_{L(C_{2m+1}\square K_{2s+1})}$ ($m \ge 1, s \ge 2$): classical degree $2s+2 \to 4 \to 2$};
+\node[seg, draw=failred!90!black, solid, fill=failredfill, text width=2.20cm] at (0.00, -1.68) {\textbf{Regime 1}\\$\gamma < \beta_C$\\No certificate};
+\node[seg, draw=okgreen!85!black, double, fill=okgreenfill, text width=4.20cm] (b2) at (2.45, -1.68) {\textbf{Regime 2} (width $2m+1$)\\$\NCSoS = \infty$ vs.\ \textbf{$d_{\SoS} = 2s+2$}\\(knapsack $\SoS_{2s+2}$)};
+\node[seg, draw=okgreen!85!black, solid, fill=okgreenfill, text width=4.15cm] at (6.90, -1.68) {\textbf{Regime 3} (width $\ge 2s+1$)\\$\NCSoS = \infty$ vs.\ \textbf{$d_{\SoS} = 4$}\\(odd-cycle $\SoS_4$)};
+\node[seg, draw=opengrey, dashed, fill=opengreyfill, text width=3.20cm] at (11.30, -1.68) {\textbf{Regime 4:}\; $\gamma \ge \beta_Q$\\$\NCSoS = \SoS = 2$\\(zero-commutator)};
+\draw[thick] (2.43, -2.31) -- (2.43, -2.45);
+\draw[thick] (6.88, -2.31) -- (6.88, -2.45);
+\draw[thick] (11.28, -2.31) -- (11.28, -2.45);
+\node[font=\scriptsize, anchor=north] at (2.43, -2.46) {$\beta_C$};
+\node[font=\scriptsize, anchor=north] at (6.88, -2.46) {$\beta_* = \beta_C + 2m + 1$};
+\node[font=\scriptsize, anchor=north] at (11.28, -2.46) {$\beta_Q$};
+\draw[-{Stealth[length=2mm]}, thick] (12.85, -2.62) -- (14.70, -2.62) node[midway, below, font=\scriptsize] {$\gamma$ grows};
+\end{tikzpicture}
+\caption{\textbf{Complete non-commutative ($\NCSoS$) versus commutative ($\SoS$) sum-of-squares phase diagrams for bipartite XOR Bell games (Theorem~\ref{thm:ncsos-phases}).} Here $\gamma$ is the proposed upper bound on the Bell operator $\mathcal{B}_L$, $\beta_C$ is the classical maximum, and $\beta_Q$ is the quantum maximum. Solid red cells: $\gamma < \beta_C$ (no certificate exists). Green cells (double-bordered or solid): $\gamma \in [\beta_C, \beta_Q)$ (quantum $\NCSoS = \infty$ while classical $\SoS$ exists at exact degree $4$ or $2s+2$). Dashed gray cells: $\gamma \ge \beta_Q$ ($\NCSoS = \SoS = 2$). Every $\gamma \in \R$ is classified in both families.}
+\label{fig:ncsos-phases}
+\end{figure}

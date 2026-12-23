@@ -1,0 +1,168 @@
+\begin{figure}[p!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  panel/.style={draw=black!55, rounded corners=4pt, line width=0.7pt, fill=white},
+  beforebox/.style={draw=opengrey, dashed, rounded corners=3pt, line width=0.9pt, fill=opengreyfill},
+  afterbox/.style={draw=okgreen!85!black, solid, rounded corners=3pt, line width=1.05pt, fill=okgreenfill},
+  arr/.style={-{Stealth[length=2.6mm]}, line width=1.1pt, draw=black!85}
+]
+
+\begin{scope}[shift={(0, 8.16)}]
+  \fill[okgreen!24!white] (3.15, -0.14) rectangle (3.55, 0.16);
+  \draw[okgreen!85!black, line width=1.2pt] (3.15, -0.14) rectangle (3.55, 0.16);
+  \node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (3.65, 0.01) {Green = solved};
+  \fill[white] (7.45, -0.14) rectangle (7.85, 0.16);
+  \draw[opengrey, dashed, line width=1.0pt] (7.45, -0.14) rectangle (7.85, 0.16);
+  \node[font=\scriptsize\bfseries, color=opengrey!85!black] at (7.65, 0.01) {?};
+  \node[font=\footnotesize\bfseries, anchor=west, color=black!80] at (7.95, 0.01) {Gray / dashed = open or partial};
+\end{scope}
+
+\draw[panel] (0, 0) rectangle (15.4, 7.35);
+\node[font=\small\bfseries\sffamily, anchor=west] at (0.12, 7.62) {(A) Scalar Putinar Proofs at Sharp Corners (Theorems~\ref{thm:simplex-putinar} and~\ref{thm:euclidean-lens})};
+
+\draw[beforebox] (0.30, 4.14) rectangle (15.10, 7.16);
+\node[font=\footnotesize\bfseries, anchor=west, color=black!85] at (0.55, 6.94) {BEFORE (Prior State)};
+
+\begin{scope}[shift={(2.58, 6.12)}]
+  \fill[okgreen!24!white] (-0.52,-0.52) rectangle (0.52, 0.52);
+  \draw[okgreen!85!black, line width=1.35pt] (-0.52,-0.52) rectangle (0.52, 0.52);
+  \node[font=\scriptsize\bfseries, color=okgreen!65!black] at (0, 0) {$[-1,1]^2$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.63) {\textbf{Square (solved)}\\Sharp rate $\Omega(\varepsilon^{-1/4})$~\cite{BS24,TB26}};
+\end{scope}
+
+\begin{scope}[shift={(7.52, 6.12)}]
+  \fill[white] (-0.54,-0.52) -- (0.54,-0.52) -- (-0.54,0.56) -- cycle;
+  \draw[opengrey, dashed, line width=1.0pt] (-0.54,-0.52) -- (0.54,-0.52) -- (-0.54,0.56) -- cycle;
+  \node[font=\small\bfseries, color=opengrey!85!black] at (-0.24, -0.19) {?};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.63) {\textbf{Simplex $\Delta_n$ (partial)}\\Rate via pullback;\\[-1pt]no explicit constant};
+\end{scope}
+
+\begin{scope}[shift={(12.42, 6.12)}]
+  \begin{scope}
+    \clip (-0.30, 0) circle (0.60);
+    \fill[white] (0.30, 0) circle (0.60);
+  \end{scope}
+  \draw[opengrey, dashed, line width=1.0pt] (0, 0.520) arc[start angle=120, end angle=240, radius=0.60];
+  \draw[opengrey, dashed, line width=1.0pt] (0, -0.520) arc[start angle=-60, end angle=60, radius=0.60];
+  \node[font=\normalsize\bfseries, color=opengrey!85!black] at (0, 0) {?};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.63) {\textbf{Curved lens $\mathcal{L}_n$}\\\textbf{OPEN} (Baldi--Ko\v{c}vara~\cite{TB26})};
+\end{scope}
+
+\draw[arr] (4.30, 4.14) -- node[right=8pt, font=\footnotesize\bfseries] {Our method: elementary 1D corner bootstrap} (4.30, 3.60);
+
+\draw[afterbox] (0.30, 0.22) rectangle (15.10, 3.60);
+\node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (0.55, 3.35) {AFTER (All Three Solved — Our Two New Results Marked NEW)};
+
+\begin{scope}[shift={(2.58, 2.38)}]
+  \fill[okgreen!24!white] (-0.52,-0.52) rectangle (0.52, 0.52);
+  \draw[okgreen!85!black, line width=1.35pt] (-0.52,-0.52) rectangle (0.52, 0.52);
+  \node[font=\scriptsize\bfseries, color=okgreen!65!black] at (0, 0) {$[-1,1]^2$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.64) {%
+    \textbf{Square (prior work)}\\
+    Already solved~\cite{BS24,TB26}\\
+    {\scriptsize (unchanged)}%
+  };
+\end{scope}
+
+\draw[okgreen!55!black, densely dotted, line width=0.85pt] (4.92, 0.42) -- (4.92, 3.08);
+
+\begin{scope}[shift={(7.52, 2.38)}]
+  \fill[okgreen!24!white] (-0.58,-0.54) -- (0.58,-0.54) -- (-0.58,0.62) -- cycle;
+  \draw[okgreen!85!black, line width=1.45pt] (-0.58,-0.54) -- (0.58,-0.54) -- (-0.58,0.62) -- cycle;
+  \fill[failred] (-0.58,-0.54) circle (2.8pt);
+  \node[font=\footnotesize\bfseries, color=okgreen!65!black] at (-0.18, -0.14) {$\Delta_n$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.64) {%
+    \textbf{\color{okgreen!70!black}NEW: Theorem~\ref{thm:simplex-putinar} (Lean 4)}\\
+    Putinar $> \frac{1}{8}\varepsilon^{-1/4}$\\
+    vs.\ Schm\"udgen: \textbf{deg 2}%
+  };
+\end{scope}
+
+\begin{scope}[shift={(12.42, 2.38)}]
+  \begin{scope}
+    \clip (-0.33, 0) circle (0.66);
+    \fill[okgreen!24!white] (0.33, 0) circle (0.66);
+  \end{scope}
+  \draw[okgreen!85!black, line width=1.45pt] (0, 0.572) arc[start angle=120, end angle=240, radius=0.66];
+  \draw[okgreen!85!black, line width=1.45pt] (0, -0.572) arc[start angle=-60, end angle=60, radius=0.66];
+  \fill[failred] (0, 0.572) circle (2.8pt);
+  \node[font=\footnotesize\bfseries, color=okgreen!65!black] at (0, 0) {$\mathcal{L}_n$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.64) {%
+    \textbf{\color{okgreen!70!black}NEW: Theorem~\ref{thm:euclidean-lens} (lens)}\\
+    Putinar $> \frac{1}{17}\varepsilon^{-1/4}$\\
+    vs.\ Schm\"udgen: \textbf{deg 4}%
+  };
+\end{scope}
+
+\begin{scope}[shift={(0, -8.02)}]
+\draw[panel] (0, 0) rectangle (15.4, 7.35);
+\node[font=\small\bfseries\sffamily, anchor=west] at (0.12, 7.62) {(B) Matrix-Putinar \& Full Matrix-Schm\"udgen on Products $\mathcal{X}^M$ (Lemma~\ref{lem:spectrahedral-pullback}, Theorem~\ref{thm:matrix-putinar})};
+
+\draw[beforebox] (0.30, 4.92) rectangle (15.10, 7.12);
+\node[font=\footnotesize\bfseries, anchor=west, color=black!85] at (0.55, 6.86) {BEFORE (Prior State)};
+
+\begin{scope}[shift={(2.45, 5.86)}]
+  \fill[white] (-0.26, 0.10) ellipse [x radius=1.08, y radius=0.56];
+  \draw[opengrey, dashed, line width=0.85pt] (-0.26, 0.10) ellipse [x radius=1.08, y radius=0.56];
+  \fill[white] (0.16, -0.08) ellipse [x radius=1.08, y radius=0.56];
+  \draw[opengrey, dashed, line width=1.0pt] (0.16, -0.08) ellipse [x radius=1.08, y radius=0.56];
+  \node[font=\normalsize\bfseries, color=opengrey!85!black] at (0.16, -0.08) {$\mathcal{X}^M : \text{?}$};
+\end{scope}
+
+\node[font=\footnotesize, align=left, anchor=west, text width=10.1cm] at (4.35, 5.90) {%
+  Existence of Matrix-Putinar certificates~\cite{SH06} and fixed-size polynomial upper bounds~\cite{Hua25} were known.\\[3pt]
+  \textbf{General linear-in-$M$ degree lower bounds} on $M$-fold products of compact matrix shapes (spectrahedra) were \textbf{OPEN}.%
+};
+
+\draw[arr] (3.30, 4.92) -- node[right=8pt, font=\footnotesize\bfseries] {Our method: degree-$1$ straight-line pullback to an expander graph} (3.30, 4.26);
+
+\draw[afterbox] (0.30, 0.26) rectangle (15.10, 4.26);
+\node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (0.55, 3.98) {AFTER (This Paper — Linear Lower Bounds on Any Compact Spectrahedron $\mathcal{X}^M$)};
+
+\begin{scope}[shift={(2.28, 2.22)}]
+  \fill[okgreen!24!white] (0,0) ellipse [x radius=1.14, y radius=0.80];
+  \draw[okgreen!85!black, line width=1.4pt] (0,0) ellipse [x radius=1.14, y radius=0.80];
+  \draw[accentblue!75!black, line width=1.55pt] (-1.14, 0) -- (1.14, 0);
+  \fill[accentblue!65!black] (-1.14, 0) circle (3.0pt);
+  \fill[failred] (1.14, 0) circle (3.0pt);
+  \node[font=\footnotesize\bfseries, color=okgreen!65!black] at (0, 0.42) {$\mathcal{X}$};
+  \node[font=\scriptsize\bfseries, color=accentblue!65!black, anchor=east] at (-1.20, 0) {$X^-$};
+  \node[font=\scriptsize\bfseries, color=failred, anchor=west] at (1.20, 0) {$X^+$};
+  \node[font=\scriptsize, color=black!85] at (0, -0.32) {line $\Phi$};
+  \node[font=\scriptsize, align=center, anchor=north] at (0, -0.98) {Any compact $\mathcal{X}$\\($M$ copies $\mathcal{X}^M$)};
+\end{scope}
+
+\draw[arr] (4.16, 2.22) -- node[above=3pt, font=\footnotesize\bfseries] {pullback} (5.42, 2.22);
+
+\begin{scope}[shift={(6.68, 2.22)}]
+  \coordinate (v1) at (-0.88,  0.54);
+  \coordinate (v2) at ( 0.00,  0.84);
+  \coordinate (v3) at ( 0.88,  0.54);
+  \coordinate (v4) at ( 0.88, -0.40);
+  \coordinate (v5) at ( 0.00, -0.70);
+  \coordinate (v6) at (-0.88, -0.40);
+  \draw[black!80, line width=0.95pt] (v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v1);
+  \draw[okgreen!75!black, line width=0.95pt] (v1)--(v4) (v2)--(v5) (v3)--(v6);
+  \foreach \v in {v1,v3,v4,v5,v6} {
+    \fill[white] (\v) circle (3.0pt);
+    \draw[black!85, line width=0.85pt] (\v) circle (3.0pt);
+  }
+  \fill[failred] (v2) circle (3.4pt);
+  \draw[black!90, line width=0.85pt] (v2) circle (3.4pt);
+  \node[font=\scriptsize, align=center, anchor=north] at (0, -0.98) {$3$-regular expander\\($M$ edges)};
+\end{scope}
+
+\node[draw=okgreen!85!black, fill=white, rounded corners=3pt, line width=0.9pt, align=left, anchor=west, inner sep=7.0pt, text width=6.20cm, font=\footnotesize] at (8.08, 2.15) {%
+  \textbf{\color{okgreen!70!black}NEW: Theorem~\ref{thm:matrix-putinar} (Linear in $M$)}\\[5pt]
+  $\bullet$ \textbf{Matrix-Putinar:} $R \ge \frac{\eta}{9}M$ (deg~$2R$)\\[3pt]
+  $\bullet$ \textbf{Full Matrix-Schm\"udgen:} $R \ge \frac{\eta}{18}M$\\[5pt]
+  6 canonical domains (3 Lean~4; Table~\ref{tab:summary})%
+};
+
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Before-and-after visual overview of our scalar and matrix Positivstellensatz lower bounds.} Throughout both panels, \textbf{green} marks solved settings (prior or new) and \textbf{gray/dashed with \textsf{?}} marks open or partial prior settings. \emph{Panel~(A):} The hypercube $[-1,1]^2$ was already solved before our work~\cite{BS24,TB26} and stays green in both \emph{Before} and \emph{After}; our new theorems (marked \textbf{NEW}) turn both the simplex $\Delta_n$ (Theorem~\ref{thm:simplex-putinar}, Lean~4) and the curved two-ball lens $\mathcal{L}_n$ (Theorem~\ref{thm:euclidean-lens}, first curved case of Baldi--Ko\v{c}vara's conjecture~\cite[Remark~2.13]{TB26}) from gray to green with explicit constants $\frac{1}{8}$ and $\frac{1}{17}$ (red dots mark the active corners). \emph{Panel~(B):} Substituting a straight line segment $\Phi$ between boundary extrema $X^\pm\in\mathcal{X}$ pulls back matrix certificates on $\mathcal{X}^M$ to Grigoriev's expander parity system~\cite{Gri01a}, proving linear $\Omega(M)$ degree lower bounds for both Matrix-Putinar and Full Matrix-Schm\"udgen across six canonical domains (quantitative degree plots appear in Figure~\ref{fig:degree-bounds}).}
+\label{fig:before-after}
+\end{figure}

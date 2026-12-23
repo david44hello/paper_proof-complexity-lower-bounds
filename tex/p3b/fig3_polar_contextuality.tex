@@ -1,0 +1,94 @@
+\begin{figure}[htbp!]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  cell/.style={line width=0.75pt, align=center, execute at begin node=\centering, minimum height=1.22cm, inner sep=2.5pt, anchor=west},
+  lbl/.style={font=\scriptsize\bfseries, anchor=east, align=right}
+]
+
+\begin{scope}[shift={(2.70, 4.95)}]
+  \node[font=\footnotesize\bfseries, anchor=south] at (5.40, 4.00) {(a) Classical $\alpha$ vs.\ Quantum $\vartheta$ ($\log_2$ scale, $m = 2,\dots,6$)};
+
+  \fill[okgreen!16!white] (2.60, 0.850) -- (5.20, 1.700) -- (7.80, 2.550) -- (10.40, 3.400) -- (10.40, 1.347) -- (7.80, 1.124) -- (5.20, 0.994) -- cycle;
+
+  \foreach \y in {0.85, 1.70, 2.55, 3.40} {
+    \draw[black!14, thin] (0, \y) -- (10.40, \y);
+  }
+  \foreach \x in {2.60, 5.20, 7.80, 10.40} {
+    \draw[black!14, thin] (\x, 0) -- (\x, 3.48);
+  }
+
+  \draw[failred!75!black, densely dashed, line width=0.85pt] (5.20, 0) -- (5.20, 3.58);
+  \node[font=\scriptsize\bfseries, color=failred!85!black, fill=white, inner sep=1.4pt, anchor=south] at (5.20, 3.56) {$VO^+/NO^+$ transition ($m{=}4$)};
+
+  \draw[-{Stealth[length=2.0mm]}, black!85, line width=0.9pt] (0, 0) -- (10.85, 0) node[right=1pt, font=\scriptsize] {$m$};
+  \draw[-{Stealth[length=2.0mm]}, black!85, line width=0.9pt] (0, 0) -- (0, 3.68);
+  \node[font=\scriptsize, rotate=90, anchor=south] at (-0.72, 1.75) {Value ($\log_2$ scale)};
+
+  \foreach \x/\m in {0/2, 2.60/3, 5.20/4, 7.80/5, 10.40/6} {
+    \draw[black!75] (\x, 0) -- (\x, -0.09);
+    \node[font=\scriptsize, anchor=north] at (\x, -0.09) {$m{=}\m$};
+  }
+  \foreach \y/\lblv in {0.00/4, 0.85/8, 1.70/16, 2.55/32, 3.40/64} {
+    \draw[black!75] (0, \y) -- (-0.09, \y);
+    \node[font=\scriptsize, anchor=east] at (-0.11, \y) {\lblv};
+  }
+
+  \draw[okgreen!80!black, line width=1.65pt] (0, 0) -- (2.60, 0.850) -- (5.20, 1.700) -- (7.80, 2.550) -- (10.40, 3.400);
+  \draw[accentblue!85!black, densely dashed, line width=1.35pt] (2.60, 0.497) -- (5.20, 1.124) -- (7.80, 1.844) -- (10.40, 2.624);
+  \draw[failred!90!black, line width=1.50pt] (0, 0) -- (2.60, 0.850) -- (5.20, 0.994) -- (7.80, 1.124) -- (10.40, 1.347);
+  \draw[failred!65!black, densely dotted, line width=1.25pt] (2.60, 0.274) -- (5.20, 0.686) -- (7.80, 1.241) -- (10.40, 1.347);
+
+  \foreach \pt in {(0,0),(2.60,0.850),(5.20,1.700),(7.80,2.550),(10.40,3.400)} {
+    \fill[okgreen!80!black] \pt circle (2.3pt);
+  }
+  \foreach \pt in {(2.60,0.497),(5.20,1.124),(7.80,1.844),(10.40,2.624)} {
+    \fill[accentblue!85!black] \pt ++(-2.0pt,-2.0pt) rectangle ++(4.0pt,4.0pt);
+  }
+  \foreach \pt in {(0,0),(2.60,0.850),(5.20,0.994),(7.80,1.124),(10.40,1.347)} {
+    \fill[failred!90!black] \pt circle (2.1pt);
+  }
+  \foreach \pt in {(2.60,0.274),(5.20,0.686),(7.80,1.241),(10.40,1.347)} {
+    \draw[failred!65!black, fill=white, line width=0.9pt] \pt circle (2.0pt);
+  }
+
+  \node[draw=black!35, fill=white, rounded corners=2pt, inner sep=3.5pt, anchor=north west, align=left] at (0.24, 3.38) {%
+    \textcolor{okgreen!80!black}{\rule[2pt]{10pt}{1.6pt}} $\vartheta(VO^+) = 2^m$ ($NO^+$: $2^m{-}1$)\\
+    \textcolor{accentblue!85!black}{\textbf{- - -}} $\vartheta(NO^-) = 2^{m-1}+2$\\
+    \textcolor{failred!90!black}{\rule[2pt]{10pt}{1.5pt}} $\alpha(VO^+) \in \{2m,2m{+}1,2m{+}2\}$\\
+    \textcolor{failred!65!black}{\textbf{$\cdots$}} $\alpha(NO^-) \in \{2m{-}1,2m,2m{+}1\}$%
+  };
+
+  \node[font=\scriptsize\bfseries, color=okgreen!70!black, draw=okgreen!75!black, fill=okgreen!16!white, inner sep=2.0pt, rounded corners=2pt, anchor=north west, align=center] at (5.40, 3.46) {Shaded wedge:\\[-1pt]$\vartheta/\alpha = \Omega(2^m/m)$};
+  \node[font=\scriptsize\bfseries, color=black!75, fill=white, inner sep=1.4pt, anchor=west] at (0.18, 0.88) {Tight ($m{\le}3$)};
+  \draw[black!70, -{Stealth[length=1.4mm]}, thin] (1.05, 0.72) -- (1.05, 0.38);
+\end{scope}
+
+\node[font=\footnotesize\bfseries, align=center] at (8.00, 3.82) {(b) Complete Contextuality Phase-Transition Grid (Theorem~\ref{thm:polar-contextuality})};
+
+\node[font=\scriptsize\bfseries, align=center] at (3.78, 3.22) {$m = 2$};
+\node[font=\scriptsize\bfseries, align=center] at (6.13, 3.22) {$m = 3$};
+\node[font=\scriptsize\bfseries, align=center] at (8.48, 3.22) {$m = 4$};
+\node[font=\scriptsize\bfseries, align=center] at (12.52, 3.22) {$m \ge 5\ (\vartheta/\alpha = \Omega(2^m/m))$};
+
+\node[lbl] at (2.55, 2.34) {$VO^+(2m,2)$\\$\vartheta = 2^m$};
+\node[cell, draw=failred!90!black, solid, fill=failredfill, text width=2.15cm] at (2.70, 2.34) {$\alpha = \vartheta = 4$\\Tight (degree~$2$)};
+\node[cell, draw=failred!90!black, solid, fill=failredfill, text width=2.15cm] at (5.05, 2.34) {$\alpha = \vartheta = 8$\\Tight (degree~$2$)};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=2.15cm] at (7.40, 2.34) {\textbf{Transition}\\$\alpha=9 < 16=\vartheta$};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=5.35cm] at (9.75, 2.34) {$\alpha \in \{2m, 2m+1, 2m+2\} < 2^m$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, 2^m)$};
+
+\node[lbl] at (2.55, 0.94) {$NO^+(2m,2)$\\$\vartheta = 2^m - 1$};
+\node[cell, draw=opengrey, dashed, fill=opengreyfill, text width=2.15cm] at (2.70, 0.94) {Outside the\\family ($m \ge 3$)};
+\node[cell, draw=failred!90!black, solid, fill=failredfill, text width=2.15cm] at (5.05, 0.94) {$\alpha = \vartheta = 7$\\Tight (degree~$2$)};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=2.15cm] at (7.40, 0.94) {\textbf{Transition}\\$\alpha=8 < 15=\vartheta$};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=5.35cm] at (9.75, 0.94) {$\alpha \in \{2m-1, 2m, 2m+1\} < 2^m - 1$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, 2^m-1)$};
+
+\node[lbl] at (2.55, -0.46) {$NO^-(2m,2)$\\$\vartheta = 2^{m-1}+2$};
+\node[cell, draw=opengrey, dashed, fill=opengreyfill, text width=2.15cm] at (2.70, -0.46) {Outside the\\family ($m \ge 3$)};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=2.15cm] at (5.05, -0.46) {\textbf{Separated}\\$\alpha=5 < 6=\vartheta$};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=2.15cm] at (7.40, -0.46) {\textbf{Separated}\\$\alpha=7 < 10=\vartheta$};
+\node[cell, draw=okgreen!85!black, double, fill=okgreenfill, text width=5.35cm] at (9.75, -0.46) {$\alpha \in \{2m-1, 2m, 2m+1\} < 2^{m-1}+2$\\$\NCSoS=\infty$ vs.\ $4 \le d_{\SoS} \le 2\alpha$\\on $[\alpha, 2^{m-1}+2)$};
+\end{tikzpicture}
+\caption{\textbf{Classical-versus-quantum contextuality transitions on the polar-graph families $VO^+(2m,2)$ and $NO^\pm(2m,2)$ (Theorem~\ref{thm:polar-contextuality}).} \emph{Top (a):} Exact $\log_2$-scale comparison of linear classical independence numbers $\alpha$ against exponential quantum Lov\'asz maxima $\vartheta$ for $m = 2,\dots,6$, illustrating the exact $m=4$ jump on $VO^+(2m,2)$ (and $NO^+(2m,2)$) versus immediate separation at $m=3$ on $NO^-(2m,2)$. \emph{Bottom (b):} Complete threshold grid across all $m$. Solid red cells: tight ($\alpha = \vartheta$; both $\SoS$ and $\NCSoS$ have degree~$2$ for $\gamma \ge \alpha$). Double-bordered green cells: separated ($\alpha < \vartheta$; on $[\alpha, \vartheta)$, $\NCSoS = \infty$ while $4 \le d_{\SoS} \le 2\alpha$, with ratio $\vartheta/\alpha = \Omega(2^m/m)$). Dashed gray cells: $NO^\pm(2m,2)$ starts at $m = 3$.}
+\label{fig:polar-contextuality}
+\end{figure}

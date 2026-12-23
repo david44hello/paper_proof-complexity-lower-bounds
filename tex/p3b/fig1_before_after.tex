@@ -1,0 +1,178 @@
+\begin{figure}[p!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  panel/.style={draw=black!55, rounded corners=4pt, line width=0.7pt, fill=white},
+  beforebox/.style={draw=opengrey, dashed, rounded corners=3pt, line width=0.9pt, fill=opengreyfill},
+  afterbox/.style={draw=okgreen!85!black, solid, rounded corners=3pt, line width=1.05pt, fill=okgreenfill},
+  arr/.style={-{Stealth[length=2.6mm]}, line width=1.1pt, draw=black!85}
+]
+
+\begin{scope}[shift={(0, 8.16)}]
+  \fill[okgreen!24!white] (3.15, -0.14) rectangle (3.55, 0.16);
+  \draw[okgreen!85!black, line width=1.2pt] (3.15, -0.14) rectangle (3.55, 0.16);
+  \node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (3.65, 0.01) {Green = solved};
+  \fill[white] (7.45, -0.14) rectangle (7.85, 0.16);
+  \draw[opengrey, dashed, line width=1.0pt] (7.45, -0.14) rectangle (7.85, 0.16);
+  \node[font=\scriptsize\bfseries, color=opengrey!85!black] at (7.65, 0.01) {?};
+  \node[font=\footnotesize\bfseries, anchor=west, color=black!80] at (7.95, 0.01) {Gray / dashed = open or partial};
+\end{scope}
+
+\draw[panel] (0, 0) rectangle (15.4, 7.35);
+\node[font=\small\bfseries\sffamily, anchor=west] at (0.12, 7.62) {(A) Bipartite XOR Bell Phase Diagrams (Theorem~\ref{thm:ncsos-phases}, Verified in Lean~4)};
+
+\draw[beforebox] (0.30, 4.14) rectangle (15.10, 7.16);
+\node[font=\footnotesize\bfseries, anchor=west, color=black!85] at (0.55, 6.94) {BEFORE (Prior State)};
+
+\begin{scope}[shift={(2.58, 6.08)}]
+  \fill[okgreen!24!white] (-1.02, -0.34) rectangle (1.02, 0.34);
+  \draw[okgreen!85!black, line width=1.35pt] (-1.02, -0.34) rectangle (1.02, 0.34);
+  \draw[okgreen!85!black, line width=0.9pt] (0.00, -0.34) -- (0.00, 0.34);
+  \node[font=\scriptsize\bfseries, color=okgreen!70!black] at (-0.51, 0) {$K_{2s+1}$};
+  \node[font=\scriptsize\bfseries, color=okgreen!70!black] at ( 0.51, 0) {$\gamma{\ge}\beta_Q$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.46) {\textbf{Endpoints (solved)}\\$\NCSoS_2$ at $\beta_Q$~\cite{Tsi87,Weh06,PNA10};\\[-1pt]knapsack / $K_{2s+1}$~\cite{Gri01b,Lau03,FSP16}};
+\end{scope}
+
+\begin{scope}[shift={(7.52, 6.08)}]
+  \coordinate (p1) at (-0.64, -0.36);
+  \coordinate (p2) at ( 0.16, -0.36);
+  \coordinate (p3) at (-0.24,  0.34);
+  \coordinate (q1) at (-0.16, -0.14);
+  \coordinate (q2) at ( 0.64, -0.14);
+  \coordinate (q3) at ( 0.24,  0.54);
+  \fill[white] (p1)--(p2)--(q2)--(q3)--(p3)--cycle;
+  \draw[opengrey, dashed, line width=0.95pt] (p1)--(p2)--(p3)--cycle (q1)--(q2)--(q3)--cycle (p1)--(q1) (p2)--(q2) (p3)--(q3);
+  \node[font=\normalsize\bfseries, color=opengrey!85!black, fill=white, inner sep=1pt] at (0.02, 0.04) {?};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.46) {\textbf{$C_{2m+1}\square Q_d$ (OPEN)}\\Connected gap $\ge 2^d$\\[-1pt]at exact $d_{\SoS} = 4$?};
+\end{scope}
+
+\begin{scope}[shift={(12.42, 6.08)}]
+  \fill[white] (-0.82, -0.34) rectangle (0.82, 0.34);
+  \draw[opengrey, dashed, line width=0.95pt] (-0.82, -0.34) rectangle (0.82, 0.34);
+  \draw[opengrey, dashed, line width=0.8pt] (-0.41, -0.34) -- (-0.41, 0.34) (0.00, -0.34) -- (0.00, 0.34) (0.41, -0.34) -- (0.41, 0.34);
+  \node[font=\normalsize\bfseries, color=opengrey!85!black] at (0, 0) {?};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.46) {\textbf{$C_{2m+1}\square K_{2s+1}$ (OPEN)}\\4 exact regimes\\[-1pt]$2s+2 \to 4 \to 2$?};
+\end{scope}
+
+\draw[arr] (2.15, 4.14) -- node[right=8pt, font=\footnotesize\bfseries] {Our method: odd-cycle $\SoS_4$ + knapsack $\SoS_{2s+2}$ + eigenbasis $\NCSoS_2$} (2.15, 3.60);
+
+\draw[afterbox] (0.30, 0.22) rectangle (15.10, 3.60);
+\node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (0.55, 3.35) {AFTER (All Three Solved — Our Two New Infinite Families Marked NEW)};
+
+\begin{scope}[shift={(2.58, 2.38)}]
+  \fill[okgreen!24!white] (-1.02, -0.34) rectangle (1.02, 0.34);
+  \draw[okgreen!85!black, line width=1.35pt] (-1.02, -0.34) rectangle (1.02, 0.34);
+  \draw[okgreen!85!black, line width=0.9pt] (0.00, -0.34) -- (0.00, 0.34);
+  \node[font=\scriptsize\bfseries, color=okgreen!70!black] at (-0.51, 0) {$K_{2s+1}$};
+  \node[font=\scriptsize\bfseries, color=okgreen!70!black] at ( 0.51, 0) {$\gamma{\ge}\beta_Q$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.50) {%
+    \textbf{Endpoints (prior work)}\\
+    Already solved~\cite{Tsi87,Weh06,PNA10,FSP16}\\
+    {\scriptsize (unchanged)}%
+  };
+\end{scope}
+
+\draw[okgreen!55!black, densely dotted, line width=0.85pt] (4.92, 0.42) -- (4.92, 3.08);
+
+\begin{scope}[shift={(7.45, 2.38)}]
+  \coordinate (p1) at (-0.64, -0.36);
+  \coordinate (p2) at ( 0.16, -0.36);
+  \coordinate (p3) at (-0.24,  0.34);
+  \coordinate (q1) at (-0.16, -0.14);
+  \coordinate (q2) at ( 0.64, -0.14);
+  \coordinate (q3) at ( 0.24,  0.54);
+  \fill[okgreen!24!white] (p1)--(p2)--(q2)--(q3)--(p3)--cycle;
+  \draw[okgreen!75!black, line width=1.15pt] (q1)--(q2)--(q3)--cycle (p1)--(q1);
+  \draw[okgreen!85!black, line width=1.35pt] (p1)--(p2)--(p3)--cycle (p2)--(q2) (p3)--(q3);
+  \foreach \pt in {p1,p2,p3,q1,q2,q3} {
+    \fill[okgreen!85!black] (\pt) circle (1.9pt);
+  }
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.50) {%
+    \textbf{\color{okgreen!70!black}NEW: Thm.~\ref{thm:ncsos-phases}(a) (Lean~4)}\\
+    3 regimes; gap $\ge 2^d$\\
+    $\NCSoS{=}\infty$ vs.\ \textbf{exact $d_{\SoS}{=}4$}%
+  };
+\end{scope}
+
+\begin{scope}[shift={(12.52, 2.38)}]
+  \fill[failredfill] (-1.08, -0.38) rectangle (-0.68, -0.10);
+  \draw[failred!90!black, line width=0.85pt] (-1.08, -0.38) rectangle (-0.68, -0.10);
+  \fill[okgreen!34!white] (-0.68, -0.38) rectangle (0.14, 0.50);
+  \draw[okgreen!85!black, line width=1.15pt] (-0.68, -0.38) rectangle (0.14, 0.50);
+  \node[font=\scriptsize\bfseries, color=okgreen!65!black] at (-0.27, 0.06) {$2s{+}2$};
+  \fill[okgreen!22!white] (0.14, -0.38) rectangle (0.60, 0.16);
+  \draw[okgreen!85!black, line width=1.05pt] (0.14, -0.38) rectangle (0.60, 0.16);
+  \node[font=\scriptsize\bfseries, color=okgreen!65!black] at (0.37, -0.11) {$4$};
+  \fill[accentbluefill] (0.60, -0.38) rectangle (1.06, -0.06);
+  \draw[accentblue!80!black, line width=0.95pt] (0.60, -0.38) rectangle (1.06, -0.06);
+  \node[font=\scriptsize\bfseries, color=accentblue!80!black] at (0.83, -0.22) {$2$};
+  \node[font=\footnotesize, align=center, anchor=north] at (0, -0.50) {%
+    \textbf{\color{okgreen!70!black}NEW: Thm.~\ref{thm:ncsos-phases}(b) (Lean~4)}\\
+    4 exact regimes ($s \ge 2$)\\
+    \textbf{$d_{\SoS}: 2s+2 \to 4 \to 2$}%
+  };
+\end{scope}
+
+\begin{scope}[shift={(0, -7.86)}]
+\draw[panel] (0, 0) rectangle (15.4, 7.35);
+\node[font=\small\bfseries\sffamily, anchor=west] at (0.12, 7.62) {(B) Binary Orthogonal Polar-Graph Contextuality Transitions (Theorem~\ref{thm:polar-contextuality})};
+
+\draw[beforebox] (0.30, 4.92) rectangle (15.10, 7.12);
+\node[font=\footnotesize\bfseries, anchor=west, color=black!85] at (0.55, 6.86) {BEFORE (Prior State)};
+
+\begin{scope}[shift={(2.45, 5.88)}]
+  \fill[white] (-1.68, -0.54) rectangle (1.68, 0.54);
+  \draw[opengrey, dashed, line width=1.0pt] (-1.68, -0.54) rectangle (1.68, 0.54);
+  \node[font=\footnotesize\bfseries, color=opengrey!85!black, align=center] at (0, 0.16) {$VO^+,\, NO^\pm(2m,2)$};
+  \node[font=\scriptsize\bfseries, color=opengrey!85!black] at (0, -0.24) {$\alpha \text{ vs.\ } \vartheta \text{ transition: ?}$};
+\end{scope}
+
+\node[font=\footnotesize, align=left, anchor=west, text width=10.0cm] at (4.60, 5.90) {%
+  Exclusivity graphs link $\alpha(G)$ and $\vartheta(G)$~\cite{Lov79,CSW14}, and SRG parameters/$\alpha$ of polar graphs were known~\cite{BCN89,BH12}.\\[3pt]
+  \textbf{Exact tightness-to-separation thresholds} and explicit Hoffman $\NCSoS_2$/Gram certificates across all $m$ were \textbf{OPEN}.%
+};
+
+\draw[arr] (2.15, 4.92) -- node[right=8pt, font=\footnotesize\bfseries] {Our method: Hoffman $\NCSoS_2$ + real Gram realizations + $\F_2$-Arf proof} (2.15, 4.26);
+
+\draw[afterbox] (0.30, 0.26) rectangle (15.10, 4.26);
+\node[font=\footnotesize\bfseries, anchor=west, color=okgreen!75!black] at (0.55, 3.98) {AFTER (This Paper — Exact $m = 4$ Transition and Exponential Separation)};
+
+\begin{scope}[shift={(1.40, 1.04)}]
+  \fill[white] (-0.28, -0.44) rectangle (5.72, 2.74);
+  \draw[black!25, thin] (-0.28, -0.44) rectangle (5.72, 2.74);
+  \draw[-{Stealth[length=1.6mm]}, black!80, thin] (0, 0) -- (5.25, 0) node[right=0pt, font=\scriptsize] {$m$};
+  \draw[-{Stealth[length=1.6mm]}, black!80, thin] (0, 0) -- (0, 2.52);
+  \fill[okgreen!18!white] (1.20, 0.55) -- (2.40, 1.10) -- (3.60, 1.65) -- (4.80, 2.20) -- (4.80, 0.87) -- (3.60, 0.73) -- (2.40, 0.64) -- cycle;
+  \draw[failred!80!black, densely dashed, line width=0.8pt] (2.40, 0) -- (2.40, 2.38);
+  \node[font=\scriptsize\bfseries, color=failred!85!black, anchor=east] at (2.30, 2.18) {$m{=}4$ jump};
+  \foreach \x/\m in {0/2, 1.2/3, 2.4/4, 3.6/5, 4.8/6} {
+    \draw[black!70] (\x, 0) -- (\x, -0.07);
+    \node[font=\scriptsize, anchor=north] at (\x, -0.05) {\m};
+  }
+  \draw[okgreen!80!black, line width=1.45pt] (0, 0) -- (1.20, 0.55) -- (2.40, 1.10) -- (3.60, 1.65) -- (4.80, 2.20);
+  \draw[failred!85!black, line width=1.35pt] (0, 0) -- (1.20, 0.55) -- (2.40, 0.64) -- (3.60, 0.73) -- (4.80, 0.87);
+  \foreach \pt in {(0,0),(1.20,0.55),(2.40,1.10),(3.60,1.65),(4.80,2.20)} {
+    \fill[okgreen!80!black] \pt circle (2.0pt);
+  }
+  \foreach \pt in {(0,0),(1.20,0.55),(2.40,0.64),(3.60,0.73),(4.80,0.87)} {
+    \fill[failred!85!black] \pt circle (1.9pt);
+  }
+  \node[font=\scriptsize\bfseries, color=okgreen!75!black, anchor=east] at (4.76, 2.46) {$\vartheta = 2^m$};
+  \node[font=\scriptsize\bfseries, color=failred!85!black, anchor=west] at (3.72, 0.42) {$\alpha \approx 2m$};
+  \node[font=\scriptsize\bfseries, color=black!75, anchor=west, align=center] at (0.12, 1.38) {tight\\[-1pt]$m{\le}3$};
+  \draw[black!65, -{Stealth[length=1.3mm]}, thin] (0.52, 1.05) -- (0.52, 0.34);
+\end{scope}
+
+\node[draw=okgreen!85!black, fill=white, rounded corners=3pt, line width=0.9pt, align=left, anchor=west, inner sep=7.0pt, text width=6.75cm, font=\footnotesize] at (7.65, 2.15) {%
+  \textbf{\color{okgreen!70!black}NEW: Theorem~\ref{thm:polar-contextuality} (Polar Transitions)}\\[5pt]
+  $\bullet$ \textbf{$VO^+(2m,2),\, NO^+(2m,2)$:} tight $m{\le}3$, gap $\forall m{\ge}4$\\[3pt]
+  $\bullet$ \textbf{$NO^-(2m,2)$:} separated $\forall m{\ge}3$ ($\alpha{=}5{<}6{=}\vartheta$)\\[5pt]
+  Ratio $\vartheta/\alpha = \Omega(2^m/m)$; Hoffman $\NCSoS_2$ + Gram%
+};
+
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Before-and-after visual overview of our bipartite XOR Bell phase diagrams and polar-graph contextuality transitions.} Throughout both panels, \textbf{green} marks solved settings (prior or new) and \textbf{gray/dashed with \textsf{?}} marks open prior settings. \emph{Panel~(A):} Endpoint degree-$2$ NPA bounds at $\beta_Q$~\cite{Tsi87,Weh06,PNA10} and standalone knapsack/odd-clique degrees~\cite{Gri01b,Lau03,FSP16} stay green in both \emph{Before} and \emph{After}; our new results (Theorem~\ref{thm:ncsos-phases}, verified in Lean~4) classify every threshold $\gamma \in \R$ for both connected infinite families $C_{2m+1}\square Q_d$ (three regimes, gap $\ge 2^d$, exact $d_{\SoS}=4$) and $C_{2m+1}\square K_{2s+1}$ (four regimes, $d_{\SoS}: 2s+2 \to 4 \to 2$). \emph{Panel~(B):} Combining explicit Hoffman $\NCSoS_2$ certificates, real Gram realizations of $\vartheta$, and a self-contained $\F_2$-Gram-rank/Arf proof of $\alpha$ pinpoints the exact $m=4$ tightness-to-separation jump on $VO^+(2m,2)$ and $NO^+(2m,2)$ (plotted on a $\log_2$ scale on the left) versus strict exponential separation for every $m \ge 3$ on $NO^-(2m,2)$ (Theorem~\ref{thm:polar-contextuality}; full plots in Figure~\ref{fig:polar-contextuality}).}
+\label{fig:before-after}
+\end{figure}

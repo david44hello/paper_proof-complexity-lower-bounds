@@ -1,0 +1,74 @@
+\begin{figure}[htbp!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stepbox/.style={draw=black!80, rounded corners=2pt, line width=0.75pt, align=center, inner sep=4.5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.85pt, draw=black!80}
+]
+
+\begin{scope}[shift={(1.2,0)}]
+  \node[font=\footnotesize\bfseries] at (1.7, 3.65) {(a) Standard Simplex $\Delta_2$};
+  \fill[okgreenfill] (0,0) -- (3.2,0) -- (0,3.2) -- cycle;
+  \fill[pattern=north east lines, pattern color=accentblue!70!black] (0.35, 0) rectangle (1.6, 1.6);
+  \draw[accentblue!80!black, dashed, line width=0.7pt] (0.35, 0) -- (0.35, 1.6) -- (1.6, 1.6) -- (1.6, 0);
+  \draw[black!85, line width=0.95pt] (0,0) -- (3.2,0) -- (0,3.2) -- cycle;
+  \draw[failred, thick, dotted] (0,0) -- (1.6, 1.6);
+  \draw[-{Stealth[length=1.8mm]}, accentblue!85!black, line width=0.9pt] (0.95, 1.24) -- (0.04, 1.24);
+  \fill[failred] (0,0) circle (2.2pt);
+  \node[below left, font=\scriptsize, color=failred] at (0.05, 0.0) {$(0,0)$};
+  \node[below, font=\scriptsize] at (1.6, -0.05) {$g_2 = y = 0$};
+  \node[left, rotate=90, anchor=south, font=\scriptsize] at (-0.08, 1.65) {$g_1 = x = 0$};
+  \node[above right, font=\scriptsize, rotate=-45] at (1.55, 1.65) {$1-x-y=0$};
+  \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (0.98, 0.70) {$\delta \le x \le 1/2$};
+\end{scope}
+
+\begin{scope}[shift={(9.6,1.55)}]
+  \node[font=\footnotesize\bfseries] at (0, 2.10) {(b) Curved Euclidean Lens $\mathcal{L}_2$};
+  \begin{scope}
+    \clip (-0.75, 0) circle (1.5);
+    \fill[okgreenfill] (0.75, 0) circle (1.5);
+    \fill[pattern=north east lines, pattern color=accentblue!70!black] (0.75, 0) circle (1.24);
+    \draw[accentblue!80!black, dashed, line width=0.7pt] (0.75, 0) circle (1.24);
+  \end{scope}
+  \draw[black!85, line width=0.95pt] (0, 1.299) arc[start angle=120, end angle=240, radius=1.5];
+  \draw[black!85, line width=0.95pt] (0, -1.299) arc[start angle=-60, end angle=60, radius=1.5];
+  \begin{scope}
+    \clip (0.75, 0) circle (1.5);
+    \draw[accentblue!85!black, densely dotted, line width=0.85pt] (-0.75, 0) circle (1.16);
+  \end{scope}
+  \draw[-{Stealth[length=1.8mm]}, accentblue!90!black, line width=1.05pt]
+    ($(-0.75, 0) + (30:1.16)$) arc[start angle=30, end angle=67.25, radius=1.16];
+  \node[font=\scriptsize\bfseries, color=accentblue!90!black, fill=white, inner sep=1pt] at (1.18, -0.78) {$g_2{=}c$};
+  \draw[accentblue!85!black, -{Stealth[length=1.2mm]}, thin] (0.86, -0.74) -- (0.31, -0.52);
+  \draw[failred, thick, dotted] (0, -1.299) -- (0, 1.299);
+  \fill[failred] (0, 1.299) circle (2.2pt);
+  \node[above, font=\scriptsize, color=failred] at (0, 1.33) {$p_0=(0,\frac{\sqrt{3}}{2})$};
+  \node[left, font=\scriptsize] at (-0.78, 0.0) {$\Gamma_1:\,g_1=0$};
+  \node[right, font=\scriptsize] at (0.78, 0.0) {$\Gamma_2:\,g_2=0$};
+  \node[below, font=\scriptsize] at (0, -1.35) {vertical axis $x=0$};
+\end{scope}
+
+\node[font=\footnotesize\bfseries\sffamily, color=black!85] at (6.70, -0.78) {Proof-by-contradiction pipeline (Steps 1--3):};
+\node[stepbox, fill=opengreyfill, dashed, text width=4.10cm, minimum height=2.25cm] (s1) at (1.55, -2.35) {%
+  \textbf{1. Boundary Extrapolation}\\
+  Divide $g_1 g_2+\varepsilon \ge g_1\sigma_1$ by $g_1\ge\delta$; Chebyshev to $g_1=0$:\\
+  $|\langle \mathbf{u},\mathbf{s}\rangle| \lesssim \sqrt{g_2} + r\sqrt{\varepsilon}$%
+};
+\node[stepbox, draw=okgreen!85!black, fill=okgreenfill, double, text width=4.45cm, minimum height=2.25cm, right=6mm of s1] (s2) {%
+  \textbf{2. Quadratic $t^2$ Bootstrap}\\
+  Set $y=t^2$ (or $s=\frac{1+t^2}{2}$); odd quotient $H(t)$ obeys Bernstein + MVT:\\
+  $\|D_1\mathbf{s}\|_2 \lesssim r + r^3\sqrt{\varepsilon}$ (indep.\ of \# squares)%
+};
+\node[stepbox, draw=failred!90!black, fill=failredfill, solid, text width=4.10cm, minimum height=2.25cm, right=6mm of s2] (s3) {%
+  \textbf{3. Mixed-Derivative Contradiction}\\
+  Mixed tangent derivative at corner forces $1 \lesssim r^2\sqrt{\varepsilon} + r^4\varepsilon$:\\
+  $D \ge 2r = \Omega(\varepsilon^{-1/4})$%
+};
+
+\draw[arr] (s1.east) -- (s2.west);
+\draw[arr] (s2.east) -- (s3.west);
+
+\end{tikzpicture}
+\caption{\textbf{Unified corner geometry and proof-by-contradiction pipeline for Theorems~\ref{thm:simplex-putinar} and~\ref{thm:euclidean-lens}.} Top: both the polyhedral simplex corner $(0,0)\in\Delta_2$ (left) and the curved ridge point $p_0 = (0,\frac{\sqrt{3}}{2})\in\mathcal{L}_2$ (right) have two active constraints $g_1, g_2$ meeting transversally, with a hatched interior region strictly bounded away from $\{g_1=0\}$, a blue extrapolation arrow back to $\{g_1=0\}$ (along constant $y$ on $\Delta_2$ and along a level circle $g_2=c$ on $\mathcal{L}_2$), and a red dotted symmetry ray into the interior. Bottom (\emph{proof-by-contradiction pipeline}): starting from a hypothetical low-degree Putinar certificate, Step~1 (dashed gray) extrapolates the boundary bound to $\{g_1=0\}$, Step~2 (double-bordered green) applies the quadratic $y=t^2$ or $s=\frac{1+t^2}{2}$ Bernstein bootstrap to bound the normal derivative independently of the number of squares, and Step~3 (solid red) derives a mixed-derivative contradiction at the corner forcing $D > \frac{1}{8}\varepsilon^{-1/4}$ on $\Delta_n$ and $D > \frac{1}{17}\varepsilon^{-1/4}$ on $\mathcal{L}_n$.}
+\label{fig:corner-geometry}
+\end{figure}

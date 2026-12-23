@@ -1,0 +1,514 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{235,250,232}
+\definecolor{failred}{RGB}{165,20,35}
+\definecolor{failredfill}{RGB}{235,162,162}
+\definecolor{opengrey}{RGB}{95,95,100}
+\definecolor{opengreyfill}{RGB}{212,212,216}
+\definecolor{accentblue}{RGB}{30,90,160}
+\definecolor{accentbluefill}{RGB}{196,218,242}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={Where Schmudgen Needs Degree 2, Putinar Can Need Unbounded Degree},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\SoS}{\mathrm{SoS}}
+
+\newcommand{\paperversion}{1.39}
+\newcommand{\paperdate}{December 4, 2026}
+\newcommand{\paperfirstdate}{November 30, 2026}
+
+\title[Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree]{Where Schm\"udgen Needs Degree 2, Putinar Can Need Unbounded Degree}
+\author{Dave Goel}
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.60}
+
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
+\begin{document}
+
+\maketitle
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-03, 13:49 UTC} --- v1.20: \href{https://doi.org/10.5281/zenodo.24785148}{doi:10.5281/zenodo.24785148} (latest \href{https://doi.org/10.5281/zenodo.24785147}{24785147}) $\cdot$ \href{https://hexagonmath.org/2612.00320}{Hexagon 2612.00320}
+\item \textbf{2026-12-04, 07:49 UTC} --- v1.39: \href{https://doi.org/10.5281/zenodo.24818489}{doi:10.5281/zenodo.24818489}
+\item \textbf{2026-12-23, 15:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25572558}{doi:10.5281/zenodo.25572558} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/p3a-v2}{GitHub v2}
+\end{itemize}
+Self-contained companion paper presenting the Putinar degree lower bounds first announced on November 30, 2026 in the broader archive article~\cite{GoelArchive}: \url{https://hexagonmath.org/2611.01491}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000017} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} registers 7 selected statements, covering~Theorems~1.1 and~1.3 part~a among 21 registered for the broader suite, on tag \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} ). All 9 checked statements (the 9 Lean statements mapped to this paper among 38 mapped theorem statements in the repository: Theorem~1.1 covering standard-simplex Archimedean LICQ, degree-2 Krivine, Schmudgen, and Stengle upper bounds, non-representability at eps = 0, and Putinar lower bound, Lemma~4.1 covering general spectrahedral degree-1 PSD pullback and compact two-point readout, and Theorem~1.3 part~a covering Kalman--Yakubovich--Popov, discrete-time Riccati, and Fiedler spectrahedra) are proved unconditionally using only Lean's three standard axioms. Theorem~1.2 (curved non-polyhedral Euclidean two-ball lenses in~Section~3), Theorem~1.3(b) (Stein--Lyapunov, Quantum-Gaussian Heisenberg, and Schur--Caratheodory--Fejer spectrahedra), Remark~2.1, the open conjectures in~Section~5, and the broader archive article~\cite{GoelArchive} are not formalized as stated.}
+}
+\setcounter{footnote}{2}
+\vspace{-12pt}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24785148}{November 30, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/SZSIZ.JCBRT}{mathpreprints.org/SZSIZ.JCBRT}
+\end{center}
+
+\begin{abstract}
+Putinar's Positivstellensatz certifies positivity of polynomials on Archimedean compact semialgebraic sets via weighted sums of squares, and its matrix extension underlies semidefinite relaxations in robust control and polynomial matrix optimization. Determining the sharp degree required by these certificates---and how far Putinar's quadratic module lags behind Schm\"udgen's preordering---is a central question in polynomial optimization.
+
+We establish two quantitative degree lower bounds. First, by a short elementary univariate argument, we prove the optimal $\Omega(\varepsilon^{-1/4})$ Putinar degree lower bound both on the standard simplex (against degree-$2$ Schm\"udgen, Krivine--Handelman, and Stengle certificates) and on curved non-polyhedral Euclidean two-ball lenses (against degree-$4$ certificates), confirming a curved case of a conjecture of Baldi and Ko\v{c}vara. Second, for $M$-fold products of any compact spectrahedron with at least two points, we prove linear $\Omega(M)$ degree lower bounds for Matrix-Putinar and Full Matrix-Schm\"udgen certificates, instantiated on six canonical control, spectral, and quantum-information domains.\footnotemark[2]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A Positivstellensatz certificate proves that a scalar or matrix-valued polynomial is positive on a compact semialgebraic set by writing it through sums of squares and the defining constraints. Schm\"udgen~\cite{Sch91} proved that every polynomial strictly positive on a compact basic closed semialgebraic set lies in the preordering generated by all products of the defining inequalities. Putinar~\cite{Put93} eliminated those cross-products under the Archimedean quadratic-module condition, giving the theoretical foundation of the Lasserre moment--sum-of-squares hierarchy in polynomial optimization~\cite{Las01}. Scherer and Hol~\cite{SH06} extended Putinar's representation to $m \times m$ matrix-valued polynomials governing robust semidefinite programs (SDPs) in systems and control theory~\cite{BEFB94}, and Huang~\cite{Hua25} recently established polynomial degree upper bounds for fixed Archimedean polynomial matrix constraints.
+
+\input{fig1_before_after.tex}
+\input{fig2_degree_bounds_plots.tex}
+
+Determining the sharp degree needed by Putinar's representation has seen rapid progress, advancing from the first explicit exponential bounds of Nie and Schweighofer~\cite{NS07} to tight polynomial rates on concrete domains. On the hypercube $[-1,1]^n$, Baldi and Slot~\cite{BS24} proved that $(1 - x_1^2)(1 - x_2^2) + \varepsilon$---which admits a degree-$4$ Schm\"udgen certificate---requires Putinar degree $\Omega(\varepsilon^{-1/8})$. Taveira Blomenhofer et al.~\cite{TB26} sharpened this hypercube separation to the optimal $\Omega(\varepsilon^{-1/4})$~\cite[Theorem~2.12]{TB26} and established the $\Theta(1/k^4)$ worst-case convergence rate at certificate degree~$k$ under the linear independence constraint qualification (LICQ: active constraint gradients are linearly independent at every boundary point~\cite[Theorem~2.19]{TB26}; see also Tran and Toh~\cite{TT26}).
+
+They also recorded a conjecture of Baldi and Ko\v{c}vara~\cite[Remark~2.13]{TB26} asserting that $g_1 g_2 + \varepsilon$ requires Putinar degree $\Omega(\varepsilon^{-1/4})$ whenever $g_1$ and $g_2$ intersect transversally and generate an Archimedean quadratic module. This paper makes two contributions across the scalar and matrix settings (summarized visually in Figure~\ref{fig:before-after}, plotted quantitatively in Figure~\ref{fig:degree-bounds}, and tabulated in Table~\ref{tab:summary}):
+\begin{enumerate}
+  \item \emph{Direct elementary $\Omega(\varepsilon^{-1/4})$ scalar Putinar rates with explicit constants on the simplex and curved Euclidean lenses.} We introduce a short elementary primal argument using only univariate Chebyshev extrapolation, Markov's inequality, and Bernstein's inequality combined with a quadratic substitution ($y = t^2$ on the simplex, $s = \frac{1+t^2}{2}$ on the lens) that removes all dependence on the number of squares in the Putinar multipliers. On the standard $n$-simplex $\Delta_n$ ($n \ge 2$), the asymptotic $\Omega(\varepsilon^{-1/4})$ exponent can also be pulled back quadratically from the hypercube bound of~\cite[Theorem~2.12]{TB26} (Remark~\ref{rem:pullback}). Our direct elementary proof yields the explicit unconditional bound $D_{\mathrm{Put}}(x_1 x_2 + \varepsilon;\Delta_n) > \frac{1}{8}\varepsilon^{-1/4}$ for all $\varepsilon \in (0,1]$ (and $D_{\mathrm{Put}} = \infty$ at $\varepsilon = 0$), whereas Schm\"udgen, Krivine--Handelman, and unit-denominator Stengle certificates all have degree~$2$ (Theorem~\ref{thm:simplex-putinar}). On the curved non-polyhedral Euclidean two-ball lens $\mathcal{L}_n$ ($n \ge 2$), where no analogous polynomial pullback from $[-1,1]^2$ applies, the same corner mechanism proves $D_{\mathrm{Put}}(g_1 g_2 + \varepsilon;\mathcal{L}_n) > \frac{1}{17}\varepsilon^{-1/4}$ for all $\varepsilon \in (0,1]$ versus degree~$4$ for Schm\"udgen, Krivine--Handelman, and Stengle (Theorem~\ref{thm:euclidean-lens}), matching the LICQ upper exponent~\cite[Theorem~2.19]{TB26} and confirming a curved non-polyhedral case of Baldi and Ko\v{c}vara's conjecture.
+  \item \emph{Linear-degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen lower bounds on product spectrahedra.} Complementing Huang's fixed-constraint upper bounds~\cite{Hua25}, we prove a general degree-$1$ matrix square-root pullback (Lemma~\ref{lem:spectrahedral-pullback}) that transfers Grigoriev's linear degree lower bound for Tseitin parity on $3$-regular expanders~\cite{Gri01a} to $M$-fold products $\mathcal{X}^M$ of \emph{any} compact spectrahedron containing at least two distinct points. Taking the trace collapses any degree-$2R$ $m\times m$ Matrix-Putinar certificate with \emph{zero} degree inflation (ruling out $R < \frac{\eta}{9}M$) and any Full Matrix-Schm\"udgen certificate with at most a factor-$2$ degree inflation (ruling out $R < \frac{\eta}{18}M$). We instantiate this pullback on six canonical compact spectrahedra from control theory, spectral graph theory, quantum information, and operator theory (Theorem~\ref{thm:matrix-putinar}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Domain / Setting} & \textbf{Best Prior Result} & \textbf{This Paper} & \textbf{Lean~4} \\
+\midrule
+Scalar Putinar on standard simplex $\Delta_n$ ($n\ge 2$) &
+$\Omega(\varepsilon^{-1/8})$~\cite{BS24} and optimal $\Omega(\varepsilon^{-1/4})$~\cite{TB26} on hypercube $[-1,1]^2$ (implies $\Delta_n$ rate via pullback; Rem.~\ref{rem:pullback}) &
+$D_{\mathrm{Put}}(x_1 x_2+\varepsilon;\Delta_n) > \frac{1}{8}\varepsilon^{-1/4}$ ($\infty$ at $\varepsilon=0$) vs.\ deg~$2$ Schm\"udgen/Krivine/Stengle (Thm.~\ref{thm:simplex-putinar}) &
+Verified (unconditional) \\
+\addlinespace[3pt]
+Scalar Putinar on curved Euclidean lens $\mathcal{L}_n$ ($n\ge 2$) &
+Baldi--Ko\v{c}vara conjecture recorded in~\cite[Rem.~2.13]{TB26} &
+$D_{\mathrm{Put}}(g_1 g_2+\varepsilon;\mathcal{L}_n) > \frac{1}{17}\varepsilon^{-1/4}$ ($\infty$ at $\varepsilon=0$) vs.\ deg~$4$ Schm\"udgen/Krivine/Stengle (Thm.~\ref{thm:euclidean-lens}) &
+Hand-proved extension \\
+\addlinespace[3pt]
+Matrix-Putinar \& Full Matrix-Schm\"udgen on $\mathcal{X}^M$ &
+Existence~\cite{SH06}; fixed-constraint poly.\ upper bounds~\cite{Hua25} &
+Constructed positive cubic $F_A$ on $\mathcal{X}^M$ ($|\mathcal{X}|\ge 2$, fixed $\eta$-expander with $M$ edges) admits no deg-$2R$ Matrix-Putinar ($R<\frac{\eta}{9}M$) or Full Matrix-Schm\"udgen ($R<\frac{\eta}{18}M$); 6 domains (Thm.~\ref{thm:matrix-putinar}) &
+General + KYP, Riccati, Fiedler verified \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{Overview of main scalar and matrix Positivstellensatz lower bounds.}}
+\label{tab:summary}
+\end{table}
+
+\subsection{Statements of the Main Theorems}\label{subsec:statements}
+
+Let $K = \{x \in \R^n : g_1(x) \ge 0,\dots, g_q(x) \ge 0\}$ be a basic closed semialgebraic set, and let $\Sigma[x] := \{\sum_{\ell} p_\ell(x)^2 : p_\ell \in \R[x]\}$ denote the cone of scalar sums of squares of real polynomials (every element of $\Sigma[x]$ is manifestly nonnegative on $\R^n$). We recall the four standard degree-$D$ scalar positivity cones:
+\begin{itemize}
+  \item \emph{Putinar's quadratic module~\cite{Put93}:} $M_D(K) := \{\sigma_0 + \sum_{i=1}^q \sigma_i g_i : \sigma_j \in \Sigma[x],\ \deg(\sigma_0) \le D,\ \deg(\sigma_i g_i) \le D\}$;
+  \item \emph{Schm\"udgen's preordering~\cite{Sch91}:} $T_D(K) := \{\sum_{S \subseteq [q]} \sigma_S \prod_{i\in S} g_i : \sigma_S \in \Sigma[x],\ \deg(\sigma_S \prod_{i\in S} g_i) \le D\}$;
+  \item \emph{Krivine--Handelman's cone~\cite{Kri64,Han88}:} $K_D(K) := \{\sum c_\alpha \prod_{i=1}^q g_i^{\alpha_i} : c_\alpha \ge 0,\ \deg(\prod_{i=1}^q g_i^{\alpha_i}) \le D\}$;
+  \item \emph{Unit-denominator Stengle certificates~\cite{Ste74}:} $D_{\mathrm{Sten}}(f;K) := \inf\{D : \exists\, t_1 \in T_{D - \deg f}(K),\, t_2 \in T_D(K)\text{ with } f(1+t_1) = t_2\}$.
+\end{itemize}
+Denote the corresponding minimum certificate degrees by $D_{\mathrm{Put}}(f;K)$, $D_{\mathrm{Schm}}(f;K)$, $D_{\mathrm{Kriv}}(f;K)$, and $D_{\mathrm{Sten}}(f;K)$ (with $\inf\emptyset = \infty$). Let $\Delta_n := \{x \in \R^n : x_1 \ge 0,\dots,x_n \ge 0,\ 1 - \sum_{i=1}^n x_i \ge 0\}$ be the standard $n$-simplex (which satisfies LICQ at every boundary point), and for $n \ge 2$ define the \emph{$n$-dimensional Euclidean lens} (intersection of two unit balls centered at $\pm\frac{1}{2}e_1$):
+\[
+\mathcal{L}_n \;:=\; \Bigl\{x \in \R^n \;:\; g_1(x) := 1 - \bigl(x_1 - \tfrac{1}{2}\bigr)^2 - \sum_{i=2}^n x_i^2 \ge 0,\;\; g_2(x) := 1 - \bigl(x_1 + \tfrac{1}{2}\bigr)^2 - \sum_{i=2}^n x_i^2 \ge 0\Bigr\}.
+\]
+
+\needspace{7\baselineskip}
+\begin{theorem}[Archimedean LICQ Simplex Separation]\label{thm:simplex-putinar}
+For every $n \ge 2$, the Putinar quadratic module $M(\Delta_n)$ of the standard simplex $\Delta_n$ is explicitly Archimedean at degree~$3$ ($n - \|x\|_2^2 \in M_3(\Delta_n)$). For $f_\varepsilon(x) := x_1 x_2 + \varepsilon$, we have $D_{\mathrm{Kriv}}(f_\varepsilon;\Delta_n) = D_{\mathrm{Schm}}(f_\varepsilon;\Delta_n) = D_{\mathrm{Sten}}(f_\varepsilon;\Delta_n) = 2$ for every $\varepsilon \ge 0$, whereas $D_{\mathrm{Put}}(x_1 x_2;\Delta_n) = \infty$ and $D_{\mathrm{Put}}(x_1 x_2 + \varepsilon;\Delta_n) > \frac{1}{8\varepsilon^{1/4}}$ for every $\varepsilon \in (0, 1]$.
+\end{theorem}
+
+\begin{theorem}[Curved Non-Polyhedral Archimedean LICQ Lens Separation]\label{thm:euclidean-lens}
+For every integer $n \ge 2$, $M(\mathcal{L}_n)$ is explicitly Archimedean at degree~$2$ ($\frac{3}{4} - \|x\|_2^2 = \frac{1}{2}(g_1 + g_2) \in M_2(\mathcal{L}_n)$) and satisfies LICQ at every boundary point. For $f_\varepsilon(x) := g_1(x)g_2(x) + \varepsilon$:
+\begin{enumerate}
+  \item[\textup{(1)}] $D_{\mathrm{Kriv}}(f_\varepsilon;\mathcal{L}_n) = D_{\mathrm{Schm}}(f_\varepsilon;\mathcal{L}_n) = D_{\mathrm{Sten}}(f_\varepsilon;\mathcal{L}_n) = 4$ for every $\varepsilon \ge 0$;
+  \item[\textup{(2)}] $D_{\mathrm{Put}}(g_1 g_2;\mathcal{L}_n) = \infty$, and $D_{\mathrm{Put}}(g_1 g_2 + \varepsilon;\mathcal{L}_n) > \frac{1}{17\varepsilon^{1/4}}$ for every $\varepsilon \in (0, 1]$.
+\end{enumerate}
+\end{theorem}
+
+For matrix-valued certificates (defined in full in Section~\ref{sec:matrix-putinar}), write $\Sym_m(\R)_{++}$ for the cone of $m\times m$ real symmetric positive-definite matrices. A compact spectrahedron $\mathcal{X} = \{X \in \R^p : G_a(X) \succeq 0\ (a \in [q])\}$ is defined by affine-linear symmetric matrix inequalities; every compact spectrahedron containing at least two distinct points admits an affine-linear readout $t_{\mathcal{X}} : \mathcal{X} \to [-1,1]$ attaining $\pm 1$ on feasible endpoints $X^\pm \in \mathcal{X}$ (by normalizing any separating linear functional to $[-1,1]$).
+
+\begin{theorem}[Linear-Degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen Lower Bounds]\label{thm:matrix-putinar}
+Let $\mathcal{X}$ be any compact spectrahedron admitting an affine-linear readout $t_{\mathcal{X}} : \mathcal{X} \to [-1,1]$ with feasible endpoints $X^\pm \in \mathcal{X}$ attaining $t_{\mathcal{X}}(X^\pm) = \pm 1$. Let $G_{\mathrm{exp}} = (V,E)$ be any connected simple $3$-regular $\eta$-edge-expander on even $n = |V| \ge 4$ vertices ($\frac{\eta}{3} n > 4$, $M = \frac{3}{2}n$) with odd charge $\sigma : V \to \{0,1\}$, let $m \ge 1$, $\{A_v\}_{v\in V} \subset \Sym_m(\R)_{++}$ with $\lambda_{\min}(A_v) \ge \lambda_0 > 0$, and $\varepsilon > 0$. Then the degree-$3$ $m \times m$ matrix polynomial
+\[
+F_A(\mathbf{X}) \;:=\; \sum_{v \in V}\Bigl(1 - (-1)^{\sigma(v)}\prod_{e \ni v} t_{\mathcal{X}}(X_e)\Bigr) A_v
+\]
+satisfies $F_A(\mathbf{X}) \succeq 2\lambda_0 I_m$ on $\mathcal{X}^M$, yet admits no degree-$2R$ $m \times m$ Matrix-Putinar certificate of $F_A \succeq \varepsilon I_m$ for any $1 \le R < \frac{\eta}{6} n = \frac{\eta}{9} M$, and no degree-$2R$ Full Matrix-Schm\"udgen certificate (with arbitrary Kronecker inner multiplicities) for any $1 \le R < \frac{\eta}{12} n = \frac{\eta}{18} M$. In particular, this holds on:
+\begin{enumerate}
+  \item[\textup{(a)}] the Kalman--Yakubovich--Popov passive-control spectrahedron $\mathcal{K}_{\mathrm{KYP}}(A,B)$ ($d \ge 2, r \ge 1, A + A^\top \preceq -2\alpha I_d, \alpha > 0$, readout $t_{\mathrm{KYP}}(P,C,D) = 2D_{1,1} - 1$), the naturally compact discrete-time LQR algebraic Riccati spectrahedron $\mathcal{R}_{\mathrm{Ric}}(A,B,Q,R_0)$ ($d \ge 2, r \ge 1, \|A\|_2 < 1, Q, R_0 \succ 0$, readout $t_{\mathrm{Ric}}(P) = \frac{2}{\Tr(P_*)}\Tr(P) - 1$, where $P_* \succ 0$ is a symmetric positive-definite fixed point of the algebraic Riccati operator), and the Fiedler algebraic-connectivity spectrahedron $\mathcal{F}_{\mathrm{Fied},d}(\mu)$ ($d \ge 3, \mu \in (0, d-2]$, readout $t_{\mathrm{Fied}}(w) = 2w_{1,2} - 1$);
+  \item[\textup{(b)}] the Stein--Lyapunov stability spectrahedron $\mathcal{S}_{\mathrm{Lyap}}(A)$ ($d \ge 2$, $\rho(A) < 1$), the Quantum-Gaussian Heisenberg covariance spectrahedron $\mathcal{G}_{\mathrm{Heis},d}(E_0)$ ($d \ge 1, E_0 > 0$), and the Schur--Carath\'eodory--Fej\'er analytic-contraction spectrahedron $\mathcal{S}_{\mathrm{Schur},d}$ ($d \ge 1$), with explicit definitions and affine readouts in Section~\ref{sec:matrix-putinar}.
+\end{enumerate}
+\end{theorem}
+
+The rest of the paper is organized as follows. Section~\ref{sec:simplex} proves Theorem~\ref{thm:simplex-putinar} on the standard simplex. Section~\ref{sec:lens} adapts the same univariate corner mechanism to curved two-ball lenses, proving Theorem~\ref{thm:euclidean-lens}. Section~\ref{sec:matrix-putinar} establishes the degree-$1$ PSD square-root pullback (Lemma~\ref{lem:spectrahedral-pullback}) and verifies all six canonical spectrahedra of Theorem~\ref{thm:matrix-putinar}. Section~\ref{sec:discussion} highlights open problems at the boundary of these results.
+
+\section{Optimal Putinar Lower Bound on the Standard Simplex}\label{sec:simplex}
+
+Here we prove Theorem~\ref{thm:simplex-putinar}. Write $g_i := x_i$ ($i \in [n]$) and $g_{n+1} := 1 - \sum_{i=1}^n x_i$ for the defining inequalities of $\Delta_n$. Any proper subset of the constraint normals $\{e_1,\dots,e_n, -\mathbf{1}\}$ is linearly independent, so $\Delta_n$ satisfies LICQ at every boundary point.
+
+Before giving the proof, we recall the three classical univariate inequalities used in both Sections~\ref{sec:simplex} and~\ref{sec:lens}. For any univariate real polynomial $p$ of degree at most~$m$:
+\begin{itemize}
+  \item \emph{Markov's inequality~\cite{Mar89}:} $\|p'\|_{[a,b]} \le \frac{2m^2}{b-a}\|p\|_{[a,b]}$ (iterating gives $\|p''\|_{[a,b]} \le \frac{4m^4}{(b-a)^2}\|p\|_{[a,b]}$);
+  \item \emph{Bernstein's inequality~\cite{Ber12}:} $|p'(t)| \le \frac{m}{\sqrt{a^2 - t^2}}\|p\|_{[-a,a]}$ for every $t \in (-a,a)$;
+  \item \emph{Chebyshev extrapolation~\cite{Riv90}:} $|p(t)| \le \bigl|T_m\bigl(\frac{2t-(a+b)}{b-a}\bigr)\bigr|\|p\|_{[a,b]}$ for $t \notin (a,b)$, where $T_m$ is the degree-$m$ Chebyshev polynomial of the first kind (increasing on $[1,\infty)$).
+\end{itemize}
+In particular, for $z \in [1, 1 + \frac{1}{2r^2}]$ and $0 \le m \le r$, writing $z = \cosh\theta$ with $\theta \le \sqrt{2(z-1)} \le \frac{1}{r}$ gives $T_m(z) = \cosh(m\theta) \le \cosh(1) < 2$.
+
+The key step in both Sections~\ref{sec:simplex} and~\ref{sec:lens} is the following elementary self-bootstrapping derivative bound, which turns a square-root envelope near the endpoint $y = 0$ into a linear-in-$r$ slope bound independent of the number of squares in the Putinar multipliers.
+
+\begin{lemma}[Quadratic-Substitution Bernstein Bootstrap]\label{lem:bernstein-bootstrap}
+Let $r \ge 1$, and let $g \in \R[y]$ be a univariate polynomial of degree $\deg g \le r$ satisfying
+\[
+|g(y)| \;\le\; \alpha\sqrt{y} + \beta \quad \text{for all } y \in \bigl[0, \tfrac{1}{2}\bigr],
+\qquad\text{and}\qquad
+|g(0)| \;\le\; \gamma
+\]
+for constants $\alpha, \beta, \gamma \ge 0$. Then
+\[
+|g'(0)| \;\le\; 3r\bigl(\alpha + 8r(\beta + \gamma)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $a := \frac{1}{\sqrt{2}}$ and define the odd polynomial $H(t) := \frac{g(t^2) - g(0)}{t}$ on $[-a, a]$, so that $\deg H \le 2r - 1$, $H(0) = 0$, and $H'(0) = g'(0)$. Let $M := \|H\|_{[-a, a]}$. For every $|t| \le \frac{1}{2}$, Bernstein's inequality~\cite{Ber12} on $[-a, a]$ (where $\sqrt{a^2 - t^2} \ge \sqrt{\frac{1}{2} - \frac{1}{4}} = \frac{1}{2}$) yields
+\[
+|H'(t)| \;\le\; \frac{2r - 1}{\sqrt{a^2 - t^2}}\,M \;\le\; 4rM.
+\]
+If $M > 0$, then $H(0) = 0$ and the mean value theorem imply $|H(t)| \le 4rM|t| \le \frac{1}{2}M$ for all $|t| \le \frac{1}{8r} \le \frac{1}{8} < \frac{1}{2}$. Hence $M$ must be attained at some point $t_*$ with $|t_*| \in (\frac{1}{8r}, a]$, giving
+\[
+M \;=\; |H(t_*)| \;\le\; \frac{|g(t_*^2)| + |g(0)|}{|t_*|} \;\le\; \alpha + \frac{\beta + \gamma}{|t_*|} \;\le\; \alpha + 8r(\beta + \gamma)
+\]
+(which holds trivially if $M = 0$). Applying Bernstein's inequality once more at $t = 0$ (where $a^{-1} = \sqrt{2}$ and $2\sqrt{2} < 3$) gives $|g'(0)| = |H'(0)| \le (2r - 1)\sqrt{2}\,M \le 3r\bigl(\alpha + 8r(\beta + \gamma)\bigr)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simplex-putinar}]
+\emph{Step~1: Archimedean certificate and lower-degree cones.}
+For each $i \in [n]$, $1 - x_i = g_{n+1} + \sum_{j \neq i} g_j \in M_1(\Delta_n)$ and $1 + x_i = 1^2 + g_i \in M_1(\Delta_n)$, so
+\[
+1 - x_i^2 \;=\; \frac{1}{2}(1-x_i)^2(1+x_i) + \frac{1}{2}(1+x_i)^2(1-x_i) \;\in\; M_3(\Delta_n);
+\]
+summing over $i \in [n]$ yields $n - \|x\|_2^2 \in M_3(\Delta_n)$. Clearly $f_\varepsilon = \varepsilon \cdot 1^2 + g_1 g_2 \in K_2(\Delta_n) \subseteq T_2(\Delta_n)$ (and $f_\varepsilon(1 + 0) = f_\varepsilon \in T_2(\Delta_n)$), giving $D_{\mathrm{Kriv}} = D_{\mathrm{Schm}} = D_{\mathrm{Sten}} = 2$ for every $\varepsilon \ge 0$ (as $\deg(f_\varepsilon(1+t_1)) \ge \deg f_\varepsilon = 2$ since $1 + t_1 \ge 1$ on $\Delta_n$, hence $1 + t_1 \not\equiv 0$, ruling out degree $\le 1$).
+
+\smallskip\noindent\emph{Step~2: Exact non-representability at $\varepsilon = 0$.}
+Setting $x_3 = \dots = x_n = 0$ (write $x := x_1, y := x_2$) reduces any $M_D(\Delta_n)$ representation of $f_\varepsilon$ to
+\begin{equation}\label{eq:simplex-putinar}
+x y + \varepsilon \;=\; \sigma_0(x,y) + \sigma_1(x,y) x + \sigma_2(x,y) y + \sigma_3(x,y)(1 - x - y), \qquad \sigma_j \in \Sigma[x,y].
+\end{equation}
+At $\varepsilon = 0$, restricting~\eqref{eq:simplex-putinar} to $y = 0$, $x \in [0,1]$ forces $\sigma_0(x,0) = \sigma_1(x,0) = \sigma_3(x,0) \equiv 0$, so $y^2 \mid \sigma_0,\sigma_1,\sigma_3$; symmetrically $x^2 \mid \sigma_0,\sigma_2,\sigma_3$. Every right-hand side term vanishes to order $\ge 3$ at $(0,0)$ while the left-hand side $xy$ has order~$2$, proving $D_{\mathrm{Put}}(x_1 x_2; \Delta_n) = \infty$.
+
+\smallskip\noindent\emph{Step~3: Quantitative corner differentiation for $\varepsilon \in (0, 1]$.}
+Put $r := \lfloor D/2\rfloor \ge 1$ (since $D \ge \deg f_\varepsilon = 2$) and write $\sigma_0 = \sum q_\ell^2$, $\sigma_3 = \sum q_{3,\ell}^2$, $\sigma_1 = \sum s_\ell^2$, and $\sigma_2 = \sum \tilde{s}_\ell^2$ (each polynomial of degree $\le r$), collecting them into vector polynomials $\mathbf{q} := (q_\ell)_\ell$, $\mathbf{q}_3 := (q_{3,\ell})_\ell$, and $\mathbf{s} := (s_\ell)_\ell$; below $\mathbf{u}$ denotes an arbitrary unit vector of matching dimension. For $\delta := \frac{1}{16r^2}$, the Chebyshev extrapolation argument from $[\delta, \frac{1}{2}]$ to $0$ is $z_0 := \frac{1/2+\delta}{1/2-\delta} \le 1 + \frac{2}{7r^2} < 1 + \frac{1}{2r^2}$, so $T_m(z_0) < \cosh(1) < 2$ for all $0 \le m \le r$. We differentiate~\eqref{eq:simplex-putinar} via $\partial_{xy}$ at $(0,0)$ and bound each of the four terms in $1 = \partial_{xy}(xy + \varepsilon)|_{(0,0)}$:
+
+\begin{itemize}
+  \item \emph{Term 1 ($\sigma_0$):} On $y = 0$, $x \in [0,1]$ we have $\sigma_0(x,0) \le \varepsilon$ (and symmetrically on $x = 0$), so $\|\mathbf{q}(0,0)\|_2 \le \sqrt{\varepsilon}$ and Markov's inequality on $[0,1]$ gives $\|\partial_x\mathbf{q}\|_2, \|\partial_y\mathbf{q}\|_2 \le 2r^2\sqrt{\varepsilon}$ and $\|\partial_{xx}\mathbf{q}\|_2, \|\partial_{yy}\mathbf{q}\|_2 \le 4r^4\sqrt{\varepsilon}$ at $(0,0)$. Along the diagonal $x = y = t \in [0,\frac{1}{2}]$, $h(t) := \langle\mathbf{u}, \mathbf{q}(t,t)\rangle$ obeys $|h(t)| \le \sqrt{t^2 + \varepsilon} \le t + \sqrt{\varepsilon}$. Hence the degree-$\le (r-1)$ quotient $w(t) := (h(t)-h(0))/t$ satisfies $|w(t)| \le 1 + \frac{2\sqrt{\varepsilon}}{\delta} = 1 + 32r^2\sqrt{\varepsilon}$ on $[\delta, \frac{1}{2}]$. Chebyshev extrapolation ($T_{r-1}(z_0) < 2$) extends this bound to $\|w\|_{[0,1/2]} \le 2(1 + 32r^2\sqrt{\varepsilon})$, and Markov's inequality on $[0,\frac{1}{2}]$ yields
+  \[
+  |h''(0)| \;=\; 2|w'(0)| \;\le\; 16r^2(1 + 32r^2\sqrt{\varepsilon}).
+  \]
+  Since $h''(0) = \langle\mathbf{u}, (\partial_{xx} + 2\partial_{xy} + \partial_{yy})\mathbf{q}(0,0)\rangle$, the triangle inequality gives $\|\partial_{xy}\mathbf{q}(0,0)\|_2 \le 8r^2 + 260r^4\sqrt{\varepsilon}$. Expanding $\partial_{xy}\sigma_0 = 2\langle\mathbf{q}, \partial_{xy}\mathbf{q}\rangle + 2\langle\partial_x\mathbf{q}, \partial_y\mathbf{q}\rangle$ at $(0,0)$ yields
+  \[
+  |\partial_{xy}\sigma_0(0,0)| \;\le\; 16r^2\sqrt{\varepsilon} + 528r^4\varepsilon.
+  \]
+
+  \item \emph{Term 2 ($\sigma_3(1-x-y)$):} At $(0,0)$, $1 - x - y = 1$ gives $\sigma_3(0,0) \le \varepsilon$ and $\|\mathbf{q}_3(0,0)\|_2 \le \sqrt{\varepsilon}$. On $[0,\frac{1}{2}]\times\{0\}$, $1-x \ge \frac{1}{2}$ gives $\sigma_3(x,0) \le 2\varepsilon$, so Markov on $[0,\frac{1}{2}]$ yields $\|\partial_x\mathbf{q}_3\|_2, \|\partial_y\mathbf{q}_3\|_2 \le 4r^2\sqrt{2\varepsilon}$ and $\|\partial_{xx}\mathbf{q}_3\|_2, \|\partial_{yy}\mathbf{q}_3\|_2 \le 16r^4\sqrt{2\varepsilon}$ at $(0,0)$, whence $|\partial_x\sigma_3(0,0)|, |\partial_y\sigma_3(0,0)| \le 8\sqrt{2}\,r^2\varepsilon$. Along the diagonal $t \in [0,\frac{1}{4}]$ (where $1 - 2t \ge \frac{1}{2}$), $h_3(t) := \langle\mathbf{u}, \mathbf{q}_3(t,t)\rangle$ obeys $|h_3(t)| \le \sqrt{2}(t + \sqrt{\varepsilon})$. Applying the same Chebyshev--Markov step to $w_3(t) := (h_3(t) - h_3(0))/t$ on $[\delta_3, \frac{1}{4}]$ with $\delta_3 := \frac{1}{32r^2}$ (identical argument $z_0$) gives $|w_3(t)| \le \sqrt{2} + 32(\sqrt{2}+1)r^2\sqrt{\varepsilon}$ on $[\delta_3,\frac{1}{4}]$ and
+  \[
+  |h_3''(0)| \;=\; 2|w_3'(0)| \;\le\; 32r^2\bigl(\sqrt{2} + 32(\sqrt{2}+1)r^2\sqrt{\varepsilon}\bigr),
+  \]
+  hence $|\partial_{xy}\sigma_3(0,0)| \le 32\sqrt{2}\,r^2\sqrt{\varepsilon} + \bigl(1024(\sqrt{2}+1) + 32\sqrt{2} + 64\bigr)r^4\varepsilon < 46r^2\sqrt{\varepsilon} + 2582r^4\varepsilon$. Combining $\partial_{xy}(\sigma_3(1-x-y))|_{(0,0)} = \partial_{xy}\sigma_3 - \partial_x\sigma_3 - \partial_y\sigma_3$ with $16\sqrt{2}\,r^2\varepsilon < 23 r^4\varepsilon$ ($r \ge 1$) yields
+  \[
+  \bigl|\partial_{xy}\bigl(\sigma_3(1-x-y)\bigr)(0,0)\bigr| \;\le\; 46r^2\sqrt{\varepsilon} + 2605r^4\varepsilon.
+  \]
+
+  \item \emph{Terms 3 \& 4 ($\sigma_1 x$ and $\sigma_2 y$):} Applying $\partial_x$ to~\eqref{eq:simplex-putinar} at $(0,0)$ gives $\sigma_1(0,0) = \sigma_3(0,0) - \partial_x\sigma_0(0,0) - \partial_x\sigma_3(0,0) \le (1 + 4r^2 + 8\sqrt{2}\,r^2)\varepsilon \le 17r^2\varepsilon$, so $\|\mathbf{s}(0,0)\|_2 = \sqrt{\sigma_1(0,0)} \le 5r\sqrt{\varepsilon}$. Next, for every $y \in [0,\frac{1}{2}]$ and $x \in [\delta,\frac{1}{2}]$ (so $(x,y) \in \Delta_2$), dividing $xy + \varepsilon \ge x\sigma_1(x,y)$ by $x \ge \delta$ gives $\sigma_1(x,y) \le y + 16r^2\varepsilon$ and hence $|\langle\mathbf{u},\mathbf{s}(x,y)\rangle| \le \sqrt{y} + 4r\sqrt{\varepsilon}$. Chebyshev extrapolation in~$x$ from $[\delta, \frac{1}{2}]$ to $x = 0$ ($T_r(z_0) < 2$) yields the boundary envelope for the univariate polynomial $g(y) := \langle\mathbf{u},\mathbf{s}(0,y)\rangle$:
+  \[
+  |g(y)| \;\le\; 2\sqrt{y} + 8r\sqrt{\varepsilon} \qquad \text{for all } y \in \bigl[0,\tfrac{1}{2}\bigr],
+  \]
+  together with $|g(0)| \le 5r\sqrt{\varepsilon}$. Applying Lemma~\ref{lem:bernstein-bootstrap} with $\alpha = 2$, $\beta = 8r\sqrt{\varepsilon}$, and $\gamma = 5r\sqrt{\varepsilon}$ directly gives
+  \[
+  |g'(0)| \;\le\; 3r\bigl(2 + 8r \cdot 13r\sqrt{\varepsilon}\bigr) \;=\; 6r + 312r^3\sqrt{\varepsilon}.
+  \]
+  Since $\mathbf{u}$ is arbitrary, $\|\partial_y\mathbf{s}(0,0)\|_2 \le 6r + 312r^3\sqrt{\varepsilon}$, whence
+  \[
+  \bigl|\partial_{xy}(\sigma_1 x)(0,0)\bigr| \;=\; \bigl|\partial_y\sigma_1(0,0)\bigr| \;=\; 2\bigl|\langle\mathbf{s}(0,0),\partial_y\mathbf{s}(0,0)\rangle\bigr| \;\le\; 60r^2\sqrt{\varepsilon} + 3120r^4\varepsilon,
+  \]
+  and symmetrically for $\sigma_2 y$.
+\end{itemize}
+Summing all four bounds yields $1 \le 182 r^2\sqrt{\varepsilon} + 9373 r^4\varepsilon$. Setting $u := r^2\sqrt{\varepsilon}$, evaluating at $u = \frac{1}{250}$ gives $0.728 + 0.149968 = 0.877968 < 1$, forcing $r^2\sqrt{\varepsilon} > \frac{1}{250}$ and therefore $D \ge 2r > \frac{2}{\sqrt{250}\,\varepsilon^{1/4}} > \frac{1}{8\varepsilon^{1/4}}$.
+\end{proof}
+
+\begin{remark}[Relation to the Hypercube Bound via Quadratic Pullback]\label{rem:pullback}
+The asymptotic rate $D_{\mathrm{Put}}(x_1 x_2 + \varepsilon; \Delta_n) = \Omega(\varepsilon^{-1/4})$ can also be deduced qualitatively from the hypercube bound of Taveira Blomenhofer et al.~\cite[Theorem~2.12]{TB26}: the quadratic map $\Psi(u,v) := \bigl(\frac{1-u^2}{2}, \frac{1-v^2}{2}, 0,\dots,0\bigr)$ sends $[-1,1]^2$ into $\Delta_n$, pulls back each simplex constraint into $M_2([-1,1]^2)$ (since $1 - x_1 - x_2 \mapsto \frac{1}{2}(u^2 + v^2) \in \Sigma_2[u,v]$), and pulls back $x_1 x_2 + \varepsilon$ to $\frac{1}{4}\bigl((1-u^2)(1-v^2) + 4\varepsilon\bigr)$, sending $M_D(\Delta_n)$ into $M_{2D}([-1,1]^2)$. By contrast, our direct proof above uses only elementary univariate polynomial inequalities (no orthogonal-polynomial Sobolev duality), yields the explicit unconditional constant $\frac{1}{8}$ formalized in Lean~4, and transfers directly in Section~\ref{sec:lens} to the curved non-polyhedral Euclidean lens $\mathcal{L}_n$, where no polynomial pullback $\Psi : [-1,1]^2 \to \mathcal{L}_2$ matching $g_1(\Psi) = c_1(1-u^2)$ and $g_2(\Psi) = c_2(1-v^2)$ ($c_1, c_2 > 0$) exists (the resulting degree-$4$ homogeneous part of $y^2 = \frac{3}{4} - \frac{g_1+g_2}{2} - (\frac{g_1-g_2}{2})^2$ is $-\frac{1}{4}(c_2 v^2 - c_1 u^2)^2$, which takes negative values and cannot be a polynomial square).
+\end{remark}
+
+\section{Curved Non-Polyhedral Euclidean Lenses}\label{sec:lens}
+
+We now show that the corner mechanism of Section~\ref{sec:simplex} does not rely on flat faces: replacing coordinate lines by level circles $g_2 = c$ and substituting $s = \frac{1+t^2}{2}$ along the boundary arc proves Theorem~\ref{thm:euclidean-lens} (Figure~\ref{fig:corner-geometry}), confirming a curved non-polyhedral case of Baldi and Ko\v{c}vara's conjecture~\cite[Remark~2.13]{TB26}.
+
+\input{fig3_corner_geometry.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:euclidean-lens}]
+(1) Directly $\frac{1}{2}(g_1 + g_2) = \frac{3}{4} - \|x\|_2^2 \in M_2(\mathcal{L}_n)$. Writing $x' := (x_2,\dots,x_n)$, on the ridge $\{g_1 = g_2 = 0\} = \{x_1 = 0,\ \|x'\|_2^2 = \frac{3}{4}\}$, $\nabla g_1(x) = (1, -2x')$ and $\nabla g_2(x) = (-1, -2x')$ are linearly independent (and $\|\nabla g_j\| = 2 > 0$ where only one $g_j$ vanishes). Since $f_\varepsilon = \varepsilon + g_1 g_2 \in K_4(\mathcal{L}_n) \subseteq T_4(\mathcal{L}_n)$ and $\deg(f_\varepsilon(1 + t_1)) \ge \deg(f_\varepsilon) = 4$ (as $1 + t_1 \ge 1$ on $\mathcal{L}_n$), $D_{\mathrm{Kriv}} = D_{\mathrm{Schm}} = D_{\mathrm{Sten}} = 4$.
+
+(2) Restrict to $x_3 = \dots = x_n = 0$ ($x := x_1, y := x_2$), writing $\Sigma_k[x,y]$ for the cone of sums of squares of degree at most~$k$; then $g_1 g_2 + \varepsilon = \sigma_0 + \sigma_1 g_1 + \sigma_2 g_2$ with $g_1 = \frac{3}{4} + x - x^2 - y^2$, $g_2 = \frac{3}{4} - x - x^2 - y^2$, $\sigma_0 \in \Sigma_D[x,y]$, and $\sigma_1,\sigma_2 \in \Sigma_{D-2}[x,y]$. At $\varepsilon = 0$: on the left boundary arc $\Gamma_1 := \{g_1 = 0,\, x \le 0\}$ ($g_2 = -2x \ge 0$), $\sigma_0 = \sigma_2 = 0$; reducing any polynomial $q$ whose square appears in $\sigma_0$ or $\sigma_2$ modulo $g_1$ to $a(x) + y b(x)$ gives $a(x)^2 - (1 - (x-\frac{1}{2})^2)b(x)^2 \equiv 0$, forcing $a \equiv b \equiv 0$ since $1 - (x-\frac{1}{2})^2$ is squarefree, hence $g_1^2 \mid \sigma_0, \sigma_2$. Symmetrically, on the right boundary arc $\Gamma_2 := \{g_2 = 0,\, x \ge 0\}$ we obtain $g_2^2 \mid \sigma_0, \sigma_1$ (and since $g_1, g_2$ are coprime, $g_1^2 g_2^2 \mid \sigma_0$). At the ridge point $p_0 := (0, \frac{\sqrt{3}}{2})$, every right-hand side term vanishes to order $\ge 3$ while $g_1 g_2$ vanishes to order~$2$, proving $D_{\mathrm{Put}}(g_1 g_2; \mathcal{L}_n) = \infty$.
+
+For $\varepsilon \in (0, 1]$, put $r := \lfloor D/2\rfloor \ge 2$ (since $D \ge \deg(g_1 g_2) = 4$). Averaging over the Klein four-group $(x,y) \mapsto (\pm x, \pm y)$ makes $\sigma_0$ even in both $x$ and $y$, $\sigma_1$ even in $y$, and $\sigma_2(x,y) = \sigma_1(-x,y)$. As in Section~\ref{sec:simplex}, write $\sigma_0 = \sum q_\ell^2$ ($\deg q_\ell \le r$) and $\sigma_1 = \sum s_\ell^2$ ($\deg s_\ell \le r-1$) with vector polynomials $\mathbf{q} := (q_\ell)_\ell$, $\mathbf{s} := (s_\ell)_\ell$, and let $\mathbf{u}$ denote an arbitrary unit vector of matching dimension. Set tangent derivatives $D_1 := \partial_x + \frac{1}{\sqrt{3}}\partial_y$ ($D_1 g_1(p_0) = 0, D_1 g_2(p_0) = -2$) and $D_2 := -\partial_x + \frac{1}{\sqrt{3}}\partial_y$ ($D_2 g_2(p_0) = 0, D_2 g_1(p_0) = -2$), so $D_1 D_2 = \frac{1}{3}\partial_{yy} - \partial_{xx}$ and $D_1 D_2 g_1(p_0) = \frac{4}{3}$. Applying $D_1 D_2$ at $p_0$ gives
+\[
+4 \;=\; D_1 D_2\sigma_0(p_0) - 4(D_1\sigma_1)(p_0) + \frac{8}{3}\sigma_1(p_0).
+\]
+Recall $T_m(z) < \cosh(1) < 2$ for $0 \le m \le r$ and $1 \le z \le z_0 := 1 + \frac{1}{2r^2}$~\cite{Riv90}.
+\begin{itemize}
+  \item \emph{Arc $\Gamma_1$ for $\sigma_0$:} Parameterize $\Gamma_1$ by $\gamma(\theta) := (\frac{1}{2} - \cos\theta, \sin\theta)$ for $\theta \in [-\frac{\pi}{3}, \frac{\pi}{3}]$, so $\gamma(\frac{\pi}{3}) = p_0$, $\gamma'(\frac{\pi}{3}) = (\frac{\sqrt{3}}{2}, \frac{1}{2}) = \frac{\sqrt{3}}{2}D_1$, and $\gamma''(\frac{\pi}{3}) = (\frac{1}{2}, -\frac{\sqrt{3}}{2}) = -\frac{1}{2}D_1 - D_2$. For any unit $\mathbf{u}$, separate $T(\theta) := \langle\mathbf{u},\mathbf{q}(\gamma(\theta))\rangle$ into its even and odd parts under $\theta \mapsto -\theta$:
+  \[
+  T(\theta) \;=\; A(\cos\theta) + \sin\theta\,B(\cos\theta), \qquad \deg A \le r,\ \deg B \le r-1.
+  \]
+  Because $|T(\pm\theta)| \le \sqrt{\varepsilon}$ on $\Gamma_1$ and $\sin\theta = \sqrt{1-s^2} \ge \frac{\sqrt{7}}{4} > \frac{1}{2}$ for $s = \cos\theta \in [\frac{1}{2}, \frac{3}{4}]$, averaging and differencing $T(\theta)$ with $T(-\theta)$ yield $|A(s)| \le \sqrt{\varepsilon}$ and $|B(s)| \le 2\sqrt{\varepsilon}$ on $[\frac{1}{2}, \frac{3}{4}]$. Applying Markov's inequality on $[\frac{1}{2}, \frac{3}{4}]$ (length $\frac{1}{4}$)~\cite{Mar89} bounds $|A'(\frac{1}{2})| \le 8r^2\sqrt{\varepsilon}$, $|A''(\frac{1}{2})| \le 64r^4\sqrt{\varepsilon}$, $|B'(\frac{1}{2})| \le 16r^2\sqrt{\varepsilon}$, and $|B''(\frac{1}{2})| \le 128r^4\sqrt{\varepsilon}$. Substituting into $T'(\theta) = -\sin\theta\,A'(\cos\theta) + \cos\theta\,B(\cos\theta) - \sin^2\theta\,B'(\cos\theta)$ and $T''(\theta) = -\cos\theta\,A' + \sin^2\theta\,A'' - \sin\theta\,B - 3\sin\theta\cos\theta\,B' + \sin^3\theta\,B''$ at $\theta = \frac{\pi}{3}$ (using $r \ge 2$) gives $|T'(\frac{\pi}{3})| \le 21 r^2\sqrt{\varepsilon}$ and $|T''(\frac{\pi}{3})| \le 140 r^4\sqrt{\varepsilon}$. By the chain rule along $\gamma$ at $\theta = \frac{\pi}{3}$ (since $\gamma'(\frac{\pi}{3}) = \frac{\sqrt{3}}{2}D_1$ and $\gamma''(\frac{\pi}{3}) = -\frac{1}{2}D_1 - D_2$),
+  \[
+  T'\bigl(\tfrac{\pi}{3}\bigr) \;=\; \frac{\sqrt{3}}{2}\langle\mathbf{u}, D_1\mathbf{q}(p_0)\rangle,
+  \qquad
+  T''\bigl(\tfrac{\pi}{3}\bigr) \;=\; \frac{3}{4}\langle\mathbf{u}, D_1^2\mathbf{q}(p_0)\rangle - \frac{1}{2}\langle\mathbf{u}, D_1\mathbf{q}(p_0)\rangle - \langle\mathbf{u}, D_2\mathbf{q}(p_0)\rangle.
+  \]
+  Inverting the first identity gives $\|D_1\mathbf{q}(p_0)\|_2 \le \frac{2}{\sqrt{3}}\cdot 21 r^2\sqrt{\varepsilon} < 25 r^2\sqrt{\varepsilon}$ (and symmetrically for $D_2\mathbf{q}(p_0)$ on $\Gamma_2$); substituting both first-derivative bounds into the second identity and using $r \ge 2$ ($r^2 \le \frac{1}{4}r^4$) gives $\|D_1^2\mathbf{q}(p_0)\|_2 \le \frac{4}{3}(140 + \frac{3}{2}\cdot\frac{25}{4}) r^4\sqrt{\varepsilon} < 204 r^4\sqrt{\varepsilon}$ (and symmetrically for $D_2^2\mathbf{q}(p_0)$), i.e.,
+  \[
+  \|D_1\mathbf{q}(p_0)\|_2,\; \|D_2\mathbf{q}(p_0)\|_2 \;\le\; 25 r^2\sqrt{\varepsilon},
+  \qquad
+  \|D_1^2\mathbf{q}(p_0)\|_2,\; \|D_2^2\mathbf{q}(p_0)\|_2 \;\le\; 204 r^4\sqrt{\varepsilon}.
+  \]
+
+  \item \emph{Vertical axis $x = 0$:} Along $y = \frac{\sqrt{3}}{2} - t$ ($t \in [0, \frac{1}{2}]$), $g_1 = g_2 = t(\sqrt{3}-t) \le 2t$, so $h(t) := \langle\mathbf{u}, \mathbf{q}(0, \frac{\sqrt{3}}{2}-t)\rangle$ obeys $|h(t)| \le 2t + \sqrt{\varepsilon}$. Applying Chebyshev extrapolation from $[\frac{1}{16r^2}, \frac{1}{2}]$ and Markov's inequality on $[0,\frac{1}{2}]$ to $w(t) := (h(t) - h(0))/t$ yields $\|\partial_{yy}\mathbf{q}(p_0)\|_2 \le 32 r^2 + 512 r^4\sqrt{\varepsilon}$. By the identity $D_1 D_2 = \frac{2}{3}\partial_{yy} - \frac{1}{2}(D_1^2 + D_2^2)$, we obtain $\|D_1 D_2\mathbf{q}(p_0)\|_2 \le 22 r^2 + 546 r^4\sqrt{\varepsilon}$ and therefore
+  \[
+  |D_1 D_2\sigma_0(p_0)| \;\le\; 44 r^2\sqrt{\varepsilon} + 2342 r^4\varepsilon.
+  \]
+
+  \item \emph{Level circles $g_2 = c$ for $\sigma_1$ (extrapolation to $\Gamma_1$):} Applying $D_2$ at $p_0$ gives $0 = D_2\sigma_0(p_0) - 2\sigma_1(p_0)$, so $\sigma_1(p_0) \le 25 r^2\varepsilon$, $\|\mathbf{s}(p_0)\|_2 = \sqrt{\sigma_1(p_0)} \le 5r\sqrt{\varepsilon}$, and $\frac{8}{3}\sigma_1(p_0) \le 67 r^2\sqrt{\varepsilon}$ (as $\varepsilon \le \sqrt{\varepsilon}$ on $(0,1]$). For any $c \in [0, \frac{1}{2}]$, parameterize the level circle $g_2 = c$ by $(-\frac{1}{2} + R_c\cos\phi, R_c\sin\phi)$ with $R_c := \sqrt{1-c}$ and $s_*(c) := \frac{R_c}{2}$, along which $g_1 = 2R_c(\cos\phi - s_*(c))$. On the arc $\cos\phi \in [s_*(c) + \frac{1}{32r^2}, \frac{3}{4}]$, we have $g_1 \ge \frac{1}{16\sqrt{2}\,r^2}$, hence $\sigma_1 \le c + 16\sqrt{2}\,r^2\varepsilon$ and $|\langle\mathbf{u},\mathbf{s}\rangle| \le \sqrt{c} + 5r\sqrt{\varepsilon}$. Splitting $\langle\mathbf{u},\mathbf{s}\rangle = A_c(\cos\phi) + \sin\phi\,B_c(\cos\phi)$ under $\phi \mapsto -\phi$ (where $|\sin\phi| \ge \frac{\sqrt{7}}{4}$ on the arc and $|\sin\phi_*| \le \sqrt{7/8}$ at $\cos\phi_* = s_*(c)$) and applying Chebyshev extrapolation from $[s_*(c) + \frac{1}{32r^2}, \frac{3}{4}]$ (length $\ge \frac{31}{128}$, argument $z \le 1 + \frac{8}{31r^2} < z_0$) to $s_*(c)$ yields
+  \[
+  \bigl|\langle\mathbf{u},\mathbf{s}(\gamma(\pm\theta))\rangle\bigr| \;\le\; \bigl(2 + 2\sqrt{2}\bigr)\bigl(\sqrt{c} + 5r\sqrt{\varepsilon}\bigr) \;<\; 6\bigl(\sqrt{c} + 5r\sqrt{\varepsilon}\bigr)
+  \]
+  at $2\cos\theta - 1 = c$.
+
+  \item \emph{Bootstrap along $\Gamma_1$ via Lemma~\ref{lem:bernstein-bootstrap}:} Split $\langle\mathbf{u},\mathbf{s}(\gamma(\theta))\rangle = \widetilde{A}(s) + \sqrt{1-s^2}\,\widetilde{B}(s)$ on $s = \cos\theta \in [\frac{1}{2}, \frac{3}{4}]$, where $c = 2s - 1$. By $y$-evenness of $\sigma_1$, $\sigma_1(\gamma(-\frac{\pi}{3})) = \sigma_1(p_0)$, so $|\widetilde{A}(\frac{1}{2})| \le 5r\sqrt{\varepsilon}$ and $|\widetilde{B}(\frac{1}{2})| \le \frac{10}{\sqrt{3}}\,r\sqrt{\varepsilon} < 6r\sqrt{\varepsilon}$. Re-centering via $s = \frac{1+y}{2}$ ($y = c \in [0, \frac{1}{2}]$), the degree-$\le (r-1)$ polynomials $g_A(y) := \widetilde{A}(\frac{1+y}{2})$ and $g_B(y) := \widetilde{B}(\frac{1+y}{2})$ obey $|g_A(y)| \le 6\sqrt{y} + 30r\sqrt{\varepsilon}$ and $|g_B(y)| \le 12\sqrt{y} + 60r\sqrt{\varepsilon}$. Applying Lemma~\ref{lem:bernstein-bootstrap} directly to $g_A$ ($\alpha = 6, \beta = 30r\sqrt{\varepsilon}, \gamma = 5r\sqrt{\varepsilon}$) and $g_B$ ($\alpha = 12, \beta = 60r\sqrt{\varepsilon}, \gamma = 6r\sqrt{\varepsilon}$), and using $\widetilde{A}'(\frac{1}{2}) = 2g_A'(0)$ and $\widetilde{B}'(\frac{1}{2}) = 2g_B'(0)$, gives
+  \[
+  \bigl|\widetilde{A}'\bigl(\tfrac{1}{2}\bigr)\bigr| \;\le\; 36r + 1680 r^3\sqrt{\varepsilon},
+  \qquad
+  \bigl|\widetilde{B}'\bigl(\tfrac{1}{2}\bigr)\bigr| \;\le\; 72r + 3168 r^3\sqrt{\varepsilon}.
+  \]
+  Substituting into $D_1\langle\mathbf{u},\mathbf{s}\rangle(p_0) = -\widetilde{A}'(\frac{1}{2}) + \frac{1}{\sqrt{3}}\widetilde{B}(\frac{1}{2}) - \frac{\sqrt{3}}{2}\widetilde{B}'(\frac{1}{2})$ (using $r \ge 2$ to fold $\frac{6}{\sqrt{3}}r\sqrt{\varepsilon} \le \frac{\sqrt{3}}{2}r^3\sqrt{\varepsilon}$) gives $\|D_1\mathbf{s}(p_0)\|_2 \le 100r + 4428 r^3\sqrt{\varepsilon}$ and thus
+  \[
+  \bigl|4(D_1\sigma_1)(p_0)\bigr| \;\le\; 4000 r^2\sqrt{\varepsilon} + 177120 r^4\varepsilon.
+  \]
+\end{itemize}
+Summing gives $4 \le 4111 r^2\sqrt{\varepsilon} + 179462 r^4\varepsilon$, i.e., $1 \le 1028 \tau + 44866 \tau^2$ for $\tau := r^2\sqrt{\varepsilon}$. At $\tau = \frac{1}{1100}$, the right-hand side is $< 0.9717 < 1$, forcing $r^2\sqrt{\varepsilon} > \frac{1}{1100}$ and $D \ge 2r > \frac{2}{\sqrt{1100}\,\varepsilon^{1/4}} > \frac{1}{17\varepsilon^{1/4}}$.
+\end{proof}
+
+\section{\texorpdfstring{Degree-$1$}{Degree-1} PSD Pullback and Matrix Positivstellensatz Lower Bounds}\label{sec:matrix-putinar}
+
+We now turn to matrix-valued Positivstellensatz certificates on $M$-fold products of compact spectrahedra (Figure~\ref{fig:matrix-pullback}). Write $\Sym_m(\R)_{++}$ (resp.\ $\Sym_d(\R)_+$) for the cone of $m \times m$ real symmetric positive-definite (resp.\ $d \times d$ positive-semidefinite) matrices. A graph $G_{\mathrm{exp}} = (V,E)$ is an (unnormalized) \emph{$\eta$-edge-expander} if $|\partial(S)| \ge \eta|S|$ for every $S \subseteq V$ with $|S| \le |V|/2$ (where $\partial(S)$ is the set of edges crossing between $S$ and $V \setminus S$), and an \emph{odd charge} is a map $\sigma : V \to \{0,1\}$ with $\sum_{v \in V}\sigma(v) \equiv 1 \pmod 2$. Infinite families of connected simple $3$-regular $\eta$-edge-expanders on even $n$ vertices with a fixed constant $\eta > 0$ exist (see~\cite{Gri01a}), so the degree barriers below scale linearly as $\Omega(M)$ for every $\varepsilon > 0$ (in particular, for every strictly feasible margin $\varepsilon \in (0, 2\lambda_0)$).
+
+\input{fig4_matrix_pullback.tex}
+
+Let $\mathcal{X} = \{X \in \R^p : G_a(X) \succeq 0\ (a \in [q])\}$ be a compact spectrahedron defined by affine-linear symmetric matrix inequalities $G_a(X) \in \Sym_{k_a}(\R)$ (including scalar linear inequalities as $k_a = 1$, and affine equality constraints as pairs of opposite scalar inequalities). On $\mathcal{X}^M$, for an integer $R \ge 1$, a \emph{degree-$2R$ $m \times m$ Matrix-Putinar certificate}~\cite{Put93,SH06} (see Huang~\cite{Hua25} for complementary polynomial degree upper bounds for fixed Archimedean matrix constraints) of $F(\mathbf{X}) \succeq \varepsilon I_m$ is an identity
+\[
+F(\mathbf{X}) - \varepsilon I_m \;=\; \sum_\ell W_{0,\ell}(\mathbf{X})^\top W_{0,\ell}(\mathbf{X}) + \sum_{e=1}^M \sum_{a=1}^q \sum_\ell W_{e,a,\ell}(\mathbf{X})^\top \bigl(G_a(X_e) \otimes I_{r_{e,a,\ell}}\bigr) W_{e,a,\ell}(\mathbf{X})
+\]
+with matrix polynomials $W_{0,\ell}(\mathbf{X}) \in \R^{r_{0,\ell}\times m}[\mathbf{X}]$ ($r_{0,\ell} \ge 1$) of degree $\le R$ and $W_{e,a,\ell}(\mathbf{X}) \in \R^{(k_a r_{e,a,\ell})\times m}[\mathbf{X}]$ ($r_{e,a,\ell} \ge 1$) of degree $\le R - 1$ (since $\deg G_a = 1$, $2\deg W + 1 \le 2R \implies \deg W \le R - 1$). A \emph{degree-$2R$ Full Matrix-Schm\"udgen certificate}~\cite{Sch91,SH06} additionally allows arbitrary finite Kronecker products $\bigotimes_{j=1}^k G_{a_j}(X_{e_j}) \otimes I_r$ ($r \ge 1$) conjugated by $W \in \R^{(r\prod_{j=1}^k k_{a_j})\times m}[\mathbf{X}]$ with $2\deg W + k \le 2R$.
+
+\begin{lemma}[General Spectrahedral Degree-$1$ PSD Pullback]\label{lem:spectrahedral-pullback}
+Suppose a compact spectrahedron $\mathcal{X} = \{X : G_a(X) \succeq 0\ (a \in [q])\}$ admits an affine-linear readout $t_{\mathcal{X}} : \mathcal{X} \to [-1, 1]$ and two feasible points $X^+, X^- \in \mathcal{X}$ with $t_{\mathcal{X}}(X^\pm) = \pm 1$ (which holds for every compact spectrahedron containing at least two distinct points, by normalizing any separating linear functional to $[-1,1]$). Let $G_{\mathrm{exp}} = (V,E)$ be any connected simple $3$-regular $\eta$-edge-expander on even $n = |V| \ge 4$ vertices ($\frac{\eta}{3}n > 4$, $M = \frac{3}{2}n$) with odd charge $\sigma$, let $m \ge 1$, $\{A_v\}_{v\in V} \subset \Sym_m(\R)_{++}$ ($\lambda_{\min}(A_v) \ge \lambda_0 > 0$), and $\varepsilon > 0$. Then $F_A(\mathbf{X}) := \sum_{v\in V}(1 - (-1)^{\sigma(v)}\prod_{e\ni v} t_{\mathcal{X}}(X_e)) A_v$ satisfies:
+\begin{enumerate}
+  \item[\textup{(1)}] $F_A(\mathbf{X}) \succeq 2\lambda_0 I_m$ for all $\mathbf{X} \in \mathcal{X}^M$;
+  \item[\textup{(2)}] no degree-$2R$ $m \times m$ Matrix-Putinar certificate of $F_A \succeq \varepsilon I_m$ exists on $\mathcal{X}^M$ for $1 \le R < \frac{\eta}{6}n$;
+  \item[\textup{(3)}] no degree-$2R$ Full Matrix-Schm\"udgen certificate of $F_A \succeq \varepsilon I_m$ exists on $\mathcal{X}^M$ for $1 \le R < \frac{\eta}{12}n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For any unit $u \in \R^m$, $u^\top F_A(\mathbf{X}) u$ is multilinear in $t_e = t_{\mathcal{X}}(X_e) \in [-1,1]$, so its minimum is attained at a corner $t \in \{\pm 1\}^M$. Since $\prod_{v\in V}\prod_{e\ni v} t_e = \prod_{e\in E} t_e^2 = +1$ while $\prod_{v\in V}(-1)^{\sigma(v)} = -1$, at least one vertex $v^*$ has $(-1)^{\sigma(v^*)}\prod_{e\ni v^*} t_e = -1$, giving $u^\top F_A(\mathbf{X}) u \ge 2 u^\top A_{v^*} u \ge 2\lambda_0$.
+
+(2)--(3) Set $D := \max(2R, 4)$ (Putinar) or $D := \max(4R, 4)$ (Full Schm\"udgen), so $4 \le D < \frac{\eta}{3}n$ by hypothesis ($\frac{\eta}{3}n > 4$ and $2R < \frac{\eta}{3}n$, resp.\ $4R < \frac{\eta}{3}n$). Define the degree-$D$ truncated Tseitin ideal span in $\R[z_e : e \in E]$ by
+\[
+\mathcal{I}_{\mathrm{Ts}}^{(D)} \;:=\; \operatorname{span}_\R\Bigl(\bigl\{q\,(z_e^2 - 1) : \deg q \le D - 2\bigr\} \cup \bigl\{q\,\bigl(\prod_{e\ni v} z_e - (-1)^{\sigma(v)}\bigr) : \deg q \le D - 3\bigr\}\Bigr),
+\]
+and define the degree-$1$ affine segment map $\Phi(\mathbf{z}) := (\Phi(z_e))_{e \in E}$ on $[-1,1]^M$ by $\Phi(z_e) := \frac{1+z_e}{2} X^+ + \frac{1-z_e}{2} X^-$. For every $a \in [q]$, let $S_{a,\pm} := G_a(X^\pm)^{1/2} \succeq 0$ be the symmetric positive-semidefinite square roots. By affine-linearity of $t_{\mathcal{X}}$ and $G_a$, $t_{\mathcal{X}}(\Phi(z_e)) = z_e$ and
+\begin{align*}
+G_a(\Phi(z_e)) &\;=\; M_a(z_e)^2 + R_a(z_e), \\
+M_a(z_e) &\;:=\; \frac{1+z_e}{2} S_{a,+} + \frac{1-z_e}{2} S_{a,-}, \qquad R_a(z_e) \;:=\; \frac{1 - z_e^2}{4}(S_{a,+} - S_{a,-})^2.
+\end{align*}
+Since $\deg(1 - (-1)^{\sigma(v)}\prod_{e\ni v} z_e) = 3 < 4 \le D$, we have $\Tr(F_A(\Phi(\mathbf{z}))) \in \mathcal{I}_{\mathrm{Ts}}^{(D)}$. Pull back a degree-$2R$ Matrix-Putinar certificate by substituting $\mathbf{X} = \Phi(\mathbf{z})$ and take the trace $\Tr(\cdot)$, collapsing the $m \times m$ matrix identity to a scalar one. Every term $\Tr(W^\top((M_a^2 + R_a)\otimes I_r)W)$ (writing $W = W(\Phi(\mathbf{z}))$) decomposes into a scalar sum of squares $\Tr(((M_a\otimes I_r)W)^\top((M_a\otimes I_r)W))$ of degree $\le 2(\deg W + 1) \le 2R \le D$ (zero degree inflation) plus a multiple of $1 - z_e^2$ of total degree $\le 2\deg W + 2 \le 2R \le D$. For Full Matrix-Schm\"udgen, write $G_j := M_{a_j}(z_{e_j})^2 + R_{a_j}(z_{e_j}) = G_{a_j}(\Phi(z_{e_j}))$ (degree~$1$); the telescoping Kronecker identity
+\[
+\bigotimes_{j=1}^k (M_{a_j}^2 + R_{a_j}) - \bigotimes_{j=1}^k M_{a_j}^2 \;=\; \sum_{j=1}^k \Bigl(\bigotimes_{i=1}^{j-1} M_{a_i}^2\Bigr) \otimes R_{a_j} \otimes \Bigl(\bigotimes_{i=j+1}^k G_i\Bigr)
+\]
+decomposes each $k$-fold Kronecker term $W^\top((\bigotimes_{j=1}^k G_j)\otimes I_r)W$ ($2\deg W + k \le 2R$) into a leading square of degree $\le 2(\deg W + k) \le 2R + k \le 4R \le D$ (at most a factor-$2$ degree inflation) plus multiples of $1 - z_{e_j}^2$ of total degree $\le 2\deg W + 2(j-1) + 2 + (k-j) = 2\deg W + k + j \le 4R \le D$. Thus $\Tr(F_A(\Phi(\mathbf{z}))) - \varepsilon m - \Sigma_{\SoS} \in \mathcal{I}_{\mathrm{Ts}}^{(D)}$ for a scalar sum of squares $\Sigma_{\SoS}$ of degree $\le D$; subtracting $\Tr(F_A(\Phi(\mathbf{z}))) \in \mathcal{I}_{\mathrm{Ts}}^{(D)}$ yields $-\varepsilon m - \Sigma_{\SoS} \in \mathcal{I}_{\mathrm{Ts}}^{(D)}$.
+
+Following Grigoriev~\cite{Gri01a}, we construct the degree-$D$ coboundary pseudo-expectation $\tilde{\E}$ directly on $\R[z]_{\le D}$. First reduce every monomial modulo $z_e^2 - 1$ to a multilinear monomial $z_S := \prod_{e\in S} z_e$ ($|S| \le D$), so $\tilde{\E}[q(z_e^2 - 1)] = 0$ identically for all $\deg q \le D - 2$; writing $\sigma(U) := \sum_{v \in U} \sigma(v) \pmod 2$, define $\tilde{\E}[z_S] := (-1)^{\sigma(U)}$ if $S = \partial(U)$ for the unique small side $U \subseteq V$ of size $|U| \le D/\eta < n/3$ (uniqueness follows from connectedness, which allows only $U$ and $V \setminus U$, and $|V \setminus U| > 2n/3 > D/\eta$), and $0$ otherwise.
+
+\smallskip\noindent\emph{Vanishing on $\mathcal{I}_{\mathrm{Ts}}^{(D)}$:} For any monomial $z_T$ with $|T| \le D - 3$ and any vertex $v \in V$ (writing $\partial(\{v\}) = \{e \in E : e \ni v\}$), we have $T = \partial(U)$ with $|U| \le D/\eta < n/3$ iff $T \triangle \partial(\{v\}) = \partial(U \triangle \{v\})$ with $|U \triangle \{v\}| \le D/\eta < n/3$. Indeed, $|\partial(U \triangle \{v\})| = |T \triangle \partial(\{v\})| \le D$ forces either $|U \triangle \{v\}| \le D/\eta$ or $|V \setminus (U \triangle \{v\})| \le D/\eta$ by $\eta$-edge-expansion, and the latter is impossible because $|U \triangle \{v\}| \le D/\eta + 1 < n/3 + 1 < n - D/\eta$ for $n > 4$ (which follows automatically from $\eta \le 3$ on a $3$-regular graph and $\frac{\eta}{3}n > 4$). Since $\sigma(U \triangle \{v\}) \equiv \sigma(U) + \sigma(v) \pmod 2$, this gives $\tilde{\E}[z_T(\prod_{e\ni v} z_e - (-1)^{\sigma(v)})] = 0$, so $\tilde{\E}$ vanishes identically on $\mathcal{I}_{\mathrm{Ts}}^{(D)}$.
+
+\smallskip\noindent\emph{Coboundary equivalence and rank-$1$ PSD blocks:} On edge subsets $S \subseteq E$ of size $\le D/2$, declare $S_1 \sim S_2$ iff $S_1 \triangle S_2 = \partial(U)$ with $|U| \le D/\eta < n/3$. This is an equivalence relation: if $S_1 \triangle S_2 = \partial(U_{12})$ and $S_2 \triangle S_3 = \partial(U_{23})$, then $|U_{12} \triangle U_{23}| \le 2D/\eta < 2n/3 < n - D/\eta$ while $|\partial(U_{12} \triangle U_{23})| = |S_1 \triangle S_3| \le D$, forcing $|U_{12} \triangle U_{23}| \le D/\eta < n/3$. Choosing a representative $S_0$ in each equivalence class $\mathcal{C}$ and setting $\epsilon(S) := (-1)^{\sigma(U_S)}$ ($S \triangle S_0 = \partial(U_S)$, $|U_S| < n/3$) gives $\tilde{\E}[z_{S_1} z_{S_2}] = \epsilon(S_1)\epsilon(S_2)$ on $\mathcal{C} \times \mathcal{C}$ and $0$ across distinct classes. Hence the moment matrix is block-diagonal with rank-$1$ PSD blocks $\epsilon\epsilon^\top \succeq 0$. Evaluating $\tilde{\E}$ on $-\varepsilon m - \Sigma_{\SoS} \in \mathcal{I}_{\mathrm{Ts}}^{(D)}$ yields $-\varepsilon m = \tilde{\E}[\Sigma_{\SoS}] \ge 0$, contradicting $\varepsilon > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matrix-putinar}]
+By Lemma~\ref{lem:spectrahedral-pullback}, the general statement holds immediately, and it suffices to verify compactness, $t_{\mathcal{X}}(\mathcal{X}) \subseteq [-1, 1]$, and explicit feasible endpoints $X^\pm \in \mathcal{X}$ with $t_{\mathcal{X}}(X^\pm) = \pm 1$ for each of the six canonical domains (note that affine equality constraints $\Tr(\cdot) = c$ are preserved identically by the affine segment map $\Phi(z_e) = \frac{1+z_e}{2}X^+ + \frac{1-z_e}{2}X^-$).
+
+\needspace{5\baselineskip}
+\medskip\noindent\emph{Part~(a)---KYP, LQR Riccati, and Fiedler spectrahedra:}\nopagebreak
+\begin{enumerate}
+  \item \emph{KYP passive control $\mathcal{K}_{\mathrm{KYP}}(A,B)$~\cite{Yak62,Kal63,BEFB94}:} Defined on $(P,C,D) \in \Sym_d(\R) \times \R^{r\times d} \times \Sym_r(\R)$ by $P \succeq 0$, $1 - \Tr(P) \ge 0$, $I_r - D \succeq 0$, and $G_{\mathrm{KYP}}(P,C,D) := \bigl(\begin{smallmatrix} -(A^\top P + PA) & PB - C^\top \\ B^\top P - C & D + D^\top \end{smallmatrix}\bigr) \succeq 0$ ($A + A^\top \preceq -2\alpha I_d$, $\alpha > 0$). Here $0 \preceq P$ and $\Tr(P) \le 1$ give $\|P\|_F \le 1$; the $(2,2)$ block $D + D^\top = 2D \succeq 0$ together with $I_r - D \succeq 0$ gives $0 \preceq D \preceq I_r$, hence $\|D\|_F \le \sqrt{r}$ and $D_{1,1} \in [0,1]$; and $2\times 2$ block PSD Cauchy--Schwarz on $G_{\mathrm{KYP}} \succeq 0$ yields $\|PB - C^\top\|_F^2 \le \Tr(-(A^\top P+PA))\Tr(2D) \le 4r\|A\|_F$, proving compactness. With $t_{\mathrm{KYP}}(P,C,D) := 2D_{1,1} - 1 \in [-1,1]$, the points $X^+ := (0,0,I_r)$ ($G_{\mathrm{KYP}}(X^+) = \operatorname{diag}(0, 2I_r) \succeq 0$) and $X^- := (\frac{1}{d}I_d, \frac{1}{d}B^\top, 0)$ ($G_{\mathrm{KYP}}(X^-) = \operatorname{diag}(-\frac{1}{d}(A^\top + A), 0) \succeq 0$) are feasible with $t_{\mathrm{KYP}}(X^\pm) = \pm 1$.
+  \item \emph{Discrete-time LQR algebraic Riccati $\mathcal{R}_{\mathrm{Ric}}(A,B,Q,R_0)$~\cite{Lan95,BEFB94}:} Defined on $P \in \Sym_d(\R)$ by $P \succeq 0$ and $G_{\mathrm{Ric}}(P) := \bigl(\begin{smallmatrix} A^\top P A - P + Q & A^\top P B \\ B^\top P A & R_0 + B^\top P B \end{smallmatrix}\bigr) \succeq 0$ ($\|A\|_2 = \rho_0 < 1$, $Q, R_0 \succ 0$).
+  \begin{itemize}
+    \item \emph{Compactness:} The $(1,1)$ block gives $P - A^\top P A \preceq Q$; iterating yields $0 \preceq P \preceq P_{\max} := \sum_{k=0}^\infty (A^\top)^k Q A^k \preceq \frac{\|Q\|_2}{1-\rho_0^2} I_d$, so $\mathcal{R}_{\mathrm{Ric}}$ is naturally compact with no artificial trace bound.
+    \item \emph{Monotone fixed point $P_*$:} Completing the square in the gain $K$ expresses the Riccati operator as
+    \begin{align*}
+    \mathcal{R}(P) &\;:=\; Q + A^\top P A - A^\top P B(R_0 + B^\top P B)^{-1} B^\top P A \\
+    &\;=\; \min_K \bigl(Q + K^\top R_0 K + (A+BK)^\top P(A+BK)\bigr),
+    \end{align*}
+    which is monotone on $\Sym_d(\R)_+$ and bounded above by $Q + A^\top P A$ (taking $K = 0$). Hence $P_0 := 0$, $P_{t+1} := \mathcal{R}(P_t)$ increases monotonically inside $[0, P_{\max}]$ to a symmetric positive-definite fixed point $P_* = \mathcal{R}(P_*) \succeq Q \succ 0$.
+    \item \emph{Loewner upper bound $P \preceq P_*$:} Setting $K_* := -(R_0+B^\top P_* B)^{-1} B^\top P_* A$ and $A_* := A + BK_*$ gives $P_* = Q + K_*^\top R_0 K_* + A_*^\top P_* A_*$, so $A_*^\top P_* A_* \preceq P_* - Q \prec P_*$ and thus $\rho(A_*) < 1$. By Schur complement on $G_{\mathrm{Ric}}(P) \succeq 0$, every $P \in \mathcal{R}_{\mathrm{Ric}}$ obeys $P \preceq \mathcal{R}(P) \preceq Q + K_*^\top R_0 K_* + A_*^\top P A_*$; subtracting the $P_*$ identity yields the Lyapunov comparison
+    \[
+    P - P_* \;\preceq\; A_*^\top(P - P_*)A_* \;\preceq\; \dots \;\preceq\; (A_*^\top)^k(P - P_*)A_*^k \;\longrightarrow\; 0,
+    \]
+    proving $0 \preceq P \preceq P_*$. Therefore $t_{\mathrm{Ric}}(P) := \frac{2}{\Tr(P_*)}\Tr(P) - 1 \in [-1,1]$ attains $\pm 1$ on the feasible endpoints $P^+ := P_*$ and $P^- := 0$.
+  \end{itemize}
+  \item \emph{Fiedler algebraic connectivity $\mathcal{F}_{\mathrm{Fied},d}(\mu)$~\cite{Fie73,GBS08}:} Defined on $w \in [0,1]^{\binom{d}{2}}$ ($d \ge 3$, $\mu \in (0, d-2]$) by $G_{\mathrm{Fied}}(w) := L(w) + \frac{\mu}{d} J_d - \mu I_d \succeq 0$, where $L(w) = \sum_{i<j} w_{i,j}(e_i - e_j)(e_i - e_j)^\top$ and $J_d = \mathbf{1}\mathbf{1}^\top$. Compactness is immediate; since $G_{\mathrm{Fied}}(w)\mathbf{1} = 0$ and $J_d = 0$ on $\mathbf{1}^\perp$, feasibility is equivalent to $\lambda_2(L(w)) \ge \mu$, and both $w^+ := \mathbf{1}$ ($\lambda_2 = d > \mu$) and $w^- := \mathbf{1} - e_{1,2}$ ($\lambda_2 = d - 2 \ge \mu$) are feasible with $t_{\mathrm{Fied}}(w) := 2w_{1,2} - 1 \in [-1,1]$ attaining $\pm 1$.
+\end{enumerate}
+
+\needspace{5\baselineskip}
+\medskip\noindent\emph{Part~(b)---Stein--Lyapunov, Quantum-Gaussian Heisenberg, and Schur spectrahedra:}\nopagebreak
+\begin{enumerate}
+  \item \emph{Stein--Lyapunov stability $\mathcal{S}_{\mathrm{Lyap}}(A)$~\cite{HJ91}:} For $d \ge 2$, Schur-stable $\rho(A) < 1$, and fixed orthonormal $v_+ \perp v_- \in \R^d$, define $\mathcal{S}_{\mathrm{Lyap}}(A) := \{P \in \Sym_d(\R) : P \succeq 0,\ P - A^\top PA \succeq 0,\ \Tr(P - A^\top PA) = 1\}$ with readout $t_{\mathrm{Lyap}}(P) := \Tr((v_+ v_+^\top - v_- v_-^\top)(P - A^\top PA))$. Setting $Q := P - A^\top PA \succeq 0$ ($\Tr(Q) = 1$), $\rho(A) < 1$ gives $P = \sum_{k=0}^\infty (A^\top)^k Q A^k$ with $\|P\|_2 \le \sum_{k=0}^\infty \|A^k\|_2^2 < \infty$ (compact), and $0 \le v_+^\top Q v_+ + v_-^\top Q v_- \le \Tr(Q) = 1$ gives $t_{\mathrm{Lyap}}(P) \in [-1,1]$, attained at $P^\pm := \sum_{k=0}^\infty (A^\top)^k (v_\pm v_\pm^\top) A^k$.
+  \item \emph{Quantum-Gaussian Heisenberg covariance $\mathcal{G}_{\mathrm{Heis},d}(E_0)$~\cite{Sim94,Hol11}:} For $d \ge 1$, $E_0 > 0$, and symplectic form $\Omega_d := \bigl(\begin{smallmatrix} 0 & I_d \\ -I_d & 0 \end{smallmatrix}\bigr)$, define $\mathcal{G}_{\mathrm{Heis},d}(E_0) := \{V \in \Sym_{2d}(\R) : \Tr(V) = 2d + 2E_0,\ G_{\mathrm{Heis}}(V) := \bigl(\begin{smallmatrix} V & -\Omega_d \\ \Omega_d & V \end{smallmatrix}\bigr) \succeq 0\}$ with readout $t_{\mathrm{Heis}}(V) := \frac{V_{1,1} - V_{d+1,d+1}}{2\sqrt{E_0(E_0+2)}}$. Here $G_{\mathrm{Heis}}(V) \succeq 0 \implies V \succeq 0$ and $\Tr(V) = 2d+2E_0$ (compact). For each mode $j \in [d]$, the $2 \times 2$ principal submatrix on $(j, 3d+j)$ is $\bigl(\begin{smallmatrix} V_{j,j} & -1 \\ -1 & V_{d+j,d+j} \end{smallmatrix}\bigr) \succeq 0$, forcing $V_{j,j} V_{d+j,d+j} \ge 1$ and $V_{j,j} + V_{d+j,d+j} \ge 2$. Thus $V_{1,1} + V_{d+1,d+1} \le 2 + 2E_0$ and $(V_{1,1} - V_{d+1,d+1})^2 \le (2+2E_0)^2 - 4 = 4E_0(E_0+2)$, so $t_{\mathrm{Heis}}(V) \in [-1,1]$. Setting $\alpha := 1 + E_0 + \sqrt{E_0(E_0+2)}$ ($\alpha + \alpha^{-1} = 2+2E_0$, $\alpha - \alpha^{-1} = 2\sqrt{E_0(E_0+2)}$), the squeezed-vacuum states $V^+ := \operatorname{diag}(\alpha,1,\dots,1;\alpha^{-1},1,\dots,1)$ and $V^- := \operatorname{diag}(\alpha^{-1},1,\dots,1;\alpha,1,\dots,1)$ are feasible with $t_{\mathrm{Heis}}(V^\pm) = \pm 1$.
+  \item \emph{Schur--Carath\'eodory--Fej\'er analytic contraction $\mathcal{S}_{\mathrm{Schur},d}$~\cite{AM02}:} For $d \ge 1$, define $\mathcal{S}_{\mathrm{Schur},d} := \{c = (c_0,\dots,c_{d-1}) \in \R^d : G_{\mathrm{Schur}}(c) := \bigl(\begin{smallmatrix} I_d & T_L(c) \\ T_L(c)^\top & I_d \end{smallmatrix}\bigr) \succeq 0\}$ (where $T_L(c)_{i,j} = c_{i-j}$ for $i \ge j$ and $0$ otherwise) with readout $t_{\mathrm{Schur}}(c) := c_0$. By Schur complement, $I_d - T_L(c)^\top T_L(c) \succeq 0$, whose $(1,1)$ entry gives $\|c\|_2^2 \le 1$ (compact), so $t_{\mathrm{Schur}}(c) = c_0 \in [-1,1]$, attained at $c^\pm := (\pm 1, 0, \dots, 0)$ ($T_L(c^\pm) = \pm I_d$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Discussion, Conjectures, and Open Problems}\label{sec:discussion}
+
+The elementary corner method of Sections~\ref{sec:simplex} and~\ref{sec:lens} and the degree-$1$ PSD pullback of Section~\ref{sec:matrix-putinar} point to three concrete conjectures at the boundary of our bounds.
+
+\medskip\noindent\textbf{Conjecture 5.1 (Baldi--Ko\v{c}vara Conjecture~\cite[Remark~2.13]{TB26}: General Transversal Corner Rate).}
+\emph{For any two real polynomials $g_1, g_2 \in \R[x_1,\dots,x_n]$ generating an Archimedean quadratic module whose zero sets intersect transversally at a boundary point $p_0$ of $\{g_1 \ge 0, g_2 \ge 0\}$ (so $\nabla g_1(p_0)$ and $\nabla g_2(p_0)$ are linearly independent), one always has $D_{\mathrm{Put}}(g_1 g_2 + \varepsilon) = \Omega_{g_1,g_2}(\varepsilon^{-1/4})$ as $\varepsilon \to 0^+$.}
+
+Theorem~\ref{thm:euclidean-lens} confirms this conjecture in the curved non-polyhedral setting of Euclidean two-ball lenses, supporting an affirmative answer in general. In Theorems~\ref{thm:simplex-putinar} and~\ref{thm:euclidean-lens}, global rational parameterizations of the simplex edges and Euclidean circles turned $\sigma_1$ along $\{g_1=0\}$ into univariate polynomials after splitting off a single square root; extending the Chebyshev extrapolation step and the local $y = t^2$ odd-quotient bootstrap along analytic level curves of $g_2$ near $p_0$ without rational parameterizations is the key remaining step.
+
+\medskip\noindent\textbf{Conjecture 5.2 (Codimension-2 Hessian Scaling on the Simplex).}
+On the standard $k$-simplex $\Delta_k$ ($k \ge 3$), the product $x_1 x_2 \cdots x_k$ attains its maximum $k^{-k}$ at $x_1 = \dots = x_k = \frac{1}{k}$, so the natural unit-normalized test polynomial is $\tilde{f}_k(x) := k^k x_1 x_2 \cdots x_k$. Pulling back along the degree-$1$ face slice $\Psi(x,y) := \bigl(x,\, y,\, \frac{1-x-y}{k-2},\, \dots,\, \frac{1-x-y}{k-2}\bigr)$ maps $\Delta_2$ into $\Delta_k$, preserves $M_D$ without degree loss, and sends $\tilde{f}_k(x) + \varepsilon$ to $A_k\bigl(xy(1-x-y)^{k-2} + \varepsilon/A_k\bigr)$, where $A_k := \frac{k^k}{(k-2)^{k-2}} = k^2\bigl(1 + \frac{2}{k-2}\bigr)^{k-2} \sim e^2 k^2$ is the peak codimension-$2$ mixed Hessian $\partial_{x_1}\partial_{x_2}\tilde{f}_k$ on $\{x_1 = x_2 = 0\}$. Since $F(x,y) := xy(1-x-y)^{k-2} + \varepsilon'$ satisfies $F(x,0) = F(0,y) = \varepsilon'$, $\partial_{xy}F(0,0) = 1$, and $F(x,y) \le xy + \varepsilon'$ everywhere on $\Delta_2$, every inequality in the proof of Theorem~\ref{thm:simplex-putinar} (Section~\ref{sec:simplex}) applies verbatim with $\varepsilon' := \varepsilon/A_k$, yielding
+\[
+  D_{\mathrm{Put}}\bigl(k^k x_1 x_2 \cdots x_k + \varepsilon; \Delta_k\bigr) \;>\; \frac{1}{8}\, A_k^{1/4}\, \varepsilon^{-1/4} \;=\; \frac{1}{8}\!\left(\frac{k^k}{(k-2)^{k-2}}\right)^{\!1/4}\!\varepsilon^{-1/4} \qquad \text{for all } \varepsilon \in (0, A_k],
+\]
+and hence $\tilde{c}_k := \liminf_{\varepsilon \to 0^+} \varepsilon^{1/4} D_{\mathrm{Put}}(\tilde{f}_k + \varepsilon; \Delta_k) \ge \frac{1}{8} A_k^{1/4} \sim \frac{\sqrt{e}}{8}\sqrt{k}$ (while the LICQ upper bound of~\cite{TB26} gives $D_{\mathrm{Put}}(\tilde{f}_k + \varepsilon; \Delta_k) = O_k(\varepsilon^{-1/4})$ for each fixed~$k$). \emph{We conjecture that this codimension-$2$ mixed-Hessian scaling is sharp: namely, $\tilde{c}_k = \Theta(\sqrt{k})$ as $k \to \infty$ (equivalently, normalizing by $A_k$ produces a $\Theta(1)$ leading constant).} Determining the exact sharp constant $c_2 := \liminf_{\varepsilon \to 0^+} \varepsilon^{1/4} D_{\mathrm{Put}}(x_1 x_2 + \varepsilon; \Delta_2)$ remains an open quantitative problem.
+
+\medskip\noindent\textbf{Conjecture 5.3 (Genuinely Coupled Non-Product Matrix-Positivstellensatz Lower Bounds).}
+Theorem~\ref{thm:matrix-putinar} transfers Grigoriev's expander-parity lower bound to $M$-fold products $\mathcal{X}^M$ via independent per-edge segment pullbacks. The same degree-$1$ square-root pullback extends directly to any irreducible $d \times d$ spectrahedron containing a large block-decoupled hypercube slice---for example, for even $d = 2M$, the $d \times d$ elliptope $\{X \in \Sym_d(\R) : X \succeq 0,\, X_{ii} = 1\}$ contains the block-diagonal product $\Phi(z) = \operatorname{diag}\!\bigl(\bigl(\begin{smallmatrix} 1 & z_1 \\ z_1 & 1 \end{smallmatrix}\bigr), \dots, \bigl(\begin{smallmatrix} 1 & z_M \\ z_M & 1 \end{smallmatrix}\bigr)\bigr)$, where $S(z) := \frac{1}{\sqrt{2}}\Phi(z)$ satisfies $S(z)^2 \equiv \Phi(z) \pmod{\langle z_e^2 - 1 \rangle}$ at degree~$1$ (and for odd $d$, appending a $1 \times 1$ block $1$ to both $\Phi$ and $S$ yields the same identity), immediately giving $\Omega(d)$ lower bounds. \emph{We conjecture that comparable $\Omega(d)$ degree lower bounds for both Matrix-Putinar and Full Matrix-Schm\"udgen also persist in the genuinely coupled, non-block-decomposable regime: specifically, for families of irreducible compact $d \times d$ spectrahedra admitting an $\Omega(d)$-dimensional affine hypercube slice $G(\Phi(z)) = A_0 + \sum_{j=1}^M z_j A_j \succeq 0$ with non-commuting matrix summands that admit no degree-$1$ matrix square root modulo $\langle z_j^2 - 1 \rangle$ (such as dense coupled $d \times d$ control and spectral-gap LMIs), there still exist explicit degree-$3$ matrix polynomials $F \succeq 2\lambda_0 I_m$ requiring $\Omega(d)$ certificate degree in both hierarchies.} Establishing this conjecture would bridge our lower bounds directly to the fixed-constraint regime of Huang~\cite{Hua25}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+{\raggedright\begin{thebibliography}{99}
+
+\bibitem{AM02}
+J.~Agler and J.~E.~McCarthy, \emph{Pick Interpolation and Hilbert Function Spaces}, Graduate Studies in Mathematics, vol.~44, Amer. Math. Soc., Providence, RI, 2002.
+
+\bibitem{BS24}
+L.~Baldi and L.~Slot, \emph{Degree bounds for Putinar's Positivstellensatz on the hypercube}, SIAM J. Appl. Algebra Geom. \textbf{8} (2024), no.~1, 1--25.
+
+\bibitem{Ber12}
+S.~Bernstein, \emph{Sur l'ordre de la meilleure approximation des fonctions continues par des polyn\^omes de degr\'e donn\'e}, M\'em. Acad. Roy. Belg. \textbf{4} (1912), 1--104.
+
+\bibitem{BEFB94}
+S.~Boyd, L.~El~Ghaoui, E.~Feron, and V.~Balakrishnan, \emph{Linear Matrix Inequalities in System and Control Theory}, SIAM Studies in Applied Mathematics, vol.~15, SIAM, Philadelphia, 1994.
+
+\bibitem{Fie73}
+M.~Fiedler, \emph{Algebraic connectivity of graphs}, Czechoslovak Math. J. \textbf{23(98)} (1973), 298--305.
+
+\bibitem{GBS08}
+A.~Ghosh, S.~Boyd, and A.~Saberi, \emph{Minimizing effective resistance of a graph}, SIAM Rev. \textbf{50} (2008), no.~1, 37--66.
+
+\bibitem{GoelArchive}
+D.~Goel, \emph{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}, Hexagon (November 30, 2026): \url{https://hexagonmath.org/2611.01491} -- Zenodo: \url{https://doi.org/10.5281/zenodo.24685413} -- Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1}
+
+\bibitem{Gri01a}
+D.~Grigoriev, \emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity}, Theoret. Comput. Sci. \textbf{259} (2001), no.~1--2, 613--622.
+
+\bibitem{Han88}
+D.~Handelman, \emph{Representing polynomials by positive linear functions on compact convex polyhedra}, Pacific J. Math. \textbf{132} (1988), no.~1, 35--62.
+
+\bibitem{Hol11}
+A.~S.~Holevo, \emph{Probabilistic and Statistical Aspects of Quantum Theory}, 2nd ed., Edizioni della Normale, Pisa, 2011.
+
+\bibitem{HJ91}
+R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, Cambridge, 1991.
+
+\bibitem{Hua25}
+L.~Huang, \emph{On the complexity of matrix Putinar's Positivstellensatz}, SIAM J. Optim. \textbf{35} (2025), no.~1, 567--591.
+
+\bibitem{Kal63}
+R.~E.~Kalman, \emph{Lyapunov functions for the problem of Lur'e in automatic control}, Proc. Natl. Acad. Sci. USA \textbf{49} (1963), no.~2, 201--205.
+
+\bibitem{Kri64}
+J.-L.~Krivine, \emph{Anneaux pr\'eordonn\'es}, J. Analyse Math. \textbf{12} (1964), 307--326.
+
+\bibitem{Lan95}
+P.~Lancaster and L.~Rodman, \emph{Algebraic Riccati Equations}, Oxford University Press, Oxford, 1995.
+
+\bibitem{Las01}
+J.~B.~Lasserre, \emph{Global optimization with polynomials and the problem of moments}, SIAM J. Optim. \textbf{11} (2001), no.~3, 796--817.
+
+\bibitem{Mar89}
+A.~A.~Markov, \emph{On a question of D.~I.~Mendeleev}, Zap. Imp. Akad. Nauk St. Petersburg \textbf{62} (1889), 1--24.
+
+\bibitem{NS07}
+J.~Nie and M.~Schweighofer, \emph{On the complexity of Putinar's Positivstellensatz}, J. Complexity \textbf{23} (2007), no.~1, 135--150.
+
+\bibitem{Put93}
+M.~Putinar, \emph{Positive polynomials on compact semi-algebraic sets}, Indiana Univ. Math. J. \textbf{42} (1993), no.~3, 969--984.
+
+\bibitem{Riv90}
+T.~J.~Rivlin, \emph{Chebyshev Polynomials: From Approximation Theory to Algebra and Number Theory}, 2nd ed., Wiley, New York, 1990.
+
+\bibitem{SH06}
+C.~W.~Scherer and C.~W.~J.~Hol, \emph{Matrix sum-of-squares relaxations for robust semi-definite programs}, Math. Program. \textbf{107} (2006), no.~1--2, Ser.~B, 189--211.
+
+\bibitem{Sch91}
+K.~Schm\"udgen, \emph{The $K$-moment problem for compact semi-algebraic sets}, Math. Ann. \textbf{289} (1991), no.~2, 203--206.
+
+\bibitem{Sim94}
+R.~Simon, N.~Mukunda, and B.~Dutta, \emph{Quantum-noise matrix for multimode systems: $U(n)$ invariance, squeezing, and normal forms}, Phys. Rev. A \textbf{49} (1994), no.~3, 1567--1583.
+
+\bibitem{Ste74}
+G.~Stengle, \emph{A Nullstellensatz and a Positivstellensatz in semialgebraic geometry}, Math. Ann. \textbf{207} (1974), 87--97.
+
+\bibitem{TB26}
+A.~Taveira~Blomenhofer, S.~Gribling, D.~Henrion, M.~Korda, P.~Kumar, V.~Magron, L.~Slot, L.~F.~Vargas, and J.~Vera, \emph{Optimal degree bounds for sum-of-squares representations}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2610.24638v1}}
+
+\bibitem{TT26}
+H.~A.~Tran and K.-C.~Toh, \emph{Extension on the convergence rates of moment-SOS hierarchies via approximation of truncated moment sequences}, preprint (2026), \mbox{\url{https://arxiv.org/abs/2609.37286}}
+
+\bibitem{Yak62}
+V.~A.~Yakubovich, \emph{The solution of certain matrix inequalities in automatic control theory}, Dokl. Akad. Nauk SSSR \textbf{143} (1962), 1304--1307.
+
+\end{thebibliography}}
+
+\end{document}
