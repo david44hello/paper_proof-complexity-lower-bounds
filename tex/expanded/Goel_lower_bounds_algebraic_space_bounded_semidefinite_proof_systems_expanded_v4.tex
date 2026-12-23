@@ -71,34 +71,48 @@
 \title[Expanded: Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proofs]{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}
 \author{Dave Goel}
 
-\gdef\fnone{\raggedright Theorems~\ref{thm:nc-pc-ns}--\ref{thm:ncsos-phases} are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda 0.4.32: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean}\spacefactor=3000 }
-
 \skip\footins=7pt plus 11pt minus 3pt
 \renewcommand{\topfraction}{0.85}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.60}
 
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
-\maketitle\footnotetext[1]{\fnone}
-\vspace{-12pt}
-
+\maketitle
+\thispagestyle{empty}
+\vspace{-26pt}
 \begin{center}
-\footnotesize First version: \paperfirstdate. This version (\paperversion): \paperdate.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24685414}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GLOFU.FXZVE}{mathpreprints.org/GLOFU.FXZVE}
 \end{center}
-
+\vspace{-8pt}
 \medskip
 \begin{center}
 \small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelFocused}: \url{https://hexagonmath.org/2611.01492}
 \end{center}
 \medskip
+\vspace{-8pt}
 
 \begin{abstract}
 This longer edition reproduces verbatim the full proofs of all four core lower-bound theorems from the companion focused paper (Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncsos}) and adds four further groups of results (Sections~\ref{sec:ext-positivstellensatz}--\ref{sec:polar-contextuality}). Section~\ref{sec:ext-positivstellensatz} gives further degree lower bounds and exact degrees for polynomial and matrix positivity certificates, including a compact set on which some positive polynomials have no Putinar certificate. Section~\ref{sec:ext-frege} proves memory and decision-diagram depth lower bounds when proof lines test properties of graphs. Section~\ref{sec:ext-ips-nc} proves size lower bounds in the Ideal Proof System, where a refutation is one algebraic expression (for most random instances in Sections~\ref{subsec:ml-formula-ips}--\ref{subsec:kpass-oabp-ips}, and an explicit instance in Section~\ref{subsec:comb-ips}). Section~\ref{sec:polar-contextuality} determines the classical and quantum maxima for three families of binary orthogonal polar graphs and identifies exactly when the quantum maximum exceeds the classical one.
 
-More specifically, Section~\ref{sec:ext-positivstellensatz} confirms a case of a conjecture of Baldi and Ko\v{c}vara (an $\Omega(\varepsilon^{-1/4})$ Putinar lower bound for two transversal Archimedean constraints) on curved non-polyhedral Euclidean lenses, records explicit degree separations on product powers of the classical Jacobi--Prestel compact non-Archimedean domain, and proves an exact weighted-variance P\'olya degree law on the simplex and an exact $\ell_\infty$-versus-$\ell_1$ Krivine degree law comparing the cross-polytope and the hypercube. It also establishes linear-degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen lower bounds on $M$-fold products of Stein--Lyapunov, Quantum-Gaussian Heisenberg covariance, and Schur--Carath\'eodory--Fej\'er spectrahedra. Section~\ref{sec:ext-frege} proves memory-versus-axiom-load (space--download) and arbitrary-size directed acyclic graph (DAG) depth barriers across six classes of graph gates with any number of edges on a fixed number of vertices (over finite semirings and finite groups, with each edge switched by a function of boundedly many variables). Section~\ref{sec:ext-ips-nc} proves three size lower bounds for linear-multiplier variants of the Ideal Proof System ($\IPS_{\mathrm{LIN}}$ and $\IPS_{\mathrm{LIN}'}$). For most random parity-check or graph instances, it proves $N^{\Omega(\log N)}$ lower bounds for unbounded-depth syntactic multilinear formulas modulo any even integer, and exponential lower bounds for sums of $k$-pass oblivious algebraic branching programs ($\mathrm{oABP}$s) away from characteristic~$2$ when $k$ is small. For one explicit matching axiom, it proves linear and near-linear lower bounds on the vertex/order parameter~$d$ across seven combinatorial matrix and hypergraph multiplier families. Section~\ref{sec:polar-contextuality} derives the exact independence numbers $\alpha$ (by an $\F_2$-Gram-rank and Arf-invariant argument) and Lov\'asz numbers $\vartheta$ (from the graph spectra) of the families $VO^+(2m,2)$ and $NO^\pm(2m,2)$, establishing an exact $m=4$ contextuality phase transition on $VO^+/NO^+$ versus strict separation on $NO^-$ for every $m \ge 3$ (with $\vartheta/\alpha$ growing exponentially in~$m$). The four core theorems (Theorems~\ref{thm:nc-pc-ns}--\ref{thm:ncsos-phases}) are verified in Lean.\footnotemark[1]
+More specifically, Section~\ref{sec:ext-positivstellensatz} confirms a case of a conjecture of Baldi and Ko\v{c}vara (an $\Omega(\varepsilon^{-1/4})$ Putinar lower bound for two transversal Archimedean constraints) on curved non-polyhedral Euclidean lenses, records explicit degree separations on product powers of the classical Jacobi--Prestel compact non-Archimedean domain, and proves an exact weighted-variance P\'olya degree law on the simplex and an exact $\ell_\infty$-versus-$\ell_1$ Krivine degree law comparing the cross-polytope and the hypercube. It also establishes linear-degree $m \times m$ Matrix-Putinar and Full Matrix-Schm\"udgen lower bounds on $M$-fold products of Stein--Lyapunov, Quantum-Gaussian Heisenberg covariance, and Schur--Carath\'eodory--Fej\'er spectrahedra. Section~\ref{sec:ext-frege} proves memory-versus-axiom-load (space--download) and arbitrary-size directed acyclic graph (DAG) depth barriers across six classes of graph gates with any number of edges on a fixed number of vertices (over finite semirings and finite groups, with each edge switched by a function of boundedly many variables). Section~\ref{sec:ext-ips-nc} proves three size lower bounds for linear-multiplier variants of the Ideal Proof System ($\IPS_{\mathrm{LIN}}$ and $\IPS_{\mathrm{LIN}'}$). For most random parity-check or graph instances, it proves $N^{\Omega(\log N)}$ lower bounds for unbounded-depth syntactic multilinear formulas modulo any even integer, and exponential lower bounds for sums of $k$-pass oblivious algebraic branching programs ($\mathrm{oABP}$s) away from characteristic~$2$ when $k$ is small. For one explicit matching axiom, it proves linear and near-linear lower bounds on the vertex/order parameter~$d$ across seven combinatorial matrix and hypergraph multiplier families. Section~\ref{sec:polar-contextuality} derives the exact independence numbers $\alpha$ (by an $\F_2$-Gram-rank and Arf-invariant argument) and Lov\'asz numbers $\vartheta$ (from the graph spectra) of the families $VO^+(2m,2)$ and $NO^\pm(2m,2)$, establishing an exact $m=4$ contextuality phase transition on $VO^+/NO^+$ versus strict separation on $NO^-$ for every $m \ge 3$ (with $\vartheta/\alpha$ growing exponentially in~$m$).\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{6.0}{6.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-30, 16:12 UTC} --- v1.30: \href{https://doi.org/10.5281/zenodo.24685414}{doi:10.5281/zenodo.24685414} (latest \href{https://doi.org/10.5281/zenodo.24685413}{24685413}) $\cdot$ \href{https://hexagonmath.org/2611.01491}{Hexagon 2611.01491}
+\item \textbf{2026-12-01, 09:37 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24712654}{doi:10.5281/zenodo.24712654}
+\item \textbf{2026-12-01, 22:00 UTC} --- v3.10: \href{https://doi.org/10.5281/zenodo.24731617}{doi:10.5281/zenodo.24731617} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10}{GitHub v3.10}
+\item \textbf{2026-12-23, 18:50 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25577638}{doi:10.5281/zenodo.25577638} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/expanded-v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000017} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} registers 21 selected statements, covering Theorems~1.1--1.4, on tag \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} ). All 38 checked statements (Theorems~1.1--1.4, Lemmas~3.1, 3.2, 4.1, and~5.1, Remark~2.1, and the in-text supporting claims of~Sections~2--5) are proved unconditionally using only Lean's three standard axioms. All additional expanded-edition sections (Sections~6--9 on extended scalar and matrix Positivstellensatz separations, graph-test and semiring Frege space, Ideal Proof System lower bounds, and polar-graph contextuality, plus~Section~10 open problems) are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -756,7 +770,7 @@ In short, across the four core areas (Sections~\ref{sec:nc-pc-ns}--\ref{sec:ncso
 Natural next questions stand at the boundary of these results. For non-commutative algebraic proofs, proving super-polynomial formula-size lower bounds for static $\NCNS^{\text{2-sided}}$ when multipliers are represented as algebraic formulas rather than expanded sums of monomials remains open. For rich-gate Frege space, determining whether full-erasure space lower bounds extend to group families with no uniformly bounded abelian index and unbounded irreducible representation dimension (such as alternating groups $A_k$ as $k \to \infty$) remains open. For matrix Positivstellensatz certificates, proving linear-degree lower bounds for single high-dimensional control or spectral-gap instances with non-product coupling remains open. Finally, achieving a non-vanishing relative quantum--classical gap $(\beta_Q - \beta_C)/\beta_C = \Omega(1)$ paired with unboundedly growing commutative $\SoS$ degree inside a single complete phase-diagram family---and closing the $4 \le d_{\SoS} \le 2\alpha$ window on separated polar graphs $VO^+(2m,2)$ and $NO^\pm(2m,2)$---remain compelling open problems.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 {\raggedright\begin{thebibliography}{99}
 
