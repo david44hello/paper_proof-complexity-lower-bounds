@@ -1,0 +1,127 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  arr/.style={-{Stealth[length=2.1mm]}, line width=0.85pt, draw=black!75},
+  declare function={
+    xof(\n) = 0.30 + (\n - 1)*0.50;
+    yof(\y) = 0.23*(\y);
+  }
+]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.55, 5.55) {\textsf{(a) Exact Monomials ($\log_2$ Scale, $n=1\dots 12$)}};
+
+  \foreach \yv in {4, 8, 12, 16, 20} {
+    \draw[black!12, line width=0.45pt] (0, {yof(\yv)}) -- (6.10, {yof(\yv)});
+    \draw[black!60, line width=0.55pt] (-0.08, {yof(\yv)}) -- (0, {yof(\yv)});
+    \node[font=\scriptsize, anchor=east] at (-0.12, {yof(\yv)}) {$\yv$};
+  }
+  \node[font=\scriptsize, anchor=east] at (-0.12, 0) {$0$};
+
+  \foreach \nv in {1, 3, 6, 9, 12} {
+    \draw[black!60, line width=0.55pt] ({xof(\nv)}, 0) -- ({xof(\nv)}, -0.08);
+    \node[font=\scriptsize, anchor=north] at ({xof(\nv)}, -0.10) {$\nv$};
+  }
+
+  \fill[failredfill!45]
+    ({xof(6)}, {yof(6.000)}) -- ({xof(12)}, {yof(12.000)})
+    -- ({xof(12)}, {yof(6.644)}) -- ({xof(10)}, {yof(6.392)}) -- ({xof(8)}, {yof(6.087)}) -- ({xof(6)}, {yof(5.700)}) -- cycle;
+
+  \draw[->, black!80, line width=0.8pt] (0, 0) -- (6.28, 0) node[font=\scriptsize\bfseries, anchor=west] {$n$};
+  \draw[->, black!80, line width=0.8pt] (0, 0) -- (0, 4.90);
+  \node[font=\scriptsize\bfseries, rotate=90, anchor=south] at (-0.65, 2.40) {$\log_2(\text{monomials})$};
+
+  \draw[failred, line width=1.35pt]
+    ({xof(1)}, {yof(1.585)}) -- ({xof(2)}, {yof(3.170)}) -- ({xof(3)}, {yof(4.755)}) --
+    ({xof(4)}, {yof(6.340)}) -- ({xof(5)}, {yof(7.925)}) -- ({xof(6)}, {yof(9.510)}) --
+    ({xof(7)}, {yof(11.095)}) -- ({xof(8)}, {yof(12.680)}) -- ({xof(9)}, {yof(14.265)}) --
+    ({xof(10)}, {yof(15.850)}) -- ({xof(11)}, {yof(17.435)}) -- ({xof(12)}, {yof(19.020)});
+  \foreach \nv/\lv in {1/1.585, 3/4.755, 6/9.510, 9/14.265, 12/19.020} {
+    \fill[failred] ({xof(\nv)}, {yof(\lv)+0.085}) -- ({xof(\nv)+0.075}, {yof(\lv)}) -- ({xof(\nv)}, {yof(\lv)-0.085}) -- ({xof(\nv)-0.075}, {yof(\lv)}) -- cycle;
+  }
+
+  \draw[failred!80!black, dashed, line width=1.25pt]
+    ({xof(1)}, {yof(1.000)}) -- ({xof(12)}, {yof(12.000)});
+  \foreach \nv in {1, 3, 6, 9, 12} {
+    \fill[failred!80!black] ({xof(\nv)}, {yof(\nv)+0.085}) -- ({xof(\nv)+0.075}, {yof(\nv)-0.055}) -- ({xof(\nv)-0.075}, {yof(\nv)-0.055}) -- cycle;
+  }
+
+  \draw[okgreen!65!black, dash dot, line width=1.25pt]
+    ({xof(1)}, {yof(4.087)}) -- ({xof(2)}, {yof(4.907)}) -- ({xof(3)}, {yof(5.426)}) --
+    ({xof(4)}, {yof(5.807)}) -- ({xof(5)}, {yof(6.109)}) -- ({xof(6)}, {yof(6.358)}) --
+    ({xof(7)}, {yof(6.570)}) -- ({xof(8)}, {yof(6.755)}) -- ({xof(9)}, {yof(6.919)}) --
+    ({xof(10)}, {yof(7.066)}) -- ({xof(11)}, {yof(7.199)}) -- ({xof(12)}, {yof(7.322)});
+  \foreach \nv/\lv in {1/4.087, 3/5.426, 6/6.358, 9/6.919, 12/7.322} {
+    \draw[okgreen!65!black, fill=white, line width=0.8pt] ({xof(\nv)-0.06}, {yof(\lv)-0.06}) rectangle ({xof(\nv)+0.06}, {yof(\lv)+0.06});
+  }
+
+  \draw[okgreen!85!black, solid, line width=1.35pt]
+    ({xof(1)}, {yof(3.585)}) -- ({xof(2)}, {yof(4.322)}) -- ({xof(3)}, {yof(4.807)}) --
+    ({xof(4)}, {yof(5.170)}) -- ({xof(5)}, {yof(5.459)}) -- ({xof(6)}, {yof(5.700)}) --
+    ({xof(7)}, {yof(5.907)}) -- ({xof(8)}, {yof(6.087)}) -- ({xof(9)}, {yof(6.248)}) --
+    ({xof(10)}, {yof(6.392)}) -- ({xof(11)}, {yof(6.524)}) -- ({xof(12)}, {yof(6.644)});
+  \foreach \nv/\lv in {1/3.585, 3/4.807, 6/5.700, 9/6.248, 12/6.644} {
+    \fill[okgreen!85!black] ({xof(\nv)}, {yof(\lv)}) circle (0.068);
+  }
+
+  \node[draw=black!35, fill=white, rounded corners=2pt, inner sep=2.4pt, anchor=north west, font=\scriptsize, align=left] at (0.14, 4.86) {%
+    \tikz[baseline=-0.5ex]{\draw[failred, line width=1.25pt] (0,0)--(0.36,0); \fill[failred] (0.18,0.06)--(0.24,0)--(0.18,-0.06)--(0.12,0)--cycle;}~Static $\ge 3^n$ ($k{=}3$)\\
+    \tikz[baseline=-0.5ex]{\draw[failred!80!black, dashed, line width=1.2pt] (0,0)--(0.36,0); \fill[failred!80!black] (0.18,0.06)--(0.24,-0.05)--(0.12,-0.05)--cycle;}~Static $\ge 2^n$ ($k{=}2$)\\
+    \tikz[baseline=-0.5ex]{\draw[okgreen!65!black, dash dot, line width=1.15pt] (0,0)--(0.36,0); \draw[okgreen!65!black, fill=white, line width=0.75pt] (0.13,-0.05) rectangle (0.23,0.05);}~Dyn.\ $13n{+}4$ ($k{=}3$)\\
+    \tikz[baseline=-0.5ex]{\draw[okgreen!85!black, line width=1.25pt] (0,0)--(0.36,0); \fill[okgreen!85!black] (0.18,0) circle (0.055);}~Dyn.\ $8n{+}4$ ($k{=}2$)%
+  };
+
+  \node[font=\scriptsize\bfseries, text=failred!80!black, align=center] at (4.85, 0.72) {$k{=}2,\; n{=}12$:\\$4096$ vs.\ $100$};
+\end{scope}
+
+\begin{scope}[shift={(7.35, 0)}]
+  \node[font=\footnotesize\bfseries, anchor=west] at (0.0, 5.55) {\textsf{(b) Why Dynamic Beats Static ($k = 2,\; n = 3$)}};
+
+  \draw[okgreen!85!black, solid, line width=0.9pt, fill=okgreenfill, rounded corners=3pt] (0.0, 3.62) rectangle (7.25, 5.15);
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=west] at (0.20, 4.88) {Dynamic $\NCPC^{\mathrm{left}}/R$: linear chain ($28$ terms)};
+  \foreach \i/\xpos/\lbl in {0/0.78/{$x_0{=}0$}, 1/2.30/{$x_1{=}0$}, 2/3.82/{$x_2{=}0$}, 3/5.34/{$x_3{=}0$}} {
+    \node[draw=okgreen!80!black, fill=white, rounded corners=2pt, inner sep=2.6pt, font=\scriptsize\bfseries] (c\i) at (\xpos, 4.28) {\lbl};
+  }
+  \node[draw=okgreen!85!black, fill=okgreen!20, rounded corners=2pt, inner sep=2.6pt, font=\scriptsize\bfseries] (c4) at (6.62, 4.28) {$1_R$};
+  \draw[arr, draw=okgreen!80!black] (c0.east) -- (c1.west);
+  \draw[arr, draw=okgreen!80!black] (c1.east) -- (c2.west);
+  \draw[arr, draw=okgreen!80!black] (c2.east) -- (c3.west);
+  \draw[arr, draw=okgreen!80!black] (c3.east) -- (c4.west);
+  \node[font=\scriptsize, text=black!80] at (3.62, 3.82) {Reuses $x_{t-1}{=}0$ via $a_1 x_{t-1},\, a_2 x_{t-1}$ (no branching)};
+
+  \draw[failred, very thick, double=white, double distance=0.7pt, fill=failredfill!30, rounded corners=3pt] (0.0, 0.0) rectangle (7.25, 3.30);
+  \node[font=\scriptsize\bfseries, text=failred!85!black, anchor=west] at (0.20, 3.04) {Static $\NCNS^{\text{2-sided}}/R$: $2^3{=}8$ test maps $\Theta_{u_0}$};
+
+  \node[draw=black!75, fill=white, rounded corners=1.5pt, inner sep=2.2pt, font=\scriptsize\bfseries] (r) at (3.62, 2.58) {$x_0$};
+
+  \node[draw=black!65, fill=white, circle, inner sep=1.2pt] (l1a) at (1.92, 1.98) {};
+  \node[draw=black!65, fill=white, circle, inner sep=1.2pt] (l1b) at (5.32, 1.98) {};
+  \draw[black!75, line width=0.75pt] (r) -- node[above left=-1pt, font=\scriptsize] {$a_1$} (l1a);
+  \draw[black!75, line width=0.75pt] (r) -- node[above right=-1pt, font=\scriptsize] {$a_2$} (l1b);
+
+  \node[draw=black!65, fill=white, circle, inner sep=1.1pt] (l2a) at (1.07, 1.38) {};
+  \node[draw=black!65, fill=white, circle, inner sep=1.1pt] (l2b) at (2.77, 1.38) {};
+  \node[draw=black!65, fill=white, circle, inner sep=1.1pt] (l2c) at (4.47, 1.38) {};
+  \node[draw=black!65, fill=white, circle, inner sep=1.1pt] (l2d) at (6.17, 1.38) {};
+  \draw[black!75, line width=0.7pt] (l1a) -- (l2a); \draw[black!75, line width=0.7pt] (l1a) -- (l2b);
+  \draw[black!75, line width=0.7pt] (l1b) -- (l2c); \draw[black!75, line width=0.7pt] (l1b) -- (l2d);
+
+  \foreach \idx/\xp/\wtxt in {1/0.64/{$111$}, 2/1.50/{$112$}, 3/2.34/{$121$}, 4/3.20/{$122$},
+                              5/4.04/{$211$}, 6/4.90/{$212$}, 7/5.74/{$221$}, 8/6.60/{$222$}} {
+    \node[draw=failred!85!black, fill=white, rounded corners=1.2pt, inner sep=1.6pt, font=\scriptsize] (lf\idx) at (\xp, 0.72) {\wtxt};
+  }
+  \draw[black!75, line width=0.65pt] (l2a) -- (lf1.north); \draw[black!75, line width=0.65pt] (l2a) -- (lf2.north);
+  \draw[black!75, line width=0.65pt] (l2b) -- (lf3.north); \draw[black!75, line width=0.65pt] (l2b) -- (lf4.north);
+  \draw[black!75, line width=0.65pt] (l2c) -- (lf5.north); \draw[black!75, line width=0.65pt] (l2c) -- (lf6.north);
+  \draw[black!75, line width=0.65pt] (l2d) -- (lf7.north); \draw[black!75, line width=0.65pt] (l2d) -- (lf8.north);
+
+  \node[font=\scriptsize, text=failred!85!black, align=center] at (3.62, 0.24) {Each $L_{0,r}$ term covers $\le 1$ leaf $\implies \ge 8$ terms};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Quantitative and structural view of the ring-universal dynamic-versus-static monomial separation (Theorem~\ref{thm:nc-pc-ns}(3)).} \textbf{(a)}~Exact $\log_2$-scale monomial counts for $n = 1,\dots,12$: the $(2k+1)n+3$-line dynamic $\NCPC^{\mathrm{left}}/R$ refutation uses exactly $\frac{k^2+5k+2}{2}\,n + 4$ monomials ($8n+4$ for $k=2$, $13n+4$ for $k=3$; solid/dash-dotted green), whereas every static $\NCNS^{\text{2-sided}}/R$ certificate requires $\ge k^n$ distinct monomials (solid/dashed red). \textbf{(b)}~At $k=2, n=3$, dynamic $\NCPC^{\mathrm{left}}$ chains $x_0 \to x_1 \to x_2 \to x_3$ linearly without branching, while the $2^3 = 8$ stack-deletion homomorphisms $\Theta_{u_0}$ ($u_0 \in \{a_1,a_2\}^3$, abbreviated by index strings $111,\dots,222$) force at least one distinct monomial in $\bigcup_r \supp(L_{0,r})$ per leaf.}
+\label{fig:ncpc-vs-ncns}
+\end{figure}

@@ -1,0 +1,129 @@
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  solved/.style={draw=okgreen!85!black, solid, rounded corners=2.5pt, line width=0.95pt, fill=okgreenfill, align=center, inner sep=4pt},
+  openbox/.style={draw=opengrey, dashed, rounded corners=2.5pt, line width=0.9pt, fill=opengreyfill, align=center, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt, draw=black!75}
+]
+
+\node[draw=black!35, rounded corners=2.5pt, fill=black!2, inner sep=3.5pt] (legend) at (0, 10.38) {%
+  \tikz[baseline=-0.5ex]{\draw[okgreen!85!black, solid, line width=0.95pt, fill=okgreenfill, rounded corners=1.2pt] (0,-0.12) rectangle (0.48,0.16);}~%
+  \textbf{Green (solid) = solved / proved}\qquad\quad
+  \tikz[baseline=-0.5ex]{\draw[opengrey, dashed, line width=0.9pt, fill=opengreyfill, rounded corners=1.2pt] (0,-0.12) rectangle (0.48,0.16);}~%
+  \textbf{Gray (dashed) = open before this paper}%
+};
+
+\draw[black!50, rounded corners=3.5pt, line width=0.65pt, fill=white] (-7.95, 2.05) rectangle (7.95, 9.75);
+\node[font=\footnotesize\bfseries, anchor=west] at (-7.70, 9.42) {\textsf{(A) Non-Commutative Algebraic Proof Systems (Theorem~\ref{thm:nc-pc-ns}, Section~\ref{sec:nc-pc-ns})}};
+
+\node[font=\scriptsize\bfseries, text=black!75, anchor=west] at (-7.70, 8.82) {BEFORE};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=west] at (-7.70, 5.02) {AFTER};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (a_b1) at (-5.20, 7.25) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, 8.20) {Comm.\ PC/NS \& Formulas};
+\node[font=\scriptsize, align=center] at (-5.20, 7.45) {Known baselines~\cite{BIKPP94,CEI96,Nis91,LTW18}:\\commuting PC/NS degree \&\\NC formula proofs over fields};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, 6.32) {Established (kept green)};
+
+\node[openbox, minimum width=4.85cm, minimum height=2.52cm] (a_b2) at (0.0, 7.25) {};
+\node[font=\scriptsize\bfseries, text=opengrey!90!black] at (0.0, 8.20) {Dynamic vs.\ Static (Ring $R$)};
+\node[font=\Large\bfseries, text=opengrey!90!black] at (0.0, 7.35) {?};
+\node[font=\scriptsize, align=center] at (0.0, 6.52) {$\NCPC^{\mathrm{left}}/R$ vs.\ $\NCNS^{\text{2-sided}}/R$\\monomial gap over any ring $R$};
+
+\node[openbox, minimum width=4.85cm, minimum height=2.52cm] (a_b3) at (5.20, 7.25) {};
+\node[font=\scriptsize\bfseries, text=opengrey!90!black] at (5.20, 8.20) {All-Field \& 1-/2-Sided Gaps};
+\node[font=\Large\bfseries, text=opengrey!90!black] at (5.20, 7.35) {?};
+\node[font=\scriptsize, align=center] at (5.20, 6.52) {Uniform $\operatorname{char}\F{=}2$ separation,\\simulation cost \& side gaps};
+
+\draw[arr, draw=okgreen!80!black] (a_b1.south) -- node[right=2pt, font=\scriptsize, text=okgreen!80!black] {preserved} (-5.20, 4.86);
+\draw[arr] (a_b2.south) -- node[right=2pt, font=\scriptsize\bfseries] {Thm.~\ref{thm:nc-pc-ns}(3)} (0.0, 4.86);
+\draw[arr] (a_b3.south) -- node[right=2pt, font=\scriptsize\bfseries] {Thm.~\ref{thm:nc-pc-ns}(1)--(2)} (5.20, 4.86);
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (a_a1) at (-5.20, 3.60) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, 4.55) {Comm.\ PC/NS \& Formulas};
+\node[font=\scriptsize, align=center] at (-5.20, 3.78) {Preserved baseline~\cite{BIKPP94,CEI96,Nis91,LTW18}\\(commuting $(a_1{+}\dots{+}a_k)^n$\\has only $O_k(n^{k-1})$ terms)};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, 2.66) {Solved baseline};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (a_a2) at (0.0, 3.60) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (0.0, 4.55) {NEW: Ring-Universal Gap};
+\begin{scope}[shift={(-1.75, 3.04)}]
+  \draw[->, black!70, line width=0.6pt] (0,0) -- (3.50,0);
+  \draw[->, black!70, line width=0.6pt] (0,0) -- (0,1.16);
+  \draw[failred, line width=1.25pt, dashed] (0.15,0.14) .. controls (1.45,0.26) and (2.35,0.60) .. (3.20,1.10);
+  \draw[okgreen!85!black, line width=1.3pt] (0.15,0.18) -- (3.20,0.38);
+  \node[font=\scriptsize\bfseries, text=failred!85!black, anchor=west] at (0.15, 0.94) {Static $\ge k^n$};
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=east] at (3.42, 0.16) {Dyn.\ $O(k^2 n)$};
+\end{scope}
+\node[font=\scriptsize] at (0.0, 2.62) {Deg.\ $2$ vs.\ $\ge n{+}1$ (every $R\neq 0$)};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (a_a3) at (5.20, 3.60) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (5.20, 4.55) {NEW: All-Field Dichotomies};
+\node[draw=okgreen!65!black, fill=white, rounded corners=1.5pt, inner sep=2.5pt, font=\scriptsize, align=center] at (5.20, 3.62) {%
+  $\PC{=}0$ vs.\ $\NCPC{=}\infty$ (all $\F$)\\[-1pt]
+  1-sided $\infty$ vs.\ 2-sided $3$\\[-1pt]
+  $\deg d$ vs.\ $(d{-}1)n{+}1$%
+};
+\node[font=\scriptsize] at (5.20, 2.62) {$M_2(\overline{\F})$ + exact $\mathcal{C}_n$ simulation};
+
+\draw[black!50, rounded corners=3.5pt, line width=0.65pt, fill=white] (-7.95, -6.20) rectangle (7.95, 1.50);
+\node[font=\footnotesize\bfseries, anchor=west] at (-7.70, 1.18) {\textsf{(B) Full-Erasure Rich-Gate Semantic Frege Space \& DAG Depth (Theorem~\ref{thm:frege-space}, Section~\ref{sec:frege-space})}};
+
+\node[font=\scriptsize\bfseries, text=black!75, anchor=west] at (-7.70, 0.58) {BEFORE};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=west] at (-7.70, -3.22) {AFTER};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (b_b1) at (-5.20, -0.98) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, -0.02) {Low-CC \& Bounded-Wt.\ CP};
+\node[font=\scriptsize, align=center] at (-5.20, -0.78) {Known baselines~\cite{GPT15,HN12,GooP18}:\\unbounded CP has space~$5$;\\2-party low-CC length--space};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, -1.90) {Established (kept green)};
+
+\node[openbox, minimum width=4.85cm, minimum height=2.52cm] (b_b2) at (0.0, -0.98) {};
+\node[font=\scriptsize\bfseries, text=opengrey!90!black] at (0.0, -0.02) {Multiparty Group Gates $\mathcal{G}_D$};
+\node[font=\Large\bfseries, text=opengrey!90!black] at (0.0, -0.88) {?};
+\node[font=\scriptsize, align=center] at (0.0, -1.72) {$|G|$-free space--download \&\\$T{=}\infty$ DAG depth (fin./virt.-ab.)};
+
+\node[openbox, minimum width=4.85cm, minimum height=2.52cm] (b_b3) at (5.20, -0.98) {};
+\node[font=\scriptsize\bfseries, text=opengrey!90!black] at (5.20, -0.02) {Halfspaces + Mod-$q$ vs.\ $\PC/\F_2$};
+\node[font=\Large\bfseries, text=opengrey!90!black] at (5.20, -0.88) {?};
+\node[font=\scriptsize, align=center] at (5.20, -1.72) {Closed-form download trade-off\\(zero internal-step cap) vs.\ $\PC/\F_2$};
+
+\draw[arr, draw=okgreen!80!black] (b_b1.south) -- node[right=2pt, font=\scriptsize, text=okgreen!80!black] {preserved} (-5.20, -3.38);
+\draw[arr] (b_b2.south) -- node[right=2pt, font=\scriptsize\bfseries] {Thm.~\ref{thm:frege-space}(a)} (0.0, -3.38);
+\draw[arr] (b_b3.south) -- node[right=2pt, font=\scriptsize\bfseries] {Thm.~\ref{thm:frege-space}(b)} (5.20, -3.38);
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (b_a1) at (-5.20, -4.64) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, -3.68) {Low-CC \& Bounded-Wt.\ CP};
+\node[font=\scriptsize, align=center] at (-5.20, -4.46) {Preserved baseline~\cite{GPT15,HN12,GooP18}\\(explains why download count $T_{\mathrm{dl}}$\\must enter the space trade-off)};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (-5.20, -5.58) {Solved baseline};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (b_a2) at (0.0, -4.64) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (0.0, -3.68) {NEW: $|G|$-Free Space \& Depth};
+\begin{scope}[shift={(-1.75, -5.18)}]
+  \fill[failredfill!65] (0.05,0.05) -- (0.05,0.92) -- (2.50,0.05) -- cycle;
+  \draw[->, black!70, line width=0.6pt] (0,0) -- (3.50,0);
+  \draw[->, black!70, line width=0.6pt] (0,0) -- (0,1.12);
+  \draw[okgreen!85!black, line width=1.25pt] (0.05,0.92) -- (2.50,0.05);
+  \node[font=\scriptsize, text=failred!80!black] at (0.82, 0.28) {ruled out};
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=west] at (1.28, 0.84) {$S_{\mathrm{grp}} {+} \log T_{\mathrm{dl}}$};
+  \node[font=\scriptsize, anchor=east] at (3.48, 0.22) {$\log T_{\mathrm{dl}}$};
+\end{scope}
+\node[font=\scriptsize] at (0.0, -5.62) {Peter--Weyl; DAG $d_{\mathrm{grp}}{=}\Omega_d(K)$};
+
+\node[solved, minimum width=4.85cm, minimum height=2.52cm] (b_a3) at (5.20, -4.64) {};
+\node[font=\scriptsize\bfseries, text=okgreen!80!black] at (5.20, -3.68) {NEW: Halfspaces + Mod-$q$};
+\begin{scope}[shift={(3.45, -5.08)}]
+  \draw[black!65, line width=0.6pt] (0,0) -- (3.50,0);
+  \fill[okgreen!80!black] (0.45,0) rectangle (1.35,0.22);
+  \fill[failred!75!black] (2.10,0) rectangle (3.00,0.88);
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black] at (0.90, 0.42) {space $3$};
+  \node[font=\scriptsize\bfseries, text=failred!85!black] at (2.55, 1.06) {$\Omega(N)$};
+  \node[font=\scriptsize] at (0.90, -0.20) {$\PC/\F_2$};
+  \node[font=\scriptsize] at (2.55, -0.20) {Rich Frege};
+\end{scope}
+\node[font=\scriptsize] at (5.20, -5.62) {Trade-off on $\Tseitin_2 \circ \IP_K$};
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Before-and-after visual summary of our non-commutative algebraic and rich-gate semantic Frege results (all unconditionally verified in Lean~4).} Both panels keep prior established baselines green in both BEFORE and AFTER while conserving all three regimes one-to-one. Panel~(A) covers Theorem~\ref{thm:nc-pc-ns}: ring-universal exponential monomial separation between dynamic $\NCPC^{\mathrm{left}}$ and static $\NCNS^{\text{2-sided}}$, all-field soundness, and one-sided versus two-sided dichotomies. Panel~(B) covers Theorem~\ref{thm:frege-space}: group-order-independent space--download and arbitrary-size decision-DAG depth bounds for multiparty group-product gates, plus closed-form unbounded-weight halfspace and modular-congruence trade-offs separating rich-gate Frege from line-space-$3$ $\PC/\F_2$.}
+\label{fig:before-after}
+\end{figure}

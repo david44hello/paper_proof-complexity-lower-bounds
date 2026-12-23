@@ -1,0 +1,97 @@
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  inb/.style={draw=opengrey, dashed, rounded corners=2.5pt, line width=0.9pt, fill=opengreyfill, align=left, inner sep=4.5pt},
+  midb/.style={draw=okgreen!85!black, solid, rounded corners=2.5pt, line width=0.9pt, fill=okgreenfill, align=left, inner sep=4.5pt},
+  outb/.style={draw=failred, very thick, double=white, double distance=0.75pt, rounded corners=2.5pt, fill=failredfill, align=left, inner sep=4.5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt, draw=black!80}
+]
+
+\node[draw=black!45, fill=black!3, rounded corners=2.5pt, inner sep=4pt, minimum width=14.90cm, font=\footnotesize\bfseries, align=center] (hdr) at (7.45, 5.90) {%
+  Proof-by-Contradiction Pipeline (Thm.~\ref{thm:frege-space}): Small Space \& Few Downloads $\implies p_T > 0$, contradicting $\bot \in \mathcal{D}_T$%
+};
+
+\node[inb, text width=4.45cm, minimum height=1.55cm] (g1) at (2.40, 4.46) {%
+  \textbf{1a. Group Gates ($\mathcal{G}_D$)}\\[1pt]
+  Peter--Weyl SVD (Lem.~\ref{lem:peter-weyl}):\\
+  $\nu_{r_0}^{\C}(\Sat(\mathcal{D}_t)) \le (2\Lambda{+}1)^{S_{\mathrm{grp}}}$,\\
+  BNS factor $(1-2^{-d})^{K/2^d}$.%
+};
+\node[inb, text width=4.45cm, minimum height=1.55cm] (g2) at (2.40, 2.34) {%
+  \textbf{1b. $\LTF_{W=\infty} \cup \mathrm{lin}_{\Z_q}$}\\[1pt]
+  Nisan + Lindsey (Lem.~\ref{lem:ltf-lindsey}):\\
+  $|\E[\one_{\Sat(\mathcal{D}_t)}(-1)^{\IP_K}]|$\\
+  $\le \frac{\varepsilon_0}{2}\one[S_{\LTF}\ge 1] + 2^{B-K/2}$.%
+};
+
+\node[midb, text width=4.25cm, minimum height=2.86cm] (bayes) at (7.60, 3.40) {%
+  \textbf{2. Single-Block Stability}\\[2pt]
+  Freeze blocks $i \neq i^*$ so each global gate restricts to block~$i^*$.\\[2pt]
+  Bayes conditioning shifts $p_t = \Pr_{\mu_{\alpha_t}}[\Sat(\mathcal{D}_t)]$ by:\\
+  \textbullet\ $< 6\varepsilon_0$ in Part~(a)\\
+  \textbullet\ $\le \frac{68}{63}\varepsilon_0$ in Part~(b).%
+};
+
+\node[outb, text width=4.25cm, minimum height=2.86cm] (ad) at (12.60, 3.40) {%
+  \textbf{3. Density Contradiction}\\[2pt]
+  Maintain $\alpha_t \in \mathcal{H}$ on $\blk(\mathcal{A}_t)$:\\
+  inferences \& erasures never lower $p_t$; $\le 2w_0 T_{\mathrm{dl}}$ block edits keep $p_T > 0$, contradicting $\bot \in \mathcal{D}_T$.%
+};
+
+\draw[arr] (g1.east) -- (bayes.west |- g1.east);
+\draw[arr] (g2.east) -- (bayes.west |- g2.east);
+\draw[arr] (bayes.east) -- (ad.west);
+
+\draw[black!45, rounded corners=3pt, line width=0.65pt, fill=white] (0.0, -2.42) rectangle (14.90, 1.32);
+\node[font=\footnotesize\bfseries, anchor=west] at (0.28, 1.00) {\textsf{Visualizing Stage 3: Amortized Density Walk $p_t = \Pr_{\mu_{\alpha_t}}[\Sat(\mathcal{D}_t)]$}};
+
+\begin{scope}[shift={(1.30, -1.78)}]
+  \fill[okgreenfill!75] (0, 0.66) rectangle (10.2, 2.18);
+  \fill[failredfill!45] (0, 0.0) rectangle (10.2, 0.66);
+
+  \draw[okgreen!75!black, dashed, line width=0.8pt] (0, 0.66) -- (10.2, 0.66);
+  \draw[black!35, dotted, line width=0.6pt] (0, 2.18) -- (10.2, 2.18);
+
+  \draw[->, black!80, line width=0.8pt] (0, 0) -- (10.45, 0);
+  \draw[->, black!80, line width=0.8pt] (0, 0) -- (0, 2.48);
+  \node[font=\scriptsize\bfseries, anchor=east] at (-0.12, 2.18) {$1$};
+  \node[font=\scriptsize\bfseries, anchor=east] at (-0.12, 0.0) {$0$};
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=east] at (-0.12, 0.66) {$p_{\min}{>}0$};
+  \node[font=\scriptsize\bfseries, rotate=90, anchor=south] at (-0.82, 1.12) {$p_t$};
+
+  \draw[okgreen!85!black, line width=1.45pt]
+    (0.0, 2.18) -- (1.30, 2.18) -- (1.30, 1.98)
+    -- (2.85, 1.98) -- (2.85, 1.77)
+    -- (4.40, 1.77) -- (4.40, 1.57)
+    -- (5.95, 1.57) -- (5.95, 1.36)
+    -- (7.50, 1.36) -- (7.50, 1.15)
+    -- (9.05, 1.15) -- (9.05, 0.94)
+    -- (10.2, 0.94);
+
+  \fill[okgreen!85!black] (0.0, 2.18) circle (0.075);
+  \fill[okgreen!85!black] (10.2, 0.94) circle (0.075);
+  \fill[failred] (10.2, 0.0) circle (0.075);
+
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=south west] at (0.65, 2.22) {flat on inference / erasure};
+  \draw[->, okgreen!80!black, line width=0.65pt] (2.08, 2.20) -- (2.08, 2.02);
+
+  \node[font=\scriptsize, text=black!80, anchor=west] at (4.72, 1.80) {block edit: drop $\le 6\varepsilon_0$ (or $\frac{68}{63}\varepsilon_0$)};
+  \draw[->, black!70, line width=0.65pt] (4.70, 1.76) -- (4.45, 1.67);
+
+  \node[font=\scriptsize\bfseries, text=okgreen!80!black, anchor=west] at (10.55, 0.98) {$p_T \ge p_{\min} > 0$};
+  \node[font=\scriptsize\bfseries, text=failred!85!black, anchor=west] at (10.55, 0.14) {$\bot \in \mathcal{D}_T \Rightarrow p_T{=}0$};
+  \draw[<->, failred!85!black, line width=0.9pt] (10.02, 0.08) -- (10.02, 0.86);
+  \node[font=\scriptsize\bfseries, text=failred!85!black, anchor=east] at (9.90, 0.34) {Contradiction!};
+
+  \node[font=\scriptsize, anchor=north] at (0.0, -0.06) {$t{=}0$};
+  \node[font=\scriptsize, anchor=north] at (5.10, -0.06) {proof step $t$ ($\le 2w_0 T_{\mathrm{dl}}$ total block edits)};
+  \node[font=\scriptsize, anchor=north] at (10.2, -0.06) {$t{=}T$};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Proof-by-contradiction pipeline and amortized density walk proving Theorem~\ref{thm:frege-space}.} Top: single-block discrepancy bounds from the Peter--Weyl SVD cylinder-norm lemma (Lemma~\ref{lem:peter-weyl}, dashed gray) and Nisan's Greater-Than protocol plus Lindsey's lemma (Lemma~\ref{lem:ltf-lindsey}, dashed gray) feed exact single-block Bayes conditioning stability (solid green) into amortized Atserias--Dalmau density maintenance (double-bordered red). Bottom: assuming small space ($s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$) and few downloads keeps $p_t = \Pr_{\mu_{\alpha_t}}[\Sat(\mathcal{D}_t)]$ non-decreasing across all internal inferences and erasures while dropping by at most $6\varepsilon_0$ (Part~(a)) or $\frac{68}{63}\varepsilon_0$ (Part~(b)) per block edit, leaving $p_T > 0$ in contradiction to $\bot \in \mathcal{D}_T$.}
+\label{fig:frege-space-pipeline}
+\end{figure}

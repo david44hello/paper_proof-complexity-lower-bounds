@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{235,250,232}
+\definecolor{failred}{RGB}{165,20,35}
+\definecolor{failredfill}{RGB}{235,162,162}
+\definecolor{opengrey}{RGB}{95,95,100}
+\definecolor{opengreyfill}{RGB}{212,212,216}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={Dynamic Non-Commutative Proofs Beat Static Certificates; Rich-Gate Frege Trades Space},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\blk}{\operatorname{blk}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\NCPC}{\mathrm{NC\text{-}PC}}
+\newcommand{\NCNS}{\mathrm{NC\text{-}NS}}
+\newcommand{\GIP}{\mathrm{GIP}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\LTF}{\mathrm{LTF}}
+\newcommand{\Tseitin}{\mathrm{Tseitin}}
+
+\newcommand{\paperversion}{1.31}
+\newcommand{\paperdate}{December 4, 2026}
+\newcommand{\paperfirstdate}{November 30, 2026}
+
+\title[Dynamic Non-Commutative Proofs; Rich-Gate Frege Space]{Dynamic Non-Commutative Proofs Beat Static Certificates; Rich-Gate Frege Trades Space}
+\author{Dave Goel}
+
+
+\skip\footins=7pt plus 11pt minus 3pt
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.60}
+
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
+\begin{document}
+
+\maketitle
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-04, 17:45 UTC} --- v1.31: \href{https://doi.org/10.5281/zenodo.24840248}{doi:10.5281/zenodo.24840248} (latest \href{https://doi.org/10.5281/zenodo.24840247}{24840247}) $\cdot$ \href{https://hexagonmath.org/2612.00453}{Hexagon 2612.00453}
+\item \textbf{2026-12-23, 04:22 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25551585}{doi:10.5281/zenodo.25551585} $\cdot$ \href{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/p3c-v2}{GitHub v2}
+\end{itemize}
+Self-contained companion paper presenting the non-commutative algebraic and rich-gate Frege space lower bounds first announced on November 30, 2026 in the broader archive article~\cite{GoelArchive}: \url{https://hexagonmath.org/2611.01491}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000017} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1} registers 21 selected statements, covering the broader focused suite including 12 targets for~Theorems~1.1 and~1.2 of this paper, on tag \url{https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean} ). All 22 checked statements (the 22 Lean statements mapped to this paper among 38 total declarations in the repository: Theorems~1.1 and~1.2, Lemmas~3.1 and~3.2, Remark~2.1, and the in-text matrix-solution and vertex-parity claims of~Sections~2--3) are proved unconditionally using only Lean's three standard axioms (the open conjectures in~Section~4 and the broader archive article~\cite{GoelArchive} lie outside this 22-statement map).}
+\setcounter{footnote}{2}
+\vspace{-12pt}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24840248}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/IFERB.RJPVP}{mathpreprints.org/IFERB.RJPVP}
+\end{center}
+
+\begin{abstract}
+We prove two unconditional lower-bound theorems in algebraic and space-bounded proof complexity, establishing when step-by-step proofs outperform one-shot certificates and when rich semantic proofs must trade working memory against input axiom loads.
+
+First, over every nonzero associative ring with~$1$, we construct a small system of non-commutative polynomial equations that admits a quadratic-degree, polynomial-size step-by-step refutation in left polynomial calculus yet forces exponentially many written-out monomials in every static two-sided Nullstellensatz certificate. Over every field (including characteristic~$2$), we also separate commutative from non-commutative refutability, give an exact degree-preserving commutator simulation with explicit monomial-sum overhead, and establish sharp one-sided versus two-sided degree dichotomies. Second, for full-erasure semantic Frege systems whose lines combine either multiparty (number-on-forehead) group-product gates over finite bounded-dimension or finite and infinite virtually-abelian groups, or unbounded-weight real halfspaces and modular congruences, we prove explicit space--download trade-offs on lifted formulas and linear decision-DAG depth lower bounds in the group cases, separating these rich-gate systems from constant-space polynomial calculus over~$\F_2$.\hspace{0.2em}\footnotemark[2]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Since Cook and Reckhow~\cite{CR79} formulated propositional proof complexity as the structural program for separating $\mathsf{NP}$ from $\mathsf{coNP}$, the field has mapped a rich hierarchy of algebraic and space-bounded proof systems---surveyed by Kraj\'{i}\v{c}ek~\cite{Kra19}, Razborov~\cite{Raz16}, Nordstr\"om~\cite{Nor13}, and Fleming, Kothari, and Pitassi~\cite{FKP19}. Two foundational axes govern proof power across this hierarchy: the gap between \emph{dynamic} (line-by-line) and \emph{static} (one-shot) algebraic reasoning, and the trade-off between \emph{working memory} (proof space) and \emph{input loads} (axiom downloads) when proof lines can compute expressive non-Boolean or geometric predicates.
+
+\input{fig1_before_after.tex}
+
+This paper establishes sharp unconditional lower bounds along both axes (summarized in Figure~\ref{fig:before-after} and Table~\ref{tab:summary}):
+
+\begin{enumerate}
+  \item \emph{Free-variable non-commutative algebraic proof systems (Section~\ref{sec:nc-pc-ns}).} We compare two ways to certify that polynomial equations in non-commuting variables have no solution: building the contradiction step by step, or writing it down all at once. In commuting variables, Nullstellensatz and polynomial calculus were introduced by Beame, Impagliazzo, Kraj\'{i}\v{c}ek, Pitassi, and Pudl\'ak~\cite{BIKPP94} and Clegg, Edmonds, and Impagliazzo~\cite{CEI96}; non-commutative algebraic computation has been studied since Nisan~\cite{Nis91}, and Li, Tzameret, and Wang~\cite{LTW18} characterized propositional proofs via non-commutative formulas over fields. To our knowledge, no prior result established an exact exponential separation ($\ge k^n$ versus $O(k^2 n)$ written-out monomials) between static two-sided non-commutative Nullstellensatz ($\NCNS^{\text{2-sided}}$) and dynamic left polynomial calculus ($\NCPC^{\mathrm{left}}$) uniformly across every nonzero unital associative ring~$R$. Over every field $\F$ (including $\operatorname{char}\F = 2$), we also exhibit a system that the commutative rules refute although it has a solution in $2 \times 2$ matrices over the algebraic closure $\overline{\F}$ (so no non-commutative refutation exists), prove exact degree-preserving commutator simulation with explicit monomial-sum overhead, and establish exact one-sided versus two-sided degree dichotomies. (The exponential bound counts written-out monomials; as an algebraic formula, the static multiplier has size $O(kn)$, Remark~\ref{rem:nc-formula-size}.)
+  \item \emph{Proof space for rich-gate semantic Frege systems (Section~\ref{sec:frege-space}).} Here a proof holds formulas in a working memory; at each step it may load (download) an input axiom, draw a sound logical conclusion, or erase, and we ask how much memory it needs. Proof space was introduced and developed in~\cite{ET01,AD08,BN08,BN11,Nor13}. Galesi, Pudl\'ak, and Thapen~\cite{GPT15} proved super-constant space lower bounds for bounded-weight cutting planes alongside a constant space-$5$ upper bound for unbounded-weight cutting planes (ruling out pure space lower bounds without a length or load bound). Huynh and Nordstr\"om~\cite{HN12} and G\"o\"os and Pitassi~\cite{GooP18} proved length--space lower bounds for semantic cutting planes with unbounded weights and for other proof systems whose lines have low randomized communication cost. To our knowledge, no prior work established group-order-independent space--download trade-offs or arbitrary-size decision-DAG depth bounds for semantic Frege systems using fixed-target-count ($\tau$) group-product gates over finite non-abelian groups of bounded irreducible representation dimension or infinite virtually-abelian groups of bounded index. We also prove an explicit closed-form download-count trade-off (allowing unlimited zero-download internal inferences) for lines mixing unbounded-real-weight halfspaces with polynomial-modulus congruences on lifted expander Tseitin axioms, which polynomial calculus over $\F_2$ ($\PC/\F_2$) refutes in constant line space. Here $N$ counts the variables of the base formula before lifting; the lifted formula has $\Theta(N^2)$ variables in the group case (and $\Theta(N^2(\log N)^2)$ with halfspaces).
+\end{enumerate}
+
+Sections~\ref{sec:nc-pc-ns} and~\ref{sec:frege-space} are modular and independently readable; all proofs are self-contained modulo standard representation theory, discrepancy, and expander-Tseitin width bounds~\cite{Ser77,CG88,BNS92,Nis93,BW01,AD08}. Two conjectures and natural open boundaries at each theorem are collected in Section~\ref{sec:discussion}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{5.05cm}>{\raggedright\arraybackslash}p{2.35cm}@{}}
+\toprule
+\textbf{Proof Model / Domain} & \textbf{Upper Bound / Benchmark} & \textbf{Unconditional Lower Bound (This Paper)} & \textbf{Result} \\
+\midrule
+Non-comm.\ algebra over any nonzero ring $R$ &
+$\NCPC^{\mathrm{left}}/R$: degree~$2$, $O(k^2 n)$ monomials on $\mathcal{F}_{\mathrm{exp},k}^{(n)}$ &
+Every full $\NCNS^{\text{2-sided}}/R$ needs degree $\ge n + 1$ and $\ge k^n$ written-out monomials (tight) &
+Thm.~\ref{thm:nc-pc-ns}(3) \\
+\addlinespace[3pt]
+All fields $\F$ ($\operatorname{char}\F$ arbitrary) &
+$\PC/\F$ degree~$0$ on $\mathcal{F}_{\mathrm{proj}}$; exact $\PC/\F$ simulation with $\mathcal{C}_n$ &
+$\NCPC^{\text{2-sided}}/\F(\mathcal{F}_{\mathrm{proj}}) = \infty$; one-sided vs.\ two-sided $\infty$ and $d$ vs.\ $(d-1)n+1$ dichotomies &
+\mbox{Thm.~\ref{thm:nc-pc-ns}(1)--(2)} \\
+\addlinespace[3pt]
+Group-product Frege ($\mathcal{G}_D$, $\mathrm{NOF}$) &
+$\PC/\F_2$ on $\Tseitin_2 \circ \GIP_{r_0,K}$: degree $d+1$, line space~$3$ &
+$s_{\mathrm{ax}} w_0 > D_{\mathrm{AD}}$ or $12 w_0 T_{\mathrm{dl}}(2\Lambda+1)^{S_{\mathrm{grp}}}(1-2^{-d})^{K/2^d} \ge 1$; $T=\infty$ DAG depth $\ge \frac{K}{4^d\ln(2(\Lambda+1))}$ &
+Thm.~\ref{thm:frege-space}(a), Lem.~\ref{lem:peter-weyl} \\
+\addlinespace[3pt]
+Halfspaces $\LTF_{W=\infty}$ + mod-$q$ $\mathrm{lin}_{\Z_q}$ &
+$\PC/\F_2$ on $\Tseitin_2 \circ \IP_K$: degree~$2$, line space~$3$ &
+$s_{\mathrm{ax}} w_0 > D_{\mathrm{AD}}$ or $2B_{\LTF} + 2S_{\mathrm{lin}}\lceil\log_2 Q\rceil + 2\log_2(8w_0 T_{\mathrm{dl}}) > K$ (zero internal-inference cap) &
+Thm.~\ref{thm:frege-space}(b), Lem.~\ref{lem:ltf-lindsey} \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{\textbf{Overview of our non-commutative algebraic and rich-gate semantic Frege space lower bounds.} All four rows are unconditionally verified in Lean~4.}
+\label{tab:summary}
+\end{table}
+
+\subsection{Notation Overview and Statements of the Main Theorems}\label{subsec:main-theorems}
+
+These symbols are needed only for the formal statements below (each is defined in full at the start of Sections~\ref{sec:nc-pc-ns} and~\ref{sec:frege-space}):
+\begin{itemize}
+  \item \emph{Section~\ref{sec:nc-pc-ns}:} $R\langle X\rangle$ is the free associative algebra over a nonzero unital associative ring $R$; $\NCPC^{\mathrm{left/right/2\text{-}sided}}$ denotes dynamic polynomial calculus with left, right, or two-sided variable multiplication; $\NCNS^{\mathrm{left/2\text{-}sided}}$ denotes static Nullstellensatz certificates; $\mathcal{F}_{\mathrm{comm}}$ is the image of $\mathcal{F}$ under abelianization; and $|p|_{\mathrm{mon}}$ counts nonzero monomials in $p$.
+  \item \emph{Section~\ref{sec:frege-space} (lifted formulas):} $F$ is an unsatisfiable $w_0$-CNF (conjunctive normal form with at most $w_0$ literals per clause) on $N$ base variables admitting an Atserias--Dalmau $D_{\mathrm{AD}}$-extendable partial-assignment family~\cite{AD08}. In a lifted formula $F \circ g$, each base variable of $F$ is replaced by a gadget $g$ on a fresh block of bits, and each base clause $C \in F$ is downloadable as \emph{one semantic block-axiom} $C \circ g$; specifically, $\GIP_{r_0,K}(\mathbf{y}) := \bigoplus_{j=1}^K \prod_{a=1}^{r_0} y_j^{(a)}$ is the $r_0$-party generalized inner product on $r_0 K$ bits, $\IP_K := \GIP_{2,K}$ is the $2$-party inner product, $\Tseitin_2$ is the unsatisfiable mod-$2$ vertex-parity formula of a simple $3$-regular expander graph with odd total charge, and $\PC/\F_2$ is ordinary polynomial calculus over the two-element field $\F_2$ (in $\Tseitin_2 \circ g$, the $4$ clauses of each vertex can also be bundled into one algebraic vertex-parity axiom; see Section~\ref{sec:frege-space}).
+  \item \emph{Section~\ref{sec:frege-space} (space and gates):} A full-erasure non-monotone semantic Frege refutation tracks total axiom downloads $T_{\mathrm{dl}}$, peak live input axioms $s_{\mathrm{ax}}$, and peak distinct live gates $S_{\mathrm{grp}}$ (or $S_{\LTF}, S_{\mathrm{lin}}$) over $\mathrm{GrpProd}_{r_0}^{(\tau)}/G$ ($r_0$-party $\tau$-target group-product gates), $\LTF_{W=\infty}$ (unbounded-real-weight halfspaces), and $\mathrm{lin}_{\Z_q}$ (mod-$q$ linear congruences).
+\end{itemize}
+
+\noindent\emph{In words (Theorem~\ref{thm:nc-pc-ns}):} With non-commuting variables, a step-by-step proof can be exponentially shorter (counted in written-out monomials) than every one-shot proof over any nonzero ring, and refuting the commuting version of a system need not refute the non-commuting one.
+
+\begin{theorem}[Non-Commutative Polynomial-Calculus and Nullstellensatz Separations]\label{thm:nc-pc-ns}
+Work in the free associative algebra over a field $\F$ or a nonzero unital associative ring $R$ ($1_R \neq 0_R$).
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{All-field matrix-projector soundness and exact commutator simulation:} Over every field $\F$ (including $\operatorname{char}\F = 2$), the system $\mathcal{F}_{\mathrm{proj}} := \{x^2 - x,\, y^2 - y,\, (xy-yx)z - 1\} \subset \F\langle x,y,z\rangle$ obeys $\deg_{\PC/\F}((\mathcal{F}_{\mathrm{proj}})_{\mathrm{comm}}) = 0$ versus $\deg_{\NCPC^{\text{2-sided}}/\F}(\mathcal{F}_{\mathrm{proj}}) = \infty$. For any $\mathcal{F} \subset \F\langle x_1,\dots,x_n\rangle$ with $\max_{A\in\mathcal{F}}\deg(A) \le \deg_{\PC/\F}(\mathcal{F}_{\mathrm{comm}}) =: D \ge 2$ and $\mathcal{C}_n := \{x_i x_j - x_j x_i : i < j\}$, we have $\deg_{\NCPC^{\text{2-sided}}/\F}(\mathcal{F}\cup\mathcal{C}_n) = D$; moreover, if $\Pi$ is a degree-$D$ $\PC/\F$ refutation of $\mathcal{F}_{\mathrm{comm}}$ with $L_{\mathrm{pc}}$ lines, $S_{\mathrm{occ}}$ total monomial occurrences, and used axioms $\mathcal{F}_{\mathrm{used}} \subseteq \mathcal{F}$ of total non-commutative monomial count $S_{\mathrm{ax}} := \sum_{A\in\mathcal{F}_{\mathrm{used}}}|A|_{\mathrm{mon}}$, then $\NCPC^{\text{2-sided}}/\F$ refutes $\mathcal{F}\cup\mathcal{C}_n$ in exact degree $D$ and total monomial-sum size $O(D^3(S_{\mathrm{occ}} + S_{\mathrm{ax}}) + (S_{\mathrm{occ}} + S_{\mathrm{ax}})\log(S_{\mathrm{occ}} + S_{\mathrm{ax}} + 2) + L_{\mathrm{pc}})$.
+  \item[\textup{(2)}] \emph{One-sided vs.\ two-sided and exact degree dichotomies:} Over every field $\F$: on $\{xy - 1,\, y\}$, $\deg_{\NCNS^{\mathrm{left}}} = \deg_{\NCPC^{\mathrm{left}}} = 2$ versus $\deg_{\NCPC^{\mathrm{right}}} = \infty$; on $\{xyz - 1,\, y\}$, $\deg_{\NCNS^{\text{2-sided}}} = \deg_{\NCPC^{\text{2-sided}}} = 3$ versus $\deg_{\NCPC^{\mathrm{left}}} = \deg_{\NCPC^{\mathrm{right}}} = \infty$; and on $\mathcal{F}_d^{(n)} := \{x_0,\, x_1 - x_0^d,\dots, x_n - x_{n-1}^d,\, x_n - 1\}$ ($d \ge 2, n \ge 1$), $\deg_{\NCPC^{\mathrm{left}}} = \deg_{\NCPC^{\text{2-sided}}} = d$ versus $\deg_{\NCNS^{\mathrm{left}}} = \deg_{\NCNS^{\text{2-sided}}} = (d-1)n + 1$.
+  \item[\textup{(3)}] \emph{Exact full two-sided $\ge k^n$ monomial-size separation over every nonzero unital associative ring $R$:} For every nonzero unital associative ring $R$, every $k \ge 2$, and every $n \ge 1$, on $\mathcal{F}_{\mathrm{exp},k}^{(n)} := \{x_0,\, x_1 - \sum_{j=1}^k a_j x_0,\dots, x_n - \sum_{j=1}^k a_j x_{n-1},\, x_n - 1_R\} \subset R\langle x_0,\dots,x_n, a_1,\dots,a_k\rangle$: dynamic $\NCPC^{\mathrm{left}}/R$ refutes $\mathcal{F}_{\mathrm{exp},k}^{(n)}$ in exact degree~$2$, $(2k+1)n + 3$ lines, and $O(k^2 n)$ total monomials, whereas every full two-sided $\NCNS^{\text{2-sided}}/R$ refutation $1_R = \sum_{r=1}^{M_0} L_{0,r} x_0 R_{0,r} + \sum_{t=1}^n \sum_r L_{t,r}(x_t - \sum_{j=1}^k a_j x_{t-1})R_{t,r} + \sum_r P_r(x_n - 1_R)Q_r$ has degree $\ge n + 1$ (attained) and satisfies the tight bound
+  \[
+  \sum_{r=1}^{M_0} |L_{0,r}|_{\mathrm{mon}} \;\ge\; \Bigl|\bigcup_{r=1}^{M_0}\supp(L_{0,r})\Bigr| \;\ge\; k^n.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{In words (Theorem~\ref{thm:frege-space}):} On lifted formulas (each variable replaced by a block of bits), even proofs using rich group-product, halfspace, or congruence lines need large working memory unless they load input axioms very many times, and group-gate decision diagrams need depth proportional to the block length.
+
+\begin{theorem}[Non-Abelian Group-Product and Unbounded-Weight Threshold Frege Space]\label{thm:frege-space}
+Let $F$ be an unsatisfiable $w_0$-CNF ($\bot \notin F$) on $N$ base variables admitting an Atserias--Dalmau $D_{\mathrm{AD}}$-extendable family ($D_{\mathrm{AD}} \ge w_0 \ge 1$), where each base clause $C \in F$ is encoded as one semantic block-axiom (as summarized above, $F \circ g$ replaces each variable of $F$ by $g$ on a fresh block of bits, with $\GIP_{r_0,K}$ and $\IP_K = \GIP_{2,K}$ the generalized and two-party inner products, and $\Tseitin_2$ the unsatisfiable mod-$2$ parity formula of a $3$-regular expander). For $K \ge 1$ and $\delta' \in (0,1)$, set $B_{\mathrm{GT}}(K+1,\delta') := \lceil\log_2(K+2)\rceil(\lceil\log_2(\lceil\log_2(K+2)\rceil/\delta')\rceil + 1) + 1$.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Non-abelian finite and infinite virtually-abelian group-product Frege:} Fix $r_0 = d + 1 \ge 2$, $D \ge 1$, $\tau \ge 1$, and let $\mathcal{G}_D$ consist of all finite groups $G$ with $\max_{\rho \in \widehat{G}}\dim(\rho) \le D$ together with all (finite or infinite) virtually-abelian groups admitting a normal abelian subgroup $A \trianglelefteq G$ of index $[G:A] \le D$. Set $\Lambda := \min(\tau, \sqrt{D\tau}) D^d$ and let $K \ge 2^d$.
+  Then every full-erasure non-monotone semantic $\mathrm{Frege}(\bigcup_{G \in \mathcal{G}_D}\mathrm{GrpProd}_{r_0}^{(\tau)}/G)$ refutation of $F \circ \GIP_{r_0,K}$ with download count $T_{\mathrm{dl}}$, peak axiom space $s_{\mathrm{ax}}$, and live gate pool $S_{\mathrm{grp}}$ satisfies either $s_{\mathrm{ax}} w_0 > D_{\mathrm{AD}}$ or $12 w_0 T_{\mathrm{dl}} (2\Lambda + 1)^{S_{\mathrm{grp}}}(1 - 2^{-d})^{K/2^d} \ge 1$; and every mixed-group decision-DAG $\mathrm{GrpProd}_{r_0}^{(\tau)}$ refutation with no restriction on its size has depth $d_{\mathrm{grp}} \ge \frac{K}{4^d \ln(2(\Lambda + 1))}$.
+  On $3$-regular expander $\Tseitin_2 \circ \GIP_{r_0,K}$ ($N \ge 6$, encoded by its $|V|$ algebraic vertex-parity axioms of total size $O_d(N^2)$) with linear blocks $K = \lceil 4^{d+1}N\rceil$, any $T_{\mathrm{dl}} \le 2^N$ refutation requires $s_{\mathrm{ax}} = \Omega(N)$ or $S_{\mathrm{grp}} > \frac{3N}{\log_2(2\Lambda+1)}$ (at $D = 1$, this covers all degree-$\le d$ polynomial-equality gates over arbitrary finite and infinite abelian groups), whereas syntactic $\PC/\F_2$ refutes the lifted vertex-parity encoding in degree $d+1$, line space~$3$, and $O_d(N^3)$ total monomial occurrences.
+  \item[\textup{(b)}] \emph{Unbounded-real-weight halfspaces plus mixed-modulus congruences:} For every $K \ge 1$ and $Q \ge 2$, every full-erasure non-monotone semantic $\mathrm{Frege}(\LTF_{W=\infty} \cup \bigcup_{q \le Q}\mathrm{lin}_{\Z_q})$ refutation of $F \circ \IP_K$ obeys either $s_{\mathrm{ax}} w_0 > D_{\mathrm{AD}}$ or
+  \[
+  2 B_{\LTF} + 2 S_{\mathrm{lin}}\lceil\log_2 Q\rceil + 2\log_2(8w_0 T_{\mathrm{dl}}) \;>\; K,
+  \]
+  where $B_{\LTF} := 0$ if $S_{\LTF} = 0$ and $B_{\LTF} := S_{\LTF} B_{\mathrm{GT}}(K+1, \frac{1}{8w_0 S_{\LTF} T_{\mathrm{dl}}})$ if $S_{\LTF} \ge 1$.
+  On $3$-regular expander $\Tseitin_2 \circ \IP_K$ (encoded by its $|V|$ algebraic vertex-parity axioms of total size $O(N^2(\log N)^2)$) with $Q = N^b$ and near-linear $K = C N (\log N)^2$, every polynomial-download refutation requires $s_{\mathrm{ax}} = \Omega(N)$ or $S_{\LTF}(\log N)^2 + S_{\mathrm{lin}}\log N = \Omega(N(\log N)^2)$ (so $S_{\LTF} = \Omega(N)$ when $S_{\mathrm{lin}} = o(N\log N)$), whereas $\PC/\F_2$ refutes the lifted vertex-parity encoding in degree~$2$ and line space~$3$.
+\end{enumerate}
+\end{theorem}
+
+\section{Non-Commuting Variables: Step-by-Step versus One-Shot Proofs}\label{sec:nc-pc-ns}
+
+Here we show that, in non-commuting variables, a step-by-step proof can require exponentially fewer written-out monomials than every one-shot proof over any nonzero ring, proving Theorem~\ref{thm:nc-pc-ns} (Figure~\ref{fig:ncpc-vs-ncns}). Work in the free associative $R$-algebra $R\langle X\rangle := R \otimes_{\Z}\Z\langle X\rangle$ (with scalars in $R$ commuting with $X$) over a field $\F$ or an arbitrary nonzero unital associative ring $R$ ($1_R \neq 0_R$), where $X$ is a finite set of non-commuting indeterminates. A \emph{monomial} is a word $w \in X^*$ (empty word~$1$), and for $p = \sum_{w\in X^*} c_w w \in R\langle X\rangle$ its support is $\supp(p) := \{w \in X^* : c_w \neq 0_R\}$ with monomial count $|p|_{\mathrm{mon}} := |\supp(p)|$. When $R = \F$ is a field, $\mathcal{F}_{\mathrm{comm}}$ denotes the image of $\mathcal{F} \subset \F\langle X\rangle$ under the abelianization homomorphism $\F\langle X\rangle \to \F[X]$.
+
+Given a finite axiom set $\mathcal{F} \subset R\langle X\rangle$, a dynamic \emph{non-commutative polynomial calculus} refutation $\Pi = (f_1,\dots,f_L)$ with $f_L = 1_R$ starts from axioms in $\mathcal{F}$ and advances by $R$-linear combinations $c_1 f_i + c_2 f_j$ ($c_1, c_2 \in R$) and variable multiplication: left multiplication $x f_i$ in $\NCPC^{\mathrm{left}}/R$, right multiplication $f_i x$ in $\NCPC^{\mathrm{right}}/R$, or both $x f_i$ and $f_i x$ in $\NCPC^{\text{2-sided}}/R$ ($x \in X$). Its degree is $\max_\ell \deg(f_\ell)$ and its monomial-sum size is $\sum_\ell |f_\ell|_{\mathrm{mon}}$. A static \emph{non-commutative Nullstellensatz} refutation expresses $1_R = \sum_{i} L_i f_i$ (in $\NCNS^{\mathrm{left}}/R$) or $1_R = \sum_{i,r} L_{i,r} f_i R_{i,r}$ (in $\NCNS^{\text{2-sided}}/R$), with degree $\max_{i,r} \deg(L_{i,r} f_i R_{i,r})$ (here $\deg(\cdot)$ is the maximum degree among terms, taking $\infty$ if no refutation exists).
+
+\input{fig2_ncpc_vs_ncns.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nc-pc-ns}]
+(1) \emph{All-field matrix-projector soundness and exact commutator simulation:} Commutatively, $(xy-yx)z - 1 = -1$ has $\deg_{\PC/\F}((\mathcal{F}_{\mathrm{proj}})_{\mathrm{comm}}) = 0$. Over the algebraic closure $\overline{\F}$, define $2 \times 2$ matrices $X := \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$ and $Y := \bigl(\begin{smallmatrix} a & b \\ c & 1-a \end{smallmatrix}\bigr)$, choosing $a = b = c = \frac{1}{2}$ when $\operatorname{char}\F \neq 2$ and $a = \omega \in \F_4 \setminus \F_2$ (satisfying $\omega^2 + \omega + 1 = 0$), $b = c = 1$ when $\operatorname{char}\F = 2$. In both cases $X^2 = X$ and $Y^2 = Y$, while $XY - YX = \bigl(\begin{smallmatrix} 0 & b \\ -c & 0 \end{smallmatrix}\bigr)$ has determinant $bc \neq 0$, hence is invertible in $M_2(\overline{\F})$. Setting $Z := (XY - YX)^{-1}$ yields a unital $\F$-algebra homomorphism $\F\langle x,y,z\rangle \to M_2(\overline{\F})$ annihilating $\mathcal{F}_{\mathrm{proj}}$ while sending $1 \mapsto I_2 \neq 0$, proving $1 \notin \langle\mathcal{F}_{\mathrm{proj}}\rangle$ and $\deg_{\NCPC^{\text{2-sided}}/\F}(\mathcal{F}_{\mathrm{proj}}) = \infty$.
+
+For commutator simulation, abelianization maps any degree-$d'$ $\NCPC^{\text{2-sided}}/\F$ refutation of $\mathcal{F} \cup \mathcal{C}_n$ to a degree-$\le d'$ $\PC/\F$ refutation of $\mathcal{F}_{\mathrm{comm}}$, giving $\deg_{\NCPC^{\text{2-sided}}/\F}(\mathcal{F}\cup\mathcal{C}_n) \ge D$. Conversely, fix any word $w \in \{x_1,\dots,x_n\}^*$ of length $d \le D$, and let $\mathrm{sort}(w)$ be its lexicographically sorted monomial. Bubble-sorting $w$ into $\mathrm{sort}(w)$ takes $q \le \binom{d}{2}$ adjacent swaps $w_{j-1} - w_j = u_j(x_a x_b - x_b x_a)v_j$ ($a > b$, $|u_j| + |v_j| = d - 2$). Each swap $w_{j-1} - w_j$ is derived from $-(x_b x_a - x_a x_b)$ (one scalar negation of $x_b x_a - x_a x_b \in \mathcal{C}_n$, since $b < a$) in $d - 2$ left/right variable multiplications at degree $\le d \le D$ using $O(d)$ monomial occurrences; accumulating $w_0 - w_j = (w_0 - w_{j-1}) + (w_{j-1} - w_j)$ as a $2$-monomial line derives $w - \mathrm{sort}(w)$ in degree $\le D$ and $O(d^3) \le O(D^3)$ total monomial occurrences. Now simulate every line of the degree-$D$ $\PC/\F$ refutation $\Pi$ by maintaining the sorted normal form $\mathrm{sort}(f)$ of each line $f$ in $\Pi$: for every used axiom $A \in \mathcal{F}_{\mathrm{used}}$ (having $|A|_{\mathrm{mon}}$ monomials) and every variable multiplication $x_\nu \cdot \mathrm{sort}(f)$ of $\Pi$ (having $M_t$ monomials), sort each monomial $w$ individually in $O(D^3)$ monomial occurrences and sum $\sum_w c_w(w - \mathrm{sort}(w))$ via a balanced binary addition tree of depth $\lceil\log_2 M_t\rceil$ (each of the $M_t$ leaves contributes at most two monomials to its unique ancestor at each tree level, costing $O(M_t\log(M_t+2))$ monomial occurrences), then subtract from $A$ (resp.\ $x_\nu \cdot \mathrm{sort}(f)$) to obtain $\mathrm{sort}(A)$ (resp.\ $\mathrm{sort}(x_\nu f)$) at degree $\le D$. Linear combinations in $\Pi$ carry over verbatim on sorted forms (contributing at most $S_{\mathrm{occ}}$ monomial occurrences across the $L_{\mathrm{pc}}$ lines, since zero-monomial lines contribute~$0$). Summing across all lines of $\Pi$ yields exact degree $D$ and total monomial-sum size $O(D^3(S_{\mathrm{occ}} + S_{\mathrm{ax}}) + (S_{\mathrm{occ}} + S_{\mathrm{ax}})\log(S_{\mathrm{occ}} + S_{\mathrm{ax}} + 2) + L_{\mathrm{pc}})$.
+
+(2) \emph{One-sided vs.\ two-sided and exact degree dichotomies:} On $\{xy - 1,\, y\}$, the left identity $(-1)(xy-1) + x\cdot y = 1$ gives $\deg_{\NCNS^{\mathrm{left}}} = \deg_{\NCPC^{\mathrm{left}}} = 2$, whereas the $\F$-linear functional $\lambda(w) := \one[w = (xy)^k\text{ for some }k\ge 0]$ satisfies $\lambda(1) = 1$, $\lambda((xy-1)u) = 0$, and $\lambda(y u) = 0$ for every word $u$ (no word starting with $y$ equals $(xy)^k$), forcing $\deg_{\NCPC^{\mathrm{right}}} = \infty$. On $\{xyz - 1,\, y\}$, $(-1)(xyz-1) + x\cdot y\cdot z = 1$ gives two-sided degree~$3$, whereas $\lambda_3(w) := \one[w = (xyz)^k]$ vanishes on both the left ideal $\langle xyz-1, y\rangle_{\mathrm{left}}$ and the right ideal $\langle xyz-1, y\rangle_{\mathrm{right}}$ while $\lambda_3(1) = 1$, forcing $\deg_{\NCPC^{\mathrm{left}}} = \deg_{\NCPC^{\mathrm{right}}} = \infty$.
+
+For $\mathcal{F}_d^{(n)} = \{x_0,\, x_1 - x_0^d,\dots, x_n - x_{n-1}^d,\, x_n - 1\}$ ($d \ge 2, n \ge 1$), dynamic $\NCPC^{\mathrm{left}}$ derives $x_k = 0$ inductively from $x_{k-1} = 0$ via $d-1$ left multiplications by $x_{k-1}$ at degree~$d$, then $1 = x_n - (x_n - 1)$. For static $\NCNS^{\mathrm{left}}$, descending telescoping
+\[
+1 \;=\; -(x_n - 1) + \sum_{k=1}^n \bigl(x_{n-1}^{d-1}\cdots x_k^{d-1}\bigr)\bigl(x_k - x_{k-1}^d\bigr) + \bigl(x_{n-1}^{d-1}\cdots x_0^{d-1}\bigr)x_0
+\]
+(with empty product $= 1$ at $k=n$) achieves degree $(d-1)n + 1$. Conversely, applying the $\F$-algebra homomorphism $\phi : \F\langle x_0,\dots,x_n\rangle \to \F[t]$ defined by $\phi(x_k) := t^{d^k}$ sends every $x_k - x_{k-1}^d \mapsto 0$ and collapses any degree-$D$ two-sided refutation to $A(t)\,t \equiv 1 \pmod{t^{d^n} - 1}$, where $A(t)$ is a linear combination of monomials $\phi(w)$ for words $w = x_{i_1}\cdots x_{i_\ell}$ of length $\ell \le D - 1$. Extracting the constant term modulo $t^{d^n}-1$ forces some word $w$ of length $\ell \le D - 1$ with $\sum_{j=1}^\ell d^{i_j} \equiv -1 \pmod{d^n}$; replacing any occurrence of $x_n$ by $1$ (reducing mod $t^{d^n}-1$) yields $\sum_{i_j \le n-1} d^{i_j} = m\cdot d^n - 1$ for some integer $m \ge 1$. Since the base-$d$ digit sum $s_d(\cdot)$ is subadditive and $s_d(d^{i_j}) = 1$, we get $D - 1 \ge \ell \ge s_d(m\cdot d^n - 1) = s_d(m - 1) + (d-1)n \ge (d-1)n$, proving $\deg_{\NCNS^{\text{2-sided}}} \ge (d-1)n + 1$.
+
+(3) \emph{Exact full two-sided $\ge k^n$ monomial-size separation over every nonzero unital associative ring $R$:} Dynamic $\NCPC^{\mathrm{left}}/R$ derives $x_t$ from $x_{t-1}$ via $k$ left multiplications $a_j x_{t-1}$ (degree~$2$), $k - 1$ additions to form $\sum_{j=1}^k a_j x_{t-1}$, one axiom download of $x_t - \sum_{j=1}^k a_j x_{t-1}$, and one addition ($2k+1$ lines per step; total $(2k+1)n + 3$ lines and $O(k^2 n)$ total monomials), while telescoping with $L_{0,1} = (a_1 + \dots + a_k)^n$ attains equality ($k^n$ monomials, degree $n+1$).
+
+For the full two-sided lower bound over an arbitrary nonzero unital associative ring $R$, let $\Sigma := \{a_1,\dots,a_k\}$ and define the free left $R$-module $W := \bigoplus_{w \in \Sigma^*} R\cdot w$. For each length-$n$ word $u_0 = u_{0,1}\cdots u_{0,n} \in \Sigma^n$, define a unital ring homomorphism $\Theta_{u_0} : R\langle X\rangle \to \mathrm{End}_{\Z}(W)$ by sending each scalar $c \in R$ to left-multiplication $L_c$, each $a_j \in \Sigma$ to left-deletion
+\[
+\Theta_{u_0}(a_j)(c\cdot a_\ell w) \;:=\; \delta_{j,\ell}\,c\cdot w, \qquad \Theta_{u_0}(a_j)(c\cdot 1) \;:=\; 0 \qquad (c \in R,\ w \in \Sigma^*),
+\]
+and each $x_t$ ($0 \le t \le n$) to suffix-prepending
+\[
+\Theta_{u_0}(x_t)(c\cdot w) \;:=\; c\cdot (u_{0,t+1}\cdots u_{0,n} w) \qquad (\text{with }\Theta_{u_0}(x_n) = \mathrm{id}_W).
+\]
+Directly $\Theta_{u_0}(x_n - 1_R) = 0$, and for every $t \in [n]$ and $c\cdot w \in W$,
+\[
+\Theta_{u_0}\!\Bigl(\sum_{j=1}^k a_j x_{t-1}\Bigr)(c\cdot w) \;=\; \sum_{j=1}^k \Theta_{u_0}(a_j)\bigl(c\cdot u_{0,t}\cdots u_{0,n} w\bigr) \;=\; c\cdot(u_{0,t+1}\cdots u_{0,n} w) \;=\; \Theta_{u_0}(x_t)(c\cdot w),
+\]
+so $\Theta_{u_0}(x_t - \sum_{j=1}^k a_j x_{t-1}) = 0$ identically on $W$. Applying $\Theta_{u_0}$ to any full two-sided $\NCNS^{\text{2-sided}}/R$ refutation and evaluating on $1_R\cdot 1 \in W$ therefore kills every non-$x_0$ term, leaving
+\[
+1_R\cdot 1 \;=\; \sum_{r=1}^{M_0} \Theta_{u_0}(L_{0,r})\,\Theta_{u_0}(x_0)\,\Theta_{u_0}(R_{0,r})(1_R\cdot 1).
+\]
+Every basis term produced by $\Theta_{u_0}(x_0)\Theta_{u_0}(R_{0,r})(1_R\cdot 1)$ has the form $c\cdot(u_0 w)$ for some $c \in R$ and $w \in \Sigma^*$. Fix any single left-multiplier monomial $p = \ell_s\cdots\ell_1 \in X^*$ ($s \ge 0$) and any $w \in \Sigma^*$. Define the deterministic \emph{height sequence} $h_0 := n$, $h_i := h_{i-1} + (n - t)$ if $\ell_i = x_t$, $h_i := h_{i-1} - 1$ if $\ell_i \in \Sigma$ (note $(h_i)$ depends solely on $p$, not on $u_0$ or $w$), and its running minimum $m_i := \min(h_0,\dots,h_i)$. By induction on $i = 0,1,\dots,s$, whenever $\Theta_{u_0}(\ell_i\cdots\ell_1)(c\cdot u_0 w) \neq 0$, it equals $c\cdot v_i$ for a word $v_i \in \Sigma^*$ of length $h_i + |w|$ whose bottom (rightmost) $m_i + |w|$ letters (whenever $m_i \ge 1$) are $u_{0,n-m_i+1}\cdots u_{0,n} w$. If $\Theta_{u_0}(p)(c\cdot u_0 w) = c\cdot 1$, then $m_s \le h_s = -|w| \le 0$. Because $m_0 = n$ and $m_i$ decreases by at most~$1$ per step, for each $j \in [n]$ there is a unique first index $i_j \in [s]$ (determined solely by $p$) with $m_{i_j-1} = n - j + 1$ and $m_{i_j} = n - j$; at step $i_j$, the word length drops from $(n-j+1)+|w|$ to $(n-j)+|w|$, so $\ell_{i_j} \in \Sigma$ must delete the top letter $u_{0,j}$ of the surviving suffix $u_{0,j}\cdots u_{0,n} w$, forcing $\ell_{i_j} = u_{0,j}$. Hence $s \ge n$ (moreover, every surviving word in the collected product $L_{0,r} x_0 R_{0,r}$ contains $x_0$, and any word of length $\le n$ has fewer than $n$ operators preceding its leftmost $x_0$; since $x_0$ prepends a word of length $n$ while each operator in $X$ decreases word length by at most $1$, every resulting basis word has length $\ge 1$ and hence zero empty-word coefficient under $\Theta_{u_0}$ on $1_R \cdot 1$, forcing collected degree $\ge n + 1$) and each monomial $p \in \bigcup_{r=1}^{M_0}\supp(L_{0,r})$ can contribute a nonzero multiple of $1_R\cdot 1$ for at most \emph{one} target word $u_0(p) := \ell_{i_1}\cdots\ell_{i_n} \in \Sigma^n$. Since $1_R \neq 0_R$ requires a nonzero contribution for all $k^n$ words $u_0 \in \Sigma^n$, we conclude $\sum_{r=1}^{M_0} |L_{0,r}|_{\mathrm{mon}} \ge |\bigcup_{r=1}^{M_0}\supp(L_{0,r})| \ge k^n$.
+\end{proof}
+
+\begin{remark}[Monomial size versus formula and commutative size]\label{rem:nc-formula-size}
+The exponential lower bound $\ge k^n$ of Theorem~\ref{thm:nc-pc-ns}(3) measures \emph{expanded monomial size} in the free algebra $R\langle X\rangle$ (the input $\mathcal{F}_{\mathrm{exp},k}^{(n)}$ itself has $O(kn)$ monomials): written as an algebraic formula, the static multiplier $(a_1+\dots+a_k)^n$ has size $O(kn)$, and in commuting variables it has at most $\binom{n+k-1}{k-1} = O_k(n^{k-1})$ monomials.
+\end{remark}
+
+\section{Memory Lower Bounds for Proofs with Strong Lines}\label{sec:frege-space}
+
+Here we show that even proofs with rich group-product, halfspace, or congruence lines need large working memory on lifted formulas unless they repeatedly load input axioms, proving Theorem~\ref{thm:frege-space} (visualized in Figure~\ref{fig:frege-space-pipeline}). Let $F$ be an unsatisfiable $w_0$-CNF ($\bot \notin F$) on $N$ variables. An \emph{Atserias--Dalmau $D_{\mathrm{AD}}$-extendable family}~\cite{AD08} ($D_{\mathrm{AD}} \ge w_0 \ge 1$) is a non-empty family $\mathcal{H}$ of partial assignments $\alpha : \dom(\alpha) \to \{0,1\}$ ($|\dom(\alpha)| \le D_{\mathrm{AD}}$) that is downward-closed under restriction, falsifies no clause of $F$, and satisfies: whenever $\alpha \in \mathcal{H}$ has $|\dom(\alpha)| < D_{\mathrm{AD}}$ and $i \in [N] \setminus \dom(\alpha)$, there exists $\beta \in \mathcal{H}$ extending $\alpha$ with $\dom(\beta) = \dom(\alpha) \cup \{i\}$.
+
+For a gadget $g : \{0,1\}^B \to \{0,1\}$, in the lifted formula $\Phi := F \circ g$ on $N_{\mathrm{tot}} := N B$ Boolean variables (grouped into $N$ disjoint blocks $\mathbf{y}_1,\dots,\mathbf{y}_N \in \{0,1\}^B$), \emph{each base clause $C \in F$ is downloadable as one semantic block-axiom $C \circ g$} (equivalently, the Boolean predicate $C(g(\mathbf{y}_1),\dots,g(\mathbf{y}_N)) \in \{0,1\}$). In the \emph{full-erasure non-monotone semantic Frege space model} over a gate class $\mathcal{C}$, a refutation $\Pi = (\mathcal{M}_0,\dots,\mathcal{M}_T)$ ($\mathcal{M}_t = \mathcal{A}_t \sqcup \mathcal{D}_t$, $\mathcal{M}_0 = \emptyset$, $\bot \in \mathcal{D}_T$) advances by axiom downloads (adding one block-axiom $C \circ g \in \Phi$ to $\mathcal{A}_t$; total download count $T_{\mathrm{dl}}$), arbitrary erasures, and arbitrary-fan-in sound semantic inferences $\mathcal{M}_t \models C_{\mathrm{new}}$, where each derived line is an arbitrary Boolean function of gates from $\mathcal{C}$. Write $s_{\mathrm{ax}} := \max_t |\mathcal{A}_t|$, let $S_{\mathrm{grp}}$ (resp.\ $S_{\LTF}, S_{\mathrm{lin}}$) denote the peak number of distinct live gates of each type appearing across $\mathcal{D}_t$, let $\Sat(\mathcal{D}_t)$ denote the set of assignments satisfying every line of $\mathcal{D}_t$, and let $\blk(\mathcal{A}_t) \subseteq [N]$ denote the set of base variables whose blocks are mentioned by $\mathcal{A}_t$ (so $|\blk(\mathcal{A}_t)| \le s_{\mathrm{ax}} w_0$).
+
+\input{fig3_frege_space_pipeline.tex}
+
+For $r_0 := d + 1 \ge 2$ and block length $K \ge 1$, partition the $N_{\mathrm{tot}} := N r_0 K$ Boolean variables into $r_0$ global player blocks $\mathbf{y} = (\mathbf{y}^{(1)},\dots,\mathbf{y}^{(r_0)})$ where $\mathbf{y}^{(a)} = (\mathbf{y}_1^{(a)},\dots,\mathbf{y}_N^{(a)}) \in (\{0,1\}^K)^N$, put $\mathbf{y}_i := (\mathbf{y}_i^{(1)},\dots,\mathbf{y}_i^{(r_0)}) \in (\{0,1\}^K)^{r_0}$ for each $i \in [N]$, set $\GIP_{r_0,K}(\mathbf{y}_i) := \bigoplus_{j=1}^K \prod_{a=1}^{r_0} y_{i,j}^{(a)}$, and let $\Phi := F \circ \GIP_{r_0,K}$. In the lifted simple $3$-regular expander Tseitin formula $\Tseitin_2 \circ \GIP_{r_0,K}$ (and $\Tseitin_2 \circ \IP_K$ below), each vertex $v \in V$ can be encoded either as the $4$ lifted Boolean block-clauses for $v$ or as the single degree-$(d+1)$ (resp.\ degree-$2$) algebraic vertex-parity axiom $P_v : \sum_{e \ni v} \GIP_{r_0,K}(\mathbf{y}_e) - \sigma(v) = 0$ over $\F_2$ (total formula size $O_d(N^2)$ for $K = \Theta_d(N)$, resp.\ $O(N^2(\log N)^2)$ for $K = \Theta(N(\log N)^2)$), on which syntactic $\PC/\F_2$ operates directly. Because each bundled parity axiom $P_v$ mentions the same $w_0 = 3$ base blocks $\{e \in E : e \ni v\}$ and every partial assignment $\alpha \in \mathcal{H}$ whose domain covers those $3$ blocks satisfies all $4$ clauses for $v$ and hence satisfies $P_v$, the space--download density proofs below apply with identical constants whether downloads are block-clauses or bundled parity axioms; for decision-DAG refutations with bundled parity-axiom leaves, the same depth bound follows by the signed correlation estimate noted at the end of the proof of Theorem~\ref{thm:frege-space}(a). For the $T = \infty$ depth bound, a \emph{mixed-group decision-DAG refutation} $\Pi$ of $\Phi$ is a rooted directed acyclic graph of arbitrary size whose internal nodes each query one global gate from $\bigcup_{G \in \mathcal{G}_D}\mathrm{GrpProd}_{r_0}^{(\tau)}/G$ (branching on its $\{0,1\}$ outcome) and whose leaves are each labeled by a block-axiom $C_\ell \circ \GIP_{r_0,K}$ ($C_\ell \in F$; or a bundled vertex-parity axiom $P_v$) falsified by every assignment reaching leaf $\ell$; its depth $d_{\mathrm{grp}}$ is the maximum root-to-leaf path length.
+
+\subsection{Peter--Weyl SVD Cylinder-Norm Lemma and Proof of Theorem~\ref{thm:frege-space}(a)}\label{subsec:peter-weyl}
+
+Recall $\mathcal{G}_D := \mathcal{G}_D^{\mathrm{fin}} \cup \mathcal{G}_D^{\mathrm{va}}$, where $\mathcal{G}_D^{\mathrm{fin}}$ consists of all finite groups $G$ with $d_{\max}(G) := \max_{\rho\in\widehat{G}}\dim(\rho) \le D$ and $\mathcal{G}_D^{\mathrm{va}}$ consists of all finite or infinite virtually-abelian groups admitting a normal abelian subgroup $A \trianglelefteq G$ of index $[G:A] \le D$. A global $r_0$-party $\tau$-target group-product gate over $G \in \mathcal{G}_D$ on $(\{0,1\}^{KN})^{r_0}$ is any predicate $\one[g_1(\mathbf{y}^{(-1)})\cdots g_{r_0}(\mathbf{y}^{(-r_0)}) \in S]$, where $\mathbf{y}^{(-a)}$ omits player~$a$'s entire global block $\mathbf{y}^{(a)} \in (\{0,1\}^K)^N$, each $g_a : (\{0,1\}^{KN})^{r_0-1} \to G$ is an arbitrary (unbounded-degree) $G$-valued function, and $|S| \le \tau$. Fixing all blocks $i \neq i^*$ restricts any such global gate to a single-block gate on $(\{0,1\}^K)^{r_0}$ over the same group $G$; moreover, when $D = 1$ (abelian $G$) and $r_0 = d + 1$, every degree-$\le d$ multilinear polynomial over $G$ has every monomial missing at least one of the $d+1$ players and therefore decomposes as $\sum_{a=1}^{r_0} g_a(\mathbf{y}^{(-a)})$, so $\mathcal{G}_1$ subsumes all degree-$\le d$ polynomial-equality gates over arbitrary finite and infinite abelian groups. For $\mathbf{u},\mathbf{v} \in \{0,1\}^K$, write $\Delta(\mathbf{u},\mathbf{v}) := \{j \in [K] : u_j \neq v_j\}$.
+
+\begin{lemma}[Peter--Weyl SVD Cylinder-Norm Lemma]\label{lem:peter-weyl}
+For $r_0 = d + 1 \ge 2$ and $f : (\{0,1\}^K)^{r_0} \to \C$, define the multiparty complex cylinder-norm
+\[
+\nu_{r_0}^{\C}(f) \;:=\; \inf\left\{\sum_{\ell=1}^M |c_\ell| \;:\; f(\mathbf{y}) = \sum_{\ell=1}^M c_\ell \prod_{a=1}^{r_0}\phi_{\ell,a}(\mathbf{y}^{(-a)}),\;\; |\phi_{\ell,a}| \le 1\right\}.
+\]
+\begin{enumerate}
+  \item[\textup{(1)}] $\nu_{r_0}^{\C}$ is subadditive and submultiplicative, $\eta_{r_0,K} := \E_{\mathbf{y}}[(-1)^{\GIP_{r_0,K}(\mathbf{y})}] = (1 - 2^{-d})^K$, and $|\E_{\mathbf{y}}[f(\mathbf{y})(-1)^{\GIP_{r_0,K}(\mathbf{y})}]| \le \nu_{r_0}^{\C}(f)(1 - 2^{-d})^{K/2^d} \le \nu_{r_0}^{\C}(f)\exp(-K/4^d)$.
+  \item[\textup{(2)}] For every finite group $G$, every $g_a : (\{0,1\}^K)^{r_0-1} \to G$, and every $S \subseteq G$,
+  \[
+  \nu_{r_0}^{\C}\!\bigl(\one[g_1(\mathbf{y}^{(-1)})\cdots g_{r_0}(\mathbf{y}^{(-r_0)}) \in S]\bigr) \;\le\; \sqrt{|S|}\, d_{\max}(G)^{r_0-1}.
+  \]
+  \item[\textup{(3)}] For every (finite or infinite) group $G$ with a normal abelian subgroup $A \trianglelefteq G$ of index $D_0 := [G:A] \le D$, every $g_a$, and every finite $S \subseteq G$ with $|S| \le \tau$,
+  \[
+  \nu_{r_0}^{\C}\!\bigl(\one[g_1(\mathbf{y}^{(-1)})\cdots g_{r_0}(\mathbf{y}^{(-r_0)}) \in S]\bigr) \;\le\; \min\bigl(\tau,\sqrt{D\tau}\bigr) D^{r_0-1} \;=:\; \Lambda(D,\tau,r_0).
+  \]
+  \item[\textup{(4)}] Putting $\Lambda := \Lambda(D,\tau,r_0)$, every Boolean combination $E$ of $S_{\mathrm{grp}}$ gates over $\mathcal{G}_D$ obeys $\nu_{r_0}^{\C}(E) \le (2\Lambda + 1)^{S_{\mathrm{grp}}}$, and every sign-cell $\mathcal{R}$ of $d_{\mathrm{grp}}$ such gates obeys $\nu_{r_0}^{\C}(\one_{\mathcal{R}}) \le (\Lambda + 1)^{d_{\mathrm{grp}}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Subadditivity and submultiplicativity are immediate. For a bounded cylinder product $\Phi_m = \prod_{a=1}^{m+1}\phi_a(\mathbf{y}^{(-a)})$ ($|\phi_a| \le 1$) on $m+1$ inputs and $F_{m,M}(\mathbf{y}) := \prod_{j\in M}(-1)^{\prod_{a=1}^{m+1} y_j^{(a)}}$, induction on $m \in \{0,\dots,d\}$ (following~\cite{BNS92}) gives $|\E[\Phi_m F_{m,M}]|^{2^m} \le (1 - 2^{-m})^{|M|}$: at $m=0$, $\Phi_0$ is independent of $\mathbf{y}^{(1)}$ giving $0^{|M|}$ (with $0^0 := 1$); for $m \ge 1$, factoring out $|\phi_1| \le 1$, applying Cauchy--Schwarz over $\mathbf{y}^{(2\dots m+1)}$, expanding the square over two independent copies $\mathbf{u},\mathbf{v} \in \{0,1\}^K$ of $\mathbf{y}^{(1)}$, and raising to power $2^{m-1}$ via Jensen's inequality before invoking the induction hypothesis gives $|\E[\Phi_m F_{m,M}]|^{2^m} \le \E_{\mathbf{u},\mathbf{v}}[(1 - 2^{-(m-1)})^{|M \cap \Delta(\mathbf{u},\mathbf{v})|}] = (1 - 2^{-m})^{|M|}$. Setting $m=d, M=[K]$ proves (1).
+
+(2) Let $\widehat{G}$ be a complete set of irreducible unitary representations $\rho : G \to U(d_\rho)$ ($\sum_{\rho\in\widehat{G}} d_\rho^2 = |G|$, \cite{Ser77}), and set $\widehat{S}(\rho) := \sum_{h\in S}\rho(h)$. By Schur orthogonality and Plancherel,
+\[
+\one[g \in S] = \frac{1}{|G|}\sum_{\rho\in\widehat{G}} d_\rho \Tr(\widehat{S}(\rho)^*\rho(g)), \qquad \frac{1}{|G|}\sum_{\rho\in\widehat{G}} d_\rho \|\widehat{S}(\rho)\|_F^2 = |S|.
+\]
+Writing the SVD $\widehat{S}(\rho) = U_\rho\Sigma_\rho V_\rho^*$ ($\Sigma_\rho = \operatorname{diag}(\sigma_{\rho,1},\dots,\sigma_{\rho,d_\rho})$) and substituting $g = g_1\cdots g_{r_0}$, trace cyclicity yields
+\[
+\Tr(\widehat{S}(\rho)^*\rho(g_1)\cdots\rho(g_{r_0})) \;=\; \sum_{i_1,\dots,i_{r_0}=1}^{d_\rho} \sigma_{\rho,i_1}\,(U_\rho^*\rho(g_1))_{i_1,i_2}\,\rho(g_2)_{i_2,i_3}\cdots (\rho(g_{r_0})V_\rho)_{i_{r_0},i_1}.
+\]
+Every unitary matrix entry has modulus $\le 1$ and depends only on $\mathbf{y}^{(-a)}$. Summing coefficient moduli and applying Cauchy--Schwarz twice ($\sum_j \sigma_{\rho,j} \le \sqrt{d_\rho}\|\widehat{S}(\rho)\|_F$, then over $\rho\in\widehat{G}$) yields
+\[
+\nu_{r_0}^{\C}(\one[g_1\cdots g_{r_0}\in S]) \;\le\; \frac{1}{|G|}\sum_{\rho\in\widehat{G}} d_\rho^{r_0}\sum_{j=1}^{d_\rho}\sigma_{\rho,j} \;\le\; \sqrt{|S|}\sqrt{\frac{1}{|G|}\sum_{\rho\in\widehat{G}} d_\rho^2\cdot d_\rho^{2r_0-2}} \;\le\; \sqrt{|S|}\, d_{\max}(G)^{r_0-1}.
+\]
+
+(3) Write $H := G/A$ ($|H| = D_0 \le D$) with coset representatives $\{s_t : t \in H\}$, conjugation automorphisms $\phi_t(\alpha) := s_t\alpha s_t^{-1} \in A$, and $2$-cocycle $s_{t_1}s_{t_2} = c(t_1,t_2)s_{t_1t_2}$. Decompose $g_a(\mathbf{y}^{(-a)}) = \alpha_a(\mathbf{y}^{(-a)}) s_{\tau_a(\mathbf{y}^{(-a)})}$ (with $\tau_a : (\{0,1\}^K)^{r_0-1} \to H$) and $S = \bigsqcup_{t\in H}(S_t\cdot s_t)$ ($\sum |S_t| = |S| \le \tau$). Pushing all $s_{\tau_a}$ right (using that $A$ is abelian so conjugation by $s_{t_1}\cdots s_{t_{a-1}}$ equals $\phi_{t_1\cdots t_{a-1}}$ independently of the cocycle factor), writing the abelian group $A$ additively from here on, and setting $\tilde{\alpha}_{a,\mathbf{t}} := \phi_{t_1\cdots t_{a-1}}\circ \alpha_a$ yields
+\[
+\one[g_1\cdots g_{r_0} \in S] \;=\; \sum_{t\in H}\sum_{\substack{\mathbf{t}\in H^{r_0} \\ t_1\cdots t_{r_0}=t}} \Bigl(\prod_{a=1}^{r_0}\one\bigl[\tau_a(\mathbf{y}^{(-a)}) = t_a\bigr]\Bigr)\,\one\!\Bigl[\sum_{a=1}^{r_0}\tilde{\alpha}_{a,\mathbf{t}}(\mathbf{y}^{(-a)}) \in S_t - C(\mathbf{t})\Bigr],
+\]
+where $C(\mathbf{t}) \in A$ is the accumulated cocycle constant of $\mathbf{t}$.
+For each $\mathbf{t}$ with $S_t \neq \emptyset$, the finitely generated abelian subgroup $\Gamma \le A$ spanned by the finite image of $\tilde{\alpha}_{a,\mathbf{t}}$ and $S_t - C(\mathbf{t})$ decomposes as $\Gamma \cong \Z^s \oplus T$ ($T$ finite abelian); choosing an integer $M > \max\|\pi_{\Z^s}(u - v)\|_\infty$ over all $r_0$-fold sums $u$ of $\tilde{\alpha}_{a,\mathbf{t}}$ and all targets $v \in S_t - C(\mathbf{t})$ projects $\Gamma$ onto the finite abelian quotient $\overline{\Gamma} = (\Z/M\Z)^s \oplus T$ without sending any nonzero difference $u - v$ to~$0$, thereby preserving membership in $S_t - C(\mathbf{t})$. Applying Part~(2) to $\overline{\Gamma}$ ($d_{\max}(\overline{\Gamma}) = 1$) bounds each $\mathbf{t}$-summand by $\sqrt{|S_t|}$, so summing over the $D_0^{r_0-1}$ tuples $\mathbf{t}$ per $t \in H$ gives $\nu_{r_0}^{\C} \le D_0^{r_0-1}\sum_{t\in H}\sqrt{|S_t|} \le D^{r_0-1}\min(\tau,\sqrt{D\tau}) = \Lambda$.
+
+(4) Expanding $E(z) = \sum_{\alpha\in\{0,1\}^{S_{\mathrm{grp}}}} E(\alpha)\prod_{\alpha_u=1} z_u\prod_{\alpha_u=0}(1-z_u)$ with $\nu_{r_0}^{\C}(z_u) \le \Lambda$ and $\nu_{r_0}^{\C}(1-z_u) \le \Lambda + 1$ gives $\nu_{r_0}^{\C}(E) \le (2\Lambda + 1)^{S_{\mathrm{grp}}}$, and a single sign-cell gives $(\Lambda+1)^{d_{\mathrm{grp}}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frege-space}(a)]
+Assume $s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$. For $\alpha \in \mathcal{H}$, let $\mu_\alpha$ be uniform on $(\{0,1\}^{r_0 K})^N$ conditioned on $\GIP_{r_0,K}(\mathbf{y}_i) = \alpha(i)$ for $i \in \dom(\alpha)$. For any step $t$ and free block $i^* \notin \dom(\alpha)$, fixing all blocks $i \neq i^*$ restricts every global gate over $G_u \in \mathcal{G}_D$ to a single-block gate on block $i^*$ over the same $G_u$. By Lemma~\ref{lem:peter-weyl}(1)--(4), $|\E_{\mu_\alpha}[\one_{\Sat(\mathcal{D}_t)}(-1)^{\GIP_{r_0,K}(\mathbf{y}_{i^*})}]| \le (2\Lambda+1)^{S_{\mathrm{grp}}}(1-2^{-d})^{K/2^d} =: \varepsilon_0$. For $K \ge 2^d$, $\eta_0 := (1-2^{-d})^K \le e^{-1} < \frac{1}{2}$ gives $\frac{2}{1-\eta_0^2} < 3$ and $\eta_0 \le \varepsilon_0$; setting $p := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t)]$, $\delta := \E_{\mu_\alpha}[\one_{\Sat(\mathcal{D}_t)}(-1)^{\GIP_{r_0,K}(\mathbf{y}_{i^*})}]$, and $q_b := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t) \mid \GIP_{r_0,K}(\mathbf{y}_{i^*}) = b]$, exact Bayes conditioning gives $|q_b - p| \le |q_0 - q_1| = \frac{2}{1-\eta_0^2}|\delta - \eta_0 p| \le \frac{2(\varepsilon_0+\eta_0)}{1-\eta_0^2} < 6\varepsilon_0$ ($b \in \{0,1\}$). We now maintain $\alpha_t \in \mathcal{H}$ with $\dom(\alpha_t) = \blk(\mathcal{A}_t)$ (so $|\dom(\alpha_t)| \le s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$) and track $p_t := \Pr_{\mu_{\alpha_t}}[\Sat(\mathcal{D}_t)]$ from $p_0 = 1$ to $p_T = 0$. Because $\alpha_t \in \mathcal{H}$ covers $\blk(\mathcal{A}_t)$ and falsifies no base clause, every assignment in $\supp(\mu_{\alpha_t})$ satisfies $\mathcal{A}_t$; hence sound semantic inference ($\mathcal{A}_t \cup \mathcal{D}_t \models C_{\mathrm{new}}$) and derived-line erasure never decrease $p_t$. On axiom erasure or download, we first drop removed blocks from $\alpha_t$ (each drop from $\alpha$ to $\alpha'$ changes $p$ by $|q_b - p'| < 6\varepsilon_0$, by the single-block bound applied at $\alpha'$) and then extend $\alpha_t \in \mathcal{H}$ to any newly downloaded blocks (each extension changes $p$ by $< 6\varepsilon_0$). Since each of the $T_{\mathrm{dl}}$ downloads introduces at most $w_0$ blocks, there are at most $w_0 T_{\mathrm{dl}}$ extensions and at most $w_0 T_{\mathrm{dl}}$ drops, yielding $0 = p_T \ge 1 - 12 w_0 T_{\mathrm{dl}}\varepsilon_0$.
+
+For a connected simple $3$-regular $\eta$-edge-expander $\Tseitin_2$ ($w_0 = 3, N = \frac{3}{2}|V| \ge 6$, where $|\partial(S)| \ge \eta|S|$ for every $|S| \le |V|/2$), every balanced cut $|V|/3 \le |S| \le 2|V|/3$ has $|\partial(S)| \ge \frac{\eta|V|}{3}$, so resolution width is at least $\frac{\eta |V|}{3} = \frac{2\eta N}{9}$ by Ben-Sasson--Wigderson~\cite{BW01}, giving an Atserias--Dalmau extendable family~\cite{AD08} with $D_{\mathrm{AD}} = \lceil\frac{2\eta N}{9}\rceil - 1 = \Omega(N)$; with $K = \lceil 4^{d+1}N\rceil$, $T_{\mathrm{dl}} \le 2^N$ gives $36\cdot 2^N e^{-4N} < 2^{-3N}$ (since $e^4 > 32$ and $2^6 = 64 > 36$), forcing $S_{\mathrm{grp}} > \frac{3N}{\log_2(2\Lambda+1)}$, whereas summing the $|V| = \frac{2}{3}N$ lifted vertex-parity polynomials in $\F_2[\mathbf{y}]$ via one running accumulator refutes $\Phi$ in degree $d+1$, line space~$3$, and $O(K N^2) = O_d(N^3)$ total monomial occurrences. Finally, for an arbitrary-size mixed-group decision-DAG refutation $\Pi$, walking root-to-leaf under $\mu = \Unif((\{0,1\}^{r_0 K})^N)$ and choosing at each internal node the outgoing branch maximizing conditional probability given the prefix sign-cell traces a path $\pi$ to a leaf $\ell$ whose path sign-cell $\mathcal{R}_\pi$ (the intersection of the $\le d_{\mathrm{grp}}$ gate outcomes along $\pi$, a subset of the inputs reaching $\ell$) obeys $\Pr_\mu[\mathcal{R}_\pi] \ge 2^{-d_{\mathrm{grp}}}$ and falsifies the leaf axiom. If leaf $\ell$ is labeled by a block-clause $C_\ell \circ \GIP_{r_0,K}$ (non-empty since $\bot \notin F$), picking $i^* \in \blk(C_\ell)$ makes $\GIP_{r_0,K}(\mathbf{y}_{i^*})$ constant on $\mathcal{R}_\pi$, so conditioning on all blocks $i \neq i^*$ and applying Lemma~\ref{lem:peter-weyl}(1),(4) gives $2^{-d_{\mathrm{grp}}} \le \Pr_\mu[\mathcal{R}_\pi] = \bigl|\E_\mu\bigl[\one_{\mathcal{R}_\pi}(-1)^{\GIP_{r_0,K}(\mathbf{y}_{i^*})}\bigr]\bigr| \le (\Lambda + 1)^{d_{\mathrm{grp}}} e^{-K/4^d}$; if leaf $\ell$ is labeled by a bundled vertex-parity axiom $P_v$ on $\Tseitin_2 \circ \GIP_{r_0,K}$, then $\prod_{e \ni v}(-1)^{\GIP_{r_0,K}(\mathbf{y}_e)} = (-1)^{1+\sigma(v)}$ identically on $\mathcal{R}_\pi$, so fixing one incident edge $e^* \ni v$ and conditioning on all blocks $i \neq e^*$ yields the same bound $2^{-d_{\mathrm{grp}}} \le \Pr_\mu[\mathcal{R}_\pi] = \bigl|\E_\mu\bigl[\one_{\mathcal{R}_\pi}\prod_{e \ni v}(-1)^{\GIP_{r_0,K}(\mathbf{y}_e)}\bigr]\bigr| \le (\Lambda + 1)^{d_{\mathrm{grp}}} e^{-K/4^d}$ by Lemma~\ref{lem:peter-weyl}. In both encodings, $d_{\mathrm{grp}} \ge \frac{K}{4^d\ln(2(\Lambda+1))}$.
+\end{proof}
+
+\subsection{Unbounded-Weight Halfspaces and Proof of Theorem~\ref{thm:frege-space}(b)}\label{subsec:unbounded-ltf}
+
+Here $\IP_K(\mathbf{u}_i,\mathbf{v}_i) := \bigoplus_{j=1}^K u_{i,j} v_{i,j}$ on global player blocks $(\mathbf{u},\mathbf{v}) \in \{0,1\}^{KN} \times \{0,1\}^{KN}$; $\LTF_{W=\infty}$ denotes the class of all real-weight linear threshold predicates $\one[a^\top \mathbf{u} + b^\top \mathbf{v} \ge \theta]$ ($a,b \in \R^{KN}, \theta \in \R$); and $\mathrm{lin}_{\Z_q}$ denotes the class of modular linear congruences $\one[a^\top \mathbf{u} + b^\top \mathbf{v} \equiv c \pmod q]$ ($a,b \in \Z_q^{KN}, c \in \Z_q$). Fixing all blocks $i \neq i^*$ restricts each global gate to a single-block gate on $\{0,1\}^K \times \{0,1\}^K$ of the same class. Both real halfspaces and modular congruences admit small two-party randomized communication protocols (via Nisan~\cite{Nis93} and direct $\lceil\log_2 q\rceil$-bit transmission), placing lines built from them within the general low-communication length--space framework of Huynh--Nordstr\"om~\cite{HN12} and G\"o\"os--Pitassi~\cite{GooP18}; Theorem~\ref{thm:frege-space}(b) provides an explicit closed-form trade-off parameterized by axiom download count $T_{\mathrm{dl}}$ (allowing unlimited zero-download internal inferences) and Atserias--Dalmau extendability on expander $\Tseitin_2 \circ \IP_K$, separating these systems from degree-$2$, line-space-$3$ $\PC/\F_2$. Recall $B_{\mathrm{GT}}(K+1,\delta') := \lceil\log_2(K+2)\rceil(\lceil\log_2(\lceil\log_2(K+2)\rceil/\delta')\rceil + 1) + 1$.
+
+\begin{lemma}[Unbounded-Weight Halfspace Discrepancy]\label{lem:ltf-lindsey}
+For any $K \ge 1$ and $Q \ge 2$, the following single-block communication and discrepancy bounds hold.
+\begin{enumerate}
+  \item[\textup{(1)}] For every real halfspace $G(u,v) = \one[a^\top u + b^\top v \ge \theta]$ (with arbitrary $a,b \in \R^K$ and $\theta \in \R$) and every $\delta' \in (0,1)$, there is a public-coin two-party protocol $\mathcal{P}_G$ exchanging at most $B_{\mathrm{GT}}(K+1,\delta')$ bits with $\Pr_\omega[\mathcal{P}_G(u,v;\omega) \neq G(u,v)] \le \delta'$ for all $u,v \in \{0,1\}^K$.
+  \item[\textup{(2)}] For any Boolean function $E : \{0,1\}^K \times \{0,1\}^K \to \{0,1\}$ of $S_{\LTF}$ real halfspaces and $S_{\mathrm{lin}}$ congruences mod $q \le Q$ and any $\varepsilon_0 \in (0,1)$, putting $B := B'_{\LTF} + S_{\mathrm{lin}}\lceil\log_2 Q\rceil$ where $B'_{\LTF} := 0$ if $S_{\LTF} = 0$ and $B'_{\LTF} := S_{\LTF} B_{\mathrm{GT}}(K+1, \frac{\varepsilon_0}{2S_{\LTF}})$ if $S_{\LTF} \ge 1$, we have
+  \[
+  \bigl|\E_{u,v}\bigl[E(u,v)(-1)^{\IP_K(u,v)}\bigr]\bigr| \;\le\; \frac{\varepsilon_0}{2}\one[S_{\LTF}\ge 1] + 2^{B - K/2}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Sort the distinct values $r_0 < r_1 < \dots < r_{M-1}$ ($M \le 2^K$) of $\{a^\top u : u \in \{0,1\}^K\}$. Alice maps $u$ to the rank $x(u) \in \{0,\dots,M-1\}$ with $a^\top u = r_{x(u)}$; Bob maps $v$ to the least $y(v) \in \{0,\dots,M-1\}$ with $r_{y(v)} + b^\top v \ge \theta$ (or $M$ if none exists). Then $G(u,v) = \one[x(u) \ge y(v)]$ reduces exactly to Greater-Than on $(K+1)$-bit integers. Binary search on the first differing bit takes $R = \lceil\log_2(K+2)\rceil$ rounds, with Alice sending $r = \lceil\log_2(R/\delta')\rceil$ public-coin inner products mod~$2$ and Bob replying $1$ bit per round, plus $1$ final bit from Alice (following Nisan~\cite{Nis93}), totaling $\le B_{\mathrm{GT}}(K+1,\delta')$ bits and error $\le \delta'$ by a union bound.
+
+(2) Run Part~(1) with $\delta' = \frac{\varepsilon_0}{2S_{\LTF}}$ on each halfspace and have Alice send $a_j^\top u \bmod q_j$ in $\lceil\log_2 q_j\rceil \le \lceil\log_2 Q\rceil$ bits for each congruence. For each fixed coin tape $\omega$, the transcript partitions $\{0,1\}^K \times \{0,1\}^K$ into $\le 2^B$ rectangles, inside each of which Bob carves out one accepting sub-rectangle $A_\tau \times B_\tau^{(1)}$. By Lindsey's lemma~\cite{CG88} ($\|(-1)^{\IP_K}\|_{2\to 2} = 2^{K/2}$), each sub-rectangle contributes $\le 2^{-K/2}$, so summing over $\le 2^B$ rectangles and averaging over $\omega$ gives (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frege-space}(b)]
+Note first that $T_{\mathrm{dl}} \ge 1$ for any valid refutation (since $\mathcal{M}_0 = \emptyset$ and $\emptyset \not\models \bot$, so $\log_2(8w_0 T_{\mathrm{dl}})$ is well-defined). Suppose $s_{\mathrm{ax}} w_0 \le D_{\mathrm{AD}}$ and the stated inequality fails; clearly $S_{\LTF} + S_{\mathrm{lin}} \ge 1$ by $D_{\mathrm{AD}}$-extendability. Put $\varepsilon_0 := \frac{1}{4w_0 T_{\mathrm{dl}}} \le \frac{1}{4}$; then $2B + 2\log_2(2/\varepsilon_0) \le K$ implies both $2^{B - K/2} \le \frac{\varepsilon_0}{2}$ and $\eta_0 := 2^{-K} \le \frac{\varepsilon_0^2}{4} \le \frac{\varepsilon_0}{16} \le \frac{1}{64}$. By Lemma~\ref{lem:ltf-lindsey}(2), at every step the single-block discrepancy $\delta := \E_{\mu_\alpha}[\one_{\Sat(\mathcal{D}_t)}(-1)^{\IP_K(\mathbf{y}_{i^*})}]$ obeys $|\delta| \le \varepsilon_0$. Letting $p := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t)]$ and $q_b := \Pr_{\mu_\alpha}[\Sat(\mathcal{D}_t) \mid \IP_K(\mathbf{y}_{i^*}) = b]$ (with $\Pr[\IP_K = b] = \frac{1 + (-1)^b\eta_0}{2}$), exact Bayes conditioning gives
+\[
+|q_b - p| \;=\; \frac{|\delta - \eta_0 p|}{1 + (-1)^b \eta_0} \;\le\; \frac{\varepsilon_0 + \eta_0}{1 - \eta_0} \;\le\; \frac{\varepsilon_0 + \varepsilon_0/16}{1 - 1/64} \;=\; \frac{68}{63}\,\varepsilon_0 \qquad (b \in \{0,1\}).
+\]
+Running the amortized Atserias--Dalmau density maintenance of Part~(a) (at most $2w_0 T_{\mathrm{dl}}$ total extensions and drops, with $2w_0 T_{\mathrm{dl}}\varepsilon_0 = \frac{1}{2}$) yields $p_T \ge 1 - 2w_0 T_{\mathrm{dl}}\cdot\frac{68}{63}\varepsilon_0 = \frac{29}{63} > 0$, contradicting $\bot \in \mathcal{D}_T$. On expander $\Tseitin_2 \circ \IP_K$ with $K = C N (\log N)^2$, $Q = N^b$, and $T_{\mathrm{dl}} \le N^{O(1)}$, if $S_{\LTF} \ge N$ the claimed bound holds trivially; otherwise if $S_{\LTF} = 0$ then $B_{\LTF} = 0$, while for $1 \le S_{\LTF} < N$ we have $B_{\mathrm{GT}}(K+1, \frac{1}{8w_0 S_{\LTF} T_{\mathrm{dl}}}) = O((\log N)^2)$, forcing $s_{\mathrm{ax}} = \Omega(N)$ or $S_{\LTF}(\log N)^2 + S_{\mathrm{lin}}\log N = \Omega(N(\log N)^2)$, whereas summing the $|V|$ degree-$2$ lifted vertex-parity polynomials in $\PC/\F_2$ refutes $\Phi$ in degree~$2$ and line space~$3$.
+\end{proof}
+
+\section{Discussion and Conjectures}\label{sec:discussion}
+
+The two theorems of Sections~\ref{sec:nc-pc-ns} and~\ref{sec:frege-space} draw sharp boundaries for expanded non-commutative algebraic certificates and for full-erasure semantic Frege systems with bounded-irrep group-product or halfspace-plus-congruence gates. Both boundaries point directly to natural stronger separations that we formulate as conjectures.
+
+\medskip\noindent\textbf{Conjecture 4.1 (Super-Polynomial Formula-Size Static Nullstellensatz Lower Bounds).}
+Theorem~\ref{thm:nc-pc-ns}(3) separates static full two-sided $\NCNS^{\text{2-sided}}/R$ from dynamic $\NCPC^{\mathrm{left}}/R$ exponentially ($\ge k^n$ versus $O(k^2 n)$) in \emph{expanded monomial size} across every nonzero unital associative ring $R$, whereas the static multiplier $(a_1 + \dots + a_k)^n$ collapses to an $O(kn)$-size algebraic formula (Remark~\ref{rem:nc-formula-size}). We conjecture that over every field $\F$, there exist explicit polynomial-size systems of non-commutative equations admitting polynomial-size dynamic $\NCPC^{\mathrm{left}}/\F$ refutations for which every static $\NCNS^{\text{2-sided}}/\F$ refutation requires super-polynomial \emph{non-commutative algebraic formula size} (so that dynamic versus static separation persists beyond expanded monomials into Nisan's~\cite{Nis91} algebraic formula model).
+
+\medskip\noindent\textbf{Conjecture 4.2 (Full-Erasure Space--Download Trade-Offs Beyond Bounded-Irrep Groups).}
+In Theorem~\ref{thm:frege-space}(a) and Lemma~\ref{lem:peter-weyl}, the cylinder-norm bound $\Lambda$ is completely independent of $|G|$, depending only on the maximum irreducible representation dimension $d_{\max}(G)$ (or the abelian index $[G:A]$). We conjecture that on $3$-regular expander $\Tseitin_2 \circ \GIP_{r_0,K}$ with suitable polynomial block length $K$, comparable full-erasure space--download trade-offs and linear decision-DAG depth lower bounds persist even for non-virtually-abelian group families of unbounded irreducible representation dimension---specifically, for multiparty number-on-forehead group-product gates over the alternating groups $A_k$ as $k \to \infty$ (with a fixed target count $\tau$ and polynomial download count $T_{\mathrm{dl}}$).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+{\raggedright\begin{thebibliography}{99}
+
+\bibitem{AD08}
+A.~Atserias and V.~Dalmau, \emph{A combinatorial characterization of resolution width}, J. Comput. System Sci. \textbf{74} (2008), no.~3, 323--334.
+
+\bibitem{BNS92}
+L.~Babai, N.~Nisan, and M.~Szegedy, \emph{Multiparty protocols, pseudorandom generators for logspace, and time-space trade-offs}, J. Comput. System Sci. \textbf{45} (1992), no.~2, 204--232.
+
+\bibitem{BIKPP94}
+P.~Beame, R.~Impagliazzo, J.~Kraj\'{i}\v{c}ek, T.~Pitassi, and P.~Pudl\'ak, \emph{Lower bounds on Hilbert's Nullstellensatz and propositional proofs}, Proc. 35th IEEE FOCS (1994), 794--806.
+
+\bibitem{BN08}
+E.~Ben-Sasson and J.~Nordstr\"om, \emph{Short proofs may be spacious: an optimal separation of space and length in resolution}, Proc. 49th IEEE FOCS (2008), 709--718.
+
+\bibitem{BN11}
+E.~Ben-Sasson and J.~Nordstr\"om, \emph{Understanding space in proof complexity: separations and trade-offs via substitutions}, Proc. 2nd ICS (2011), 401--416.
+
+\bibitem{BW01}
+E.~Ben-Sasson and A.~Wigderson, \emph{Short proofs are narrow---resolution made simple}, J. ACM \textbf{48} (2001), no.~2, 149--169.
+
+\bibitem{CG88}
+B.~Chor and O.~Goldreich, \emph{Unbiased bits from sources of weak randomness and probabilistic communication complexity}, SIAM J. Comput. \textbf{17} (1988), no.~2, 230--261.
+
+\bibitem{CEI96}
+M.~Clegg, J.~Edmonds, and R.~Impagliazzo, \emph{Using the Groebner basis algorithm to find proofs of unsatisfiability}, Proc. 28th ACM STOC (1996), 174--183.
+
+\bibitem{CR79}
+S.~A.~Cook and R.~A.~Reckhow, \emph{The relative efficiency of propositional proof systems}, J. Symbolic Logic \textbf{44} (1979), no.~1, 36--50.
+
+\bibitem{ET01}
+J.~L.~Esteban and J.~Tor\'an, \emph{Space bounds for resolution}, Inform. and Comput. \textbf{171} (2001), no.~1, 84--97.
+
+\bibitem{FKP19}
+N.~Fleming, P.~Kothari, and T.~Pitassi, \emph{Semialgebraic proofs and efficient algorithm design}, Found. Trends Theor. Comput. Sci. \textbf{14} (2019), no.~1--2, 1--221.
+
+\bibitem{GPT15}
+N.~Galesi, P.~Pudl\'ak, and N.~Thapen, \emph{The space complexity of cutting planes refutations}, Proc. 30th CCC (2015), LIPIcs vol.~33, 433--447.
+
+\bibitem{GoelArchive}
+D.~Goel, \emph{Expanded Version of ``Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems''}, Hexagon (November 30, 2026): \url{https://hexagonmath.org/2611.01491} -- Zenodo: \url{https://doi.org/10.5281/zenodo.24685413} -- Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1}
+
+\bibitem{GooP18}
+M.~G\"o\"os and T.~Pitassi, \emph{Communication lower bounds via critical block sensitivity}, SIAM J. Comput. \textbf{47} (2018), no.~5, 1778--1806.
+
+\bibitem{HN12}
+T.~Huynh and J.~Nordstr\"om, \emph{On the virtue of succinct proofs: amplifying communication complexity hardness to time-space trade-offs in proof complexity}, Proc. 44th ACM STOC (2012), 233--248.
+
+\bibitem{Kra19}
+J.~Kraj\'{i}\v{c}ek, \emph{Proof Complexity}, Encyclopedia of Mathematics and its Applications, vol.~170, Cambridge University Press, Cambridge, 2019.
+
+\bibitem{LTW18}
+F.~Li, I.~Tzameret, and Z.~Wang, \emph{Characterizing propositional proofs as noncommutative formulas}, SIAM J. Comput. \textbf{47} (2018), no.~4, 1424--1462.
+
+\bibitem{Nis91}
+N.~Nisan, \emph{Lower bounds for non-commutative computation}, Proc. 23rd ACM STOC (1991), 410--418.
+
+\bibitem{Nis93}
+N.~Nisan, \emph{The communication complexity of threshold gates}, in \emph{Combinatorics, Paul Erd\H{o}s is Eighty}, vol.~1, Bolyai Soc. Math. Stud., 1993, pp.~301--315.
+
+\bibitem{Nor13}
+J.~Nordstr\"om, \emph{Pebble games, proof complexity, and time-space trade-offs}, Log. Methods Comput. Sci. \textbf{9} (2013), no.~3:15, 1--33.
+
+\bibitem{Raz16}
+A.~A.~Razborov, \emph{Proof complexity and beyond}, ACM SIGACT News \textbf{47} (2016), no.~2, 66--86.
+
+\bibitem{Ser77}
+J.-P.~Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics, vol.~42, Springer, New York, 1977.
+
+\end{thebibliography}}
+
+\end{document}

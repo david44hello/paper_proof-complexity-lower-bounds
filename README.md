@@ -12,11 +12,18 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
   - Zenodo (v4): https://doi.org/10.5281/zenodo.25457784
   - Cryptographic timestamp proofs: [timestamps](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/main/timestamps)
   - Palomar Registry (`PALOMAR-2026-12-03-000017` v1): https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 (anchored at tag [`v3.11`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean))
+- **Self-contained companion paper (v2, 14 pages — Dynamic Non-Commutative Proofs & Rich-Gate Frege Space):**
+  - Permanent record: https://mathpreprints.org/IFERB.RJPVP
+  - Hexagon: https://hexagonmath.org/2612.00453
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24840247
+  - Zenodo (v2): https://doi.org/10.5281/zenodo.25551585
 - **Expanded companion (v3.10):**
   - Hexagon: https://hexagonmath.org/2611.01491
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24685413 (version 3.10: https://doi.org/10.5281/zenodo.24731617)
 
-Version v4 standardizes the front-page Lean verification wording and public chronology of the focused paper; the mathematics and Lean 4 formalization are unchanged. All 38 focused results are preserved at immutable tag [`v3.10`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.10/lean), and the Palomar registration is anchored at immutable tag [`v3.11`](https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean).
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000017` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000017&version=1 registers 21 selected statements, covering the broader focused suite including 12 targets for Theorems 1.1 and 1.2 of this paper, on tag https://github.com/david44hello/paper_proof-complexity-lower-bounds/tree/v3.11/lean ). All 22 checked statements (the 22 Lean statements mapped to this paper among 38 total declarations in the repository: Theorems 1.1 and 1.2, Lemmas 3.1 and 3.2, Remark 2.1, and the in-text matrix-solution and vertex-parity claims of Sections 2–3) are proved unconditionally using only Lean's three standard axioms (the open conjectures in Section 4 and the broader archive article lie outside this 22-statement map).
 
 ## What is in this repository
 
