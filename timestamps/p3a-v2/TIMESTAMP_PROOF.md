@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 15:41:17 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `62c18789feca9e7e402dee24028bfb5e675e1e4c04273e4a09429c125d0748f9`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 15:41:15 UTC** (signed by DigiCert, serial `0x09C1A03C0F56ECF791089948D8C05CA6`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 15:41 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981326 at 2026-12-23 16:18:15 UTC** (block hash `00000000000000000000d362d6748ed3f88e9c943526f8f3ab5604e5b5723f74`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `62c18789feca9e7e402dee24028bfb5e675e1e4c04273e4a09429c125d0748f9`) at **`2026-12-23 15:41:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf.tsr` certifies `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf` (SHA-256 `359fab70981889f035f19a4d442ba00d936b83ebbe7697bcd0de1433136abe80`) at **`2026-12-23 15:41:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `62c18789feca9e7e402dee24028bfb5e675e1e4c04273e4a09429c125d0748f9`) — **Pending Bitcoin confirmation — submitted 2026-12-23 15:41 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf.ots` certifies `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf` (SHA-256 `359fab70981889f035f19a4d442ba00d936b83ebbe7697bcd0de1433136abe80`) — **Pending Bitcoin confirmation — submitted 2026-12-23 15:41 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `62c18789feca9e7e402dee24028bfb5e675e1e4c04273e4a09429c125d0748f9`) — **Confirmed in Bitcoin block #981326 at `2026-12-23 16:18:15 UTC`** (block `00000000000000000000d362d6748ed3f88e9c943526f8f3ab5604e5b5723f74`).
+- **OpenTimestamps (`.ots`):** `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf.ots` certifies `Goel_schmudgen_degree2_putinar_unbounded_v2.pdf` (SHA-256 `359fab70981889f035f19a4d442ba00d936b83ebbe7697bcd0de1433136abe80`) — **Confirmed in Bitcoin block #981326 at `2026-12-23 16:18:15 UTC`** (block `00000000000000000000d362d6748ed3f88e9c943526f8f3ab5604e5b5723f74`).
 
 ## How Anyone Can Independently Verify This Proof
 
